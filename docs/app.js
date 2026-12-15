@@ -18,6 +18,9 @@
   const I18N = {
     en: {
       subtitle: "Live OpenRouter + LiteLLM cost, context & capability index",
+      open_data: "Open Data ▾",
+      github_repo: "GitHub Repo ↗",
+      clear_filters: "Clear filters",
       light_mode: "Light mode",
       dark_mode: "Dark mode",
       updated: "Updated",
@@ -122,9 +125,17 @@
       modal_fx: "Applied FX Rate",
       not_supported: "Not supported",
       active: "Active",
+      footer_author_role: "Tech Presales · Business Development · AI Transformation",
+      footer_bio: "Over 15 years working at the intersection of technology and business: from full-stack development and project leadership to managing software & automation teams, and today in tech presales, business development, and AI-driven digital transformation—bridging architecture, unit economics, and operational governance.",
+      footer_sources_title: "Data Sources & Open Data",
+      footer_sources_desc: "Synced daily at 06:00 UTC via GitHub Actions from OpenRouter Models API, LiteLLM Cost Map, and ECB reference FX rates (Frankfurter).",
+      footer_license: "MIT License · Built by JDombriz",
     },
     es: {
       subtitle: "Índice en vivo de costes, contexto y capacidades (OpenRouter + LiteLLM)",
+      open_data: "Datos abiertos ▾",
+      github_repo: "Ver repositorio ↗",
+      clear_filters: "Limpiar filtros",
       light_mode: "Modo claro",
       dark_mode: "Modo oscuro",
       updated: "Actualizado",
@@ -229,6 +240,11 @@
       modal_fx: "Tipo de cambio aplicado",
       not_supported: "No soportado",
       active: "Activo",
+      footer_author_role: "Preventa Tecnológica · Desarrollo de Negocio · Transformación con IA",
+      footer_bio: "Más de 15 años trabajando en la intersección entre tecnología y negocio: desde el desarrollo full-stack y la dirección de proyectos hasta la gerencia de desarrollo de software y automatización, y hoy en preventa tecnológica, desarrollo de negocio y transformación digital con IA, uniendo arquitectura, viabilidad económica y gobernanza operativa.",
+      footer_sources_title: "Fuentes y Datos Abiertos",
+      footer_sources_desc: "Sincronizado cada día a las 06:00 UTC mediante GitHub Actions desde OpenRouter Models API, LiteLLM Cost Map y el tipo de cambio de referencia del BCE (Frankfurter).",
+      footer_license: "Licencia MIT · Creado por JDombriz",
     },
   };
 
@@ -375,8 +391,14 @@
       el.setAttribute("data-tip", t(el.dataset.i18nTip));
     });
     const theme = document.documentElement.getAttribute("data-theme") || "dark";
-    document.getElementById("theme-toggle").textContent = theme === "dark" ? t("light_mode") : t("dark_mode");
-    document.getElementById("lang-toggle").textContent = state.lang === "en" ? "ES" : "EN";
+    const themeBtn = document.getElementById("theme-toggle");
+    const themeLabel = theme === "dark" ? t("light_mode") : t("dark_mode");
+    themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+    themeBtn.setAttribute("aria-label", themeLabel);
+    themeBtn.setAttribute("title", themeLabel);
+
+    document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
+    document.getElementById("lang-es").classList.toggle("active", state.lang === "es");
   }
 
   function initTheme() {
@@ -387,7 +409,10 @@
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("lpr-theme", next);
-      btn.textContent = next === "dark" ? t("light_mode") : t("dark_mode");
+      const label = next === "dark" ? t("light_mode") : t("dark_mode");
+      btn.textContent = next === "dark" ? "☀️" : "🌙";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
     });
   }
 
@@ -408,19 +433,23 @@
   function initLang() {
     state.lang = localStorage.getItem("lpr-lang") || "en";
     applyStaticI18n();
-    document.getElementById("lang-toggle").addEventListener("click", () => {
-      state.lang = state.lang === "en" ? "es" : "en";
-      localStorage.setItem("lpr-lang", state.lang);
-      applyStaticI18n();
-      if (state.latest) {
-        renderFxBanner();
-        updateTierButtonLabels();
-        populateBaselineOptions();
-        renderKPIs();
-        renderChangelog();
-        renderTierChart();
-        renderTable(false);
-      }
+    document.querySelectorAll(".lang-seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextLang = btn.dataset.lang;
+        if (!nextLang || nextLang === state.lang) return;
+        state.lang = nextLang;
+        localStorage.setItem("lpr-lang", state.lang);
+        applyStaticI18n();
+        if (state.latest) {
+          renderFxBanner();
+          updateTierButtonLabels();
+          populateBaselineOptions();
+          renderKPIs();
+          renderChangelog();
+          renderTierChart();
+          renderTable(false);
+        }
+      });
     });
   }
 
@@ -444,7 +473,10 @@
 
   function renderKPIs() {
     const s = state.latest.summary;
-    document.getElementById("last-updated-badge").textContent = `${t("updated")} ${s.date}`;
+    const statusText = document.querySelector("#last-updated-badge .status-text");
+    if (statusText) {
+      statusText.textContent = `${t("updated")} ${s.date}`;
+    }
     document.getElementById("kpi-total-models").textContent = fmtNum(s.total_models, 0);
     document.getElementById("kpi-paid-free").textContent = t("paid_free", {
       paid: fmtNum(s.paid_models, 0),
@@ -606,11 +638,14 @@
       if (baselineCost > 0 && cheapest.monthly_cost < baselineCost) {
         const annualSave = (baselineCost - cheapest.monthly_cost) * 12;
         const pctSave = fmtNum(Math.round(((baselineCost - cheapest.monthly_cost) / baselineCost) * 100), 0);
+        const ratioPct = Math.max(4, Math.min(100, Math.round((cheapest.monthly_cost / baselineCost) * 100)));
         document.getElementById("sim-sum-savings-annual").textContent = t("sum_per_year", { cost: fmtMonthly(annualSave) });
         document.getElementById("sim-sum-savings-pct").textContent = t("sum_vs_baseline", { pct: pctSave });
+        document.getElementById("sim-bar-cheapest").style.width = `${ratioPct}%`;
       } else {
         document.getElementById("sim-sum-savings-annual").textContent = fmtMonthly(0);
         document.getElementById("sim-sum-savings-pct").textContent = t("sum_none_cheaper");
+        document.getElementById("sim-bar-cheapest").style.width = "100%";
       }
     } else {
       state.cheapestPaidModel = null;
@@ -618,6 +653,7 @@
       document.getElementById("sim-sum-cheapest-name").textContent = t("sum_no_match");
       document.getElementById("sim-sum-savings-annual").textContent = "—";
       document.getElementById("sim-sum-savings-pct").textContent = "—";
+      document.getElementById("sim-bar-cheapest").style.width = "0%";
     }
   }
 
@@ -658,12 +694,16 @@
       ? `<span class="badge badge-green pinned-tag">${escapeHtml(t("badge_cheapest"))}</span>`
       : "";
 
+    const ctxPct = m.context_length
+      ? Math.max(8, Math.min(100, Math.round((Math.log10(Math.max(4096, m.context_length)) - 3.6) / 2.7 * 100)))
+      : 0;
+
     return `
       <tr${rowClass} data-model-id="${escapeHtml(m.id)}">
         <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}${pinnedTag}</td>
         <td>${escapeHtml(m.provider)}</td>
         <td><span class="badge ${tierBadgeClass}">${escapeHtml(tierLabel(m.tier))}</span></td>
-        <td class="num">${fmtCtx(m.context_length)}</td>
+        <td class="num"><span class="ctx-cell"><span>${fmtCtx(m.context_length)}</span><span class="ctx-bar-track" aria-hidden="true"><span class="ctx-bar-fill" style="width:${ctxPct}%"></span></span></span></td>
         <td class="num">${fmtUsd(m.input_per_1m, 3)}</td>
         <td class="num">${fmtUsd(m.output_per_1m, 3)}</td>
         <td class="num"><strong>${fmtUsd(m.blended_per_1m, 3)}</strong></td>
@@ -715,6 +755,10 @@
     });
 
     document.getElementById("results-count").textContent = t("models_count", { n: fmtNum(rows.length, 0) });
+
+    const hasFilters = Boolean(state.search.trim() || state.provider || state.tier !== "all" || state.caps.size > 0);
+    const clearBtn = document.getElementById("clear-filters-btn");
+    if (clearBtn) clearBtn.hidden = !hasFilters;
 
     let pinnedHtml = "";
     const pinnedIds = new Set();
@@ -923,6 +967,17 @@
       });
     };
 
+    const updateSliderTracks = () => {
+      ["sim-input-m", "sim-output-m", "sim-cache-pct"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const min = Number(el.min || 0);
+        const max = Number(el.max || 100);
+        const pct = ((Number(el.value) - min) / (max - min)) * 100;
+        el.style.setProperty("--pct", `${pct.toFixed(1)}%`);
+      });
+    };
+
     const syncSimUI = () => {
       document.getElementById("sim-input-m").value = state.sim.inputM;
       document.getElementById("sim-input-m-val").textContent = state.sim.inputM + "M";
@@ -931,8 +986,10 @@
       document.getElementById("sim-cache-pct").value = state.sim.cachePct;
       document.getElementById("sim-cache-pct-val").textContent = state.sim.cachePct + "%";
       document.getElementById("sim-batch-toggle").checked = state.sim.batch;
+      updateSliderTracks();
       renderTable(true);
     };
+    updateSliderTracks();
 
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1002,6 +1059,25 @@
         }
         renderTable(false);
       });
+    });
+
+    document.getElementById("clear-filters-btn").addEventListener("click", () => {
+      state.search = "";
+      state.provider = "";
+      state.tier = "all";
+      state.caps.clear();
+      document.getElementById("search-input").value = "";
+      document.getElementById("provider-filter").value = "";
+      document.querySelectorAll(".tier-btn").forEach((b) => b.classList.toggle("active", b.dataset.tier === "all"));
+      document.querySelectorAll(".cap-btn").forEach((b) => b.classList.remove("active"));
+      renderTable(false);
+    });
+
+    document.addEventListener("click", (e) => {
+      const dd = document.getElementById("data-dropdown");
+      if (dd && dd.open && !dd.contains(e.target)) {
+        dd.open = false;
+      }
     });
 
     document.querySelectorAll("th.sortable").forEach((th) => {

@@ -5,33 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LLM Pricing Radar — Live Model Cost &amp; Capability Index</title>
   <meta name="description" content="Automated daily tracker comparing LLM API pricing, context windows, prompt caching, batch discounts, and monthly workload costs across providers.">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-dot"></span>
+        </span>
         <div>
-          <h1>LLM Pricing Radar</h1>
+          <div class="brand-title-row">
+            <h1>LLM Pricing Radar</h1>
+            <span id="last-updated-badge" class="status-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="status-text">Loading...</span>
+            </span>
+          </div>
           <p class="subtitle" data-i18n="subtitle">Live OpenRouter + LiteLLM cost, context &amp; capability index</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <span id="last-updated-badge" class="badge badge-muted">Loading...</span>
-        <div class="download-links" aria-label="Open data downloads">
-          <a href="data/latest.json" download class="btn btn-ghost btn-sm">JSON</a>
-          <a href="data/prices.csv" download class="btn btn-ghost btn-sm">CSV</a>
-          <a href="data/changelog.json" download class="btn btn-ghost btn-sm">Changelog</a>
-          <a href="data/history.json" download class="btn btn-ghost btn-sm">History</a>
+        <details id="data-dropdown" class="dropdown">
+          <summary class="btn btn-secondary btn-sm" data-i18n="open_data">Open Data ▾</summary>
+          <div class="dropdown-menu" role="menu">
+            <a href="data/latest.json" download class="dropdown-item">latest.json <span>JSON</span></a>
+            <a href="data/prices.csv" download class="dropdown-item">prices.csv <span>CSV</span></a>
+            <a href="data/changelog.json" download class="dropdown-item">changelog.json <span>JSON</span></a>
+            <a href="data/history.json" download class="dropdown-item">history.json <span>JSON</span></a>
+          </div>
+        </details>
+
+        <a href="https://github.com/JDombriz/llm-pricing-radar" target="_blank" rel="noopener noreferrer" class="btn btn-repo btn-sm">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span data-i18n="github_repo">GitHub Repo ↗</span>
+        </a>
+
+        <div class="lang-segmented" role="group" aria-label="Language">
+          <button id="lang-en" type="button" class="lang-seg-btn active" data-lang="en">EN</button>
+          <button id="lang-es" type="button" class="lang-seg-btn" data-lang="es">ES</button>
         </div>
-        <a href="https://github.com/JDombriz/llm-pricing-radar" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub</a>
-        <button id="lang-toggle" type="button" class="btn btn-secondary btn-sm" aria-label="Switch language">
-          ES
-        </button>
-        <button id="theme-toggle" type="button" class="btn btn-secondary btn-sm" aria-label="Toggle color theme">
-          Light mode
+
+        <button id="theme-toggle" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle color theme" title="Toggle color theme">
+          ☀️
         </button>
       </div>
     </div>
@@ -51,27 +73,27 @@
     <section class="kpi-grid" aria-label="Market KPIs">
       <article class="card kpi-card">
         <span class="kpi-label" data-i18n="kpi_active">Active Models</span>
-        <strong id="kpi-total-models" class="kpi-value">—</strong>
+        <strong id="kpi-total-models" class="kpi-value mono">—</strong>
         <span id="kpi-paid-free" class="kpi-sub">—</span>
       </article>
       <article class="card kpi-card">
         <span class="kpi-label" data-i18n="kpi_providers">Providers</span>
-        <strong id="kpi-providers" class="kpi-value">—</strong>
+        <strong id="kpi-providers" class="kpi-value mono">—</strong>
         <span id="kpi-litellm" class="kpi-sub">—</span>
       </article>
       <article class="card kpi-card">
         <span class="kpi-label" data-i18n="kpi_median">Median Blended / 1M</span>
-        <strong id="kpi-median-blended" class="kpi-value">—</strong>
+        <strong id="kpi-median-blended" class="kpi-value mono">—</strong>
         <span id="kpi-median-io" class="kpi-sub" data-i18n="kpi_median_sub">3:1 input/output mix</span>
       </article>
       <article class="card kpi-card">
         <span class="kpi-label" data-i18n="kpi_cheapest">Cheapest Paid Model</span>
-        <strong id="kpi-cheapest-price" class="kpi-value">—</strong>
+        <strong id="kpi-cheapest-price" class="kpi-value mono">—</strong>
         <span id="kpi-cheapest-name" class="kpi-sub truncate">—</span>
       </article>
       <article class="card kpi-card">
         <span class="kpi-label" data-i18n="kpi_largest">Largest Context</span>
-        <strong id="kpi-largest-ctx" class="kpi-value">—</strong>
+        <strong id="kpi-largest-ctx" class="kpi-value mono">—</strong>
         <span id="kpi-largest-name" class="kpi-sub truncate">—</span>
       </article>
     </section>
@@ -98,10 +120,18 @@
           <p class="section-desc" data-i18n="sim_desc">Estimate monthly API spend across all models with prompt caching and Batch API discounts.</p>
         </div>
         <div class="preset-pills" role="group" aria-label="Workload presets">
-          <button type="button" class="pill preset-btn active" data-preset="rag" data-i18n="preset_rag">RAG Chatbot</button>
-          <button type="button" class="pill preset-btn" data-preset="coding" data-i18n="preset_coding">Coding Agent</button>
-          <button type="button" class="pill preset-btn" data-preset="longctx" data-i18n="preset_longctx">Long-Context Docs</button>
-          <button type="button" class="pill preset-btn" data-preset="batch" data-i18n="preset_batch">Nightly Batch</button>
+          <button type="button" class="pill preset-btn active" data-preset="rag">
+            <span aria-hidden="true">💬</span> <span data-i18n="preset_rag">RAG Chatbot</span>
+          </button>
+          <button type="button" class="pill preset-btn" data-preset="coding">
+            <span aria-hidden="true">⚡</span> <span data-i18n="preset_coding">Coding Agent</span>
+          </button>
+          <button type="button" class="pill preset-btn" data-preset="longctx">
+            <span aria-hidden="true">📄</span> <span data-i18n="preset_longctx">Long-Context Docs</span>
+          </button>
+          <button type="button" class="pill preset-btn" data-preset="batch">
+            <span aria-hidden="true">🌙</span> <span data-i18n="preset_batch">Nightly Batch</span>
+          </button>
         </div>
       </div>
 
@@ -109,7 +139,7 @@
         <div class="slider-group">
           <div class="slider-label">
             <label for="sim-input-m" data-i18n="sim_input_label">Monthly Input Tokens</label>
-            <strong id="sim-input-m-val">50M</strong>
+            <strong id="sim-input-m-val" class="mono">50M</strong>
           </div>
           <input id="sim-input-m" type="range" min="1" max="500" step="1" value="50">
           <span id="sim-input-equiv" class="slider-equiv">—</span>
@@ -118,7 +148,7 @@
         <div class="slider-group">
           <div class="slider-label">
             <label for="sim-output-m" data-i18n="sim_output_label">Monthly Output Tokens</label>
-            <strong id="sim-output-m-val">10M</strong>
+            <strong id="sim-output-m-val" class="mono">10M</strong>
           </div>
           <input id="sim-output-m" type="range" min="1" max="200" step="1" value="10">
           <span id="sim-output-equiv" class="slider-equiv">—</span>
@@ -130,7 +160,7 @@
               <label for="sim-cache-pct" data-i18n="sim_cache_label">Cache Hit Rate</label>
               <button type="button" class="help-tip" data-i18n-tip="tip_cache" data-tip="Percentage of repeated prompt/context tokens served from cache at a lower rate (on supported models)." aria-label="Cache Hit Rate help">?</button>
             </span>
-            <strong id="sim-cache-pct-val">40%</strong>
+            <strong id="sim-cache-pct-val" class="mono">40%</strong>
           </div>
           <input id="sim-cache-pct" type="range" min="0" max="95" step="5" value="40">
           <span id="sim-cache-equiv" class="slider-equiv">—</span>
@@ -158,20 +188,25 @@
       <div class="sim-summary-bar" aria-live="polite">
         <div class="sim-sum-item">
           <span class="sim-sum-label" data-i18n="sum_baseline_label">Your Baseline Model</span>
-          <strong id="sim-sum-baseline-cost" class="sim-sum-value">—</strong>
+          <strong id="sim-sum-baseline-cost" class="sim-sum-value mono">—</strong>
           <span id="sim-sum-baseline-name" class="sim-sum-sub truncate">—</span>
         </div>
 
         <button id="sim-sum-cheapest-card" type="button" class="sim-sum-item sim-sum-clickable">
           <span class="sim-sum-label" data-i18n="sum_cheapest_label">Cheapest Paid Match</span>
-          <strong id="sim-sum-cheapest-cost" class="sim-sum-value sim-sum-accent">—</strong>
+          <strong id="sim-sum-cheapest-cost" class="sim-sum-value sim-sum-accent mono">—</strong>
           <span id="sim-sum-cheapest-name" class="sim-sum-sub truncate">—</span>
         </button>
 
         <div class="sim-sum-item sim-sum-savings">
           <span class="sim-sum-label" data-i18n="sum_savings_label">Est. Annual Savings</span>
-          <strong id="sim-sum-savings-annual" class="sim-sum-value sim-sum-green">—</strong>
+          <strong id="sim-sum-savings-annual" class="sim-sum-value sim-sum-green mono">—</strong>
           <span id="sim-sum-savings-pct" class="sim-sum-sub">—</span>
+          <div class="sim-compare-bars" aria-hidden="true">
+            <div class="sim-bar-track">
+              <div id="sim-bar-cheapest" class="sim-bar-fill" style="width: 15%"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -203,7 +238,10 @@
             <button type="button" class="pill cap-btn" data-cap="supports_batch" data-i18n="cap_batch">Batch</button>
           </div>
 
-          <span id="results-count" class="results-count">0 models</span>
+          <div class="toolbar-meta">
+            <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm" hidden data-i18n="clear_filters">Clear filters</button>
+            <span id="results-count" class="results-count mono">0 models</span>
+          </div>
         </div>
       </div>
 
@@ -263,6 +301,49 @@
     </section>
   </main>
 
+  <!-- Author & Open Data Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-author">
+        <div class="author-head">
+          <span class="author-avatar" aria-hidden="true">JD</span>
+          <div>
+            <strong>Pepe (José Domingo Dombriz)</strong>
+            <span class="author-role" data-i18n="footer_author_role">Tech Presales · Business Development · AI Transformation</span>
+          </div>
+        </div>
+        <p class="footer-bio" data-i18n="footer_bio">
+          Over 15 years working at the intersection of technology and business: from full-stack development and project leadership to managing software &amp; automation teams, and today in tech presales, business development, and AI-driven digital transformation—bridging architecture, unit economics, and operational governance.
+        </p>
+        <div class="footer-links">
+          <a href="https://www.linkedin.com/in/jos%C3%A9-domingo-dombriz-rodr%C3%ADguez-04b85a170/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            LinkedIn ↗
+          </a>
+          <a href="https://github.com/JDombriz/llm-pricing-radar" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            GitHub · llm-pricing-radar ↗
+          </a>
+          <a href="https://github.com/JDombriz/ai-atlas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+            AI Atlas ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-sources">
+        <h3 data-i18n="footer_sources_title">Data Sources &amp; Open Data</h3>
+        <p class="footer-sources-desc" data-i18n="footer_sources_desc">
+          Synced daily at 06:00 UTC via GitHub Actions from OpenRouter Models API, LiteLLM Cost Map, and ECB reference FX rates (Frankfurter).
+        </p>
+        <div class="footer-data-pills">
+          <a href="data/latest.json" download class="pill">latest.json</a>
+          <a href="data/prices.csv" download class="pill">prices.csv</a>
+          <a href="data/changelog.json" download class="pill">changelog.json</a>
+          <a href="data/history.json" download class="pill">history.json</a>
+        </div>
+        <p class="footer-license" data-i18n="footer_license">MIT License · Built by JDombriz</p>
+      </div>
+    </div>
+  </footer>
+
   <!-- Chart Tooltip -->
   <div id="chart-tooltip" class="chart-tooltip" hidden></div>
 
@@ -284,7 +365,7 @@
     </div>
   </div>
 
-  <script src="data/bootstrap.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="data/bootstrap.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
