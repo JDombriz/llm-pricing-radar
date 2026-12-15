@@ -119,8 +119,8 @@ upstage/solar-pro4,Upstage: Solar Pro 4,Upstage,budget,524288,131072,0.15,0.6,0.
 qwen/qwen3-coder-next,Qwen: Qwen3 Coder Next,Qwen,budget,262144,235929,0.12,0.8,0.29,0.07,,,,False,True,False,True,True,False,False,
 ricursiveai/ripple-65b-preview,Ricursive: Ripple 65B Preview,Ricursiveai,budget,131072,117964,0.2,0.6,0.3,0.02,,,,False,False,True,True,True,False,False,
 deepseek/deepseek-v3.2-exp,DeepSeek: DeepSeek V3.2 Exp,DeepSeek,budget,163840,147456,0.27,0.41,0.305,,,,,False,True,True,True,False,False,False,
-qwen/qwen3.6-35b-a3b,Qwen: Qwen3.6 35B A3B,Qwen,budget,262144,65536,0.117,0.878,0.30725,0.105,,,,True,True,True,True,True,False,False,
 deepseek/deepseek-v3.2,DeepSeek: DeepSeek V3.2,DeepSeek,budget,163840,65536,0.28,0.42,0.315,0.028,,,,False,True,True,True,True,False,True,
+qwen/qwen3.6-35b-a3b,Qwen: Qwen3.6 35B A3B,Qwen,budget,262144,65536,0.12,0.9,0.315,0.108,,,,True,True,True,True,True,False,False,
 meta/muse-glimmer-30b,Meta: Muse Glimmer 30B,Meta,budget,131072,117964,0.13,0.9,0.3225,0.02,,0.24,0.96,True,True,True,True,True,True,False,
 deepseek/deepseek-v4-flash-vision-exp,DeepSeek: DeepSeek V4 Flash Vision Exp,DeepSeek,budget,1048576,262144,0.2156,0.6468,0.3234,0.00686,0.0,,,True,True,True,True,True,False,True,2026-09-10
 qwen/qwen3-next-80b-a3b-instruct,Qwen: Qwen3 Next 80B A3B Instruct,Qwen,budget,262144,16384,0.09,1.1,0.3425,,,,,False,True,False,True,False,False,True,2026-10-10

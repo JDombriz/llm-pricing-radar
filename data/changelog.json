@@ -1,16 +1,30 @@
 [
   {
     "date": "2026-12-15",
-    "updated_at": "2026-12-15T09:20:20Z",
+    "updated_at": "2026-12-15T09:22:02Z",
     "is_baseline": false,
     "added": [],
     "removed": [],
-    "price_changes": [],
+    "price_changes": [
+      {
+        "id": "qwen/qwen3.6-35b-a3b",
+        "name": "Qwen: Qwen3.6 35B A3B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.117,
+        "new_input_per_1m": 0.12,
+        "old_output_per_1m": 0.878,
+        "new_output_per_1m": 0.9,
+        "old_blended_per_1m": 0.30725,
+        "new_blended_per_1m": 0.315,
+        "blended_pct_change": 2.52,
+        "direction": "increase"
+      }
+    ],
     "stats": {
       "added_count": 0,
       "removed_count": 0,
       "price_drops_count": 0,
-      "price_increases_count": 0
+      "price_increases_count": 1
     }
   }
 ]
