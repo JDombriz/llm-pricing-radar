@@ -880,6 +880,7 @@ select:focus, input[type="search"]:focus {
   max-height: 68vh;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
   border: 1px solid var(--border);
   border-radius: 9px;
 }
@@ -1029,6 +1030,11 @@ tbody.sim-flash td.col-sim-highlight {
 
 .model-name-cell {
   font-weight: 600;
+}
+
+thead th:last-child,
+td.caps-cell {
+  padding-right: 20px;
 }
 
 td.caps-cell {
