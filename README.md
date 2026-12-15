@@ -104,7 +104,7 @@ Open `docs/index.html` directly in any browser (works offline via `docs/data/boo
       <em>Tech Presales · Business Development · AI Transformation</em><br /><br />
       Over 15 years working at the intersection of technology and business: from full-stack development and project leadership to managing software &amp; automation teams, and today in tech presales, business development, and AI-driven digital transformation—bridging architecture, unit economics, and operational governance.<br /><br />
       <a href="https://www.linkedin.com/in/jos%C3%A9-domingo-dombriz-rodr%C3%ADguez-04b85a170/">LinkedIn</a> ·
-      <a href="https://github.com/JDombriz/ai-atlas">AI Atlas</a> ·
+      <a href="https://jdombriz.github.io/ai-atlas/">AI Atlas</a> ·
       <a href="https://github.com/JDombriz">GitHub (@JDombriz)</a>
     </td>
   </tr>
