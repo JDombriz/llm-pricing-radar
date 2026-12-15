@@ -31,6 +31,7 @@ CSV_COLUMNS = [
     "supports_batch",
     "litellm_matched",
     "deprecation_date",
+    "source_url",
 ]
 
 

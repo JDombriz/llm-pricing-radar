@@ -256,8 +256,11 @@ def normalize_models(
         # Prompt caching from OpenRouter first, then LiteLLM fallback
         cache_read_per_1m = _per_token_to_per_1m(pricing.get("input_cache_read"))
         cache_write_per_1m = _per_token_to_per_1m(pricing.get("input_cache_write"))
+        cache_read_source = "OpenRouter" if cache_read_per_1m is not None else None
+        cache_write_source = "OpenRouter" if cache_write_per_1m is not None else None
 
         batch_in, batch_out = batch_variants.get(model_id, (None, None))
+        batch_source = "OpenRouter :batch" if (batch_in is not None and batch_out is not None) else None
 
         ll_entry = _match_litellm_entry(model_id, litellm_map)
         litellm_matched = ll_entry is not None
@@ -267,12 +270,18 @@ def normalize_models(
         if ll_entry:
             if cache_read_per_1m is None:
                 cache_read_per_1m = _per_token_to_per_1m(ll_entry.get("cache_read_input_token_cost"))
+                if cache_read_per_1m is not None:
+                    cache_read_source = "LiteLLM"
             if cache_write_per_1m is None:
                 cache_write_per_1m = _per_token_to_per_1m(ll_entry.get("cache_creation_input_token_cost"))
+                if cache_write_per_1m is not None:
+                    cache_write_source = "LiteLLM"
             if batch_in is None:
                 batch_in = _per_token_to_per_1m(ll_entry.get("input_cost_per_token_batches"))
             if batch_out is None:
                 batch_out = _per_token_to_per_1m(ll_entry.get("output_cost_per_token_batches"))
+            if batch_source is None and batch_in is not None and batch_out is not None:
+                batch_source = "LiteLLM"
             if ll_entry.get("deprecation_date"):
                 deprecation_date = str(ll_entry["deprecation_date"])
             if max_output_tokens is None and ll_entry.get("max_output_tokens"):
@@ -291,6 +300,7 @@ def normalize_models(
         supports_structured = "structured_outputs" in supported_params or "response_format" in supported_params
         supports_prompt_caching = cache_read_per_1m is not None
         supports_batch = batch_in is not None and batch_out is not None
+        supports_batch_and_cache = (provider_slug == "anthropic") and supports_batch and supports_prompt_caching
 
         context_length = int(raw.get("context_length") or 0)
 
@@ -320,8 +330,16 @@ def normalize_models(
                 "supports_structured_outputs": supports_structured,
                 "supports_prompt_caching": supports_prompt_caching,
                 "supports_batch": supports_batch,
+                "supports_batch_and_cache": supports_batch_and_cache,
                 "litellm_matched": litellm_matched,
                 "deprecation_date": deprecation_date,
+                "source_url": f"https://openrouter.ai/{model_id}",
+                "pricing_sources": {
+                    "base": "OpenRouter",
+                    "cache_read": cache_read_source,
+                    "cache_write": cache_write_source,
+                    "batch": batch_source,
+                },
             }
         )
 

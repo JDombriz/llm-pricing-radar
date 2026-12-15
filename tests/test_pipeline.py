@@ -122,6 +122,11 @@ class TestNormalizeModels(unittest.TestCase):
         self.assertTrue(gpt4o["litellm_matched"])
         self.assertAlmostEqual(gpt4o["cache_read_per_1m"], 1.25)
         self.assertEqual(gpt4o["deprecation_date"], "2027-01-01")
+        self.assertEqual(gpt4o["source_url"], "https://openrouter.ai/openai/gpt-4o")
+        self.assertEqual(gpt4o["pricing_sources"]["base"], "OpenRouter")
+        self.assertEqual(gpt4o["pricing_sources"]["cache_read"], "LiteLLM")
+        self.assertEqual(gpt4o["pricing_sources"]["batch"], "OpenRouter :batch")
+        self.assertFalse(gpt4o["supports_batch_and_cache"])
         self.assertTrue(gpt4o["supports_vision"])
         self.assertTrue(gpt4o["supports_tools"])
 

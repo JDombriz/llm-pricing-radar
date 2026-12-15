@@ -2,10 +2,10 @@
   "use strict";
 
   const PRESETS = {
-    rag: { inputM: 50, outputM: 10, cachePct: 40, batch: false },
-    coding: { inputM: 80, outputM: 25, cachePct: 60, batch: false },
-    longctx: { inputM: 150, outputM: 5, cachePct: 75, batch: false },
-    batch: { inputM: 200, outputM: 40, cachePct: 0, batch: true },
+    rag: { inputM: 50, outputM: 10, cachePct: 40, batch: false, reqSize: 32000 },
+    coding: { inputM: 80, outputM: 25, cachePct: 60, batch: false, reqSize: 32000 },
+    longctx: { inputM: 150, outputM: 5, cachePct: 75, batch: false, reqSize: 128000 },
+    batch: { inputM: 200, outputM: 40, cachePct: 0, batch: true, reqSize: 0 },
   };
 
   const TIER_COLORS = {
@@ -51,6 +51,8 @@
       sim_cache_label: "Cache Hit Rate",
       sim_batch_label: "Use Batch API (where supported)",
       sim_compat_label: "Compatible models only",
+      sim_req_size_label: "Min. Request Context",
+      req_size_any: "Any context",
       sim_baseline_label: "Compare vs. Baseline Model",
       tip_cache: "Percentage of repeated prompt/context tokens served from cache at a lower rate (on supported models).",
       tip_batch: "Asynchronous processing (usually 24h turnaround) at ~50% lower cost for non-real-time jobs.",
@@ -72,11 +74,12 @@
       equiv_cache_zero: "No cache discount applied (0%)",
       equiv_cache_pct: "{pct}% of input billed at cached rate",
       sum_baseline_label: "Your Baseline Model",
-      sum_cheapest_label: "Cheapest Paid Match",
+      sum_cheapest_label: "Lowest-cost filtered model",
       sum_savings_label: "Est. Annual Savings",
       sum_per_month: "{cost}/mo",
       sum_per_year: "{cost}/yr",
-      sum_vs_baseline: "{pct}% cheaper than baseline",
+      sum_vs_baseline: "{pct}% less ({inM}M in · {outM}M out · {cache}% cache)",
+      sum_cost_disclaimer: "Cost only · not a quality benchmark",
       sum_none_cheaper: "Baseline is already lowest",
       sum_no_match: "No paid model matches filters",
       sim_disclaimer: "Note: Token-based cost simulation applies to Text & Code LLMs. Image and Audio/Video generators use media-unit pricing and can be browsed in their respective tabs below.",
@@ -104,7 +107,7 @@
       col_baseline: "vs. Baseline",
       col_caps: "Capabilities",
       badge_baseline: "Baseline",
-      badge_cheapest: "Cheapest paid",
+      badge_cheapest: "Lowest cost",
       tier_name_free: "Free",
       tier_name_budget: "Budget",
       tier_name_mid: "Mid",
@@ -140,6 +143,23 @@
       modal_fx: "Applied FX Rate",
       not_supported: "Not supported",
       active: "Active",
+      audit_breakdown_title: "Monthly Cost Audit",
+      audit_std_in: "Standard input",
+      audit_cache_read: "Cache read",
+      audit_cache_write: "Cache write (10% refresh)",
+      audit_output: "Output tokens",
+      audit_total: "Estimated monthly total",
+      audit_batch_cache_note: "Batch API + Prompt Caching combined (supported on Anthropic).",
+      audit_batch_only_note: "Batch API active; prompt caching discount not combined.",
+      audit_cache_write_note: "Includes 10% cache-write refresh assumption on cached volume.",
+      audit_sources_title: "Tariff Provenance",
+      audit_base_source: "Base input/output",
+      audit_cache_source: "Cache read / write",
+      audit_batch_source: "Batch API",
+      audit_openrouter_link: "Verify model & route on OpenRouter ↗",
+      audit_eligibility_title: "Filter Eligibility",
+      audit_elig_compat: "Passed {preset} filter: category={cat}, context {ctx} >= {req}.",
+      audit_elig_all: "Shown with compatibility filter off (category={cat}, context {ctx}).",
       footer_author_role: "Tech Presales · Business Development · AI Transformation",
       footer_bio: "Over 15 years working at the intersection of technology and business: from full-stack development and project leadership to managing software & automation teams, and today in tech presales, business development, and AI-driven digital transformation—bridging architecture, unit economics, and operational governance.",
       footer_sources_title: "Data Sources & Open Data",
@@ -191,6 +211,8 @@
       sim_cache_label: "Tasa de acierto caché",
       sim_batch_label: "Usar Batch API (si está disponible)",
       sim_compat_label: "Solo modelos compatibles",
+      sim_req_size_label: "Tamaño de petición (ctx)",
+      req_size_any: "Cualquier contexto",
       sim_baseline_label: "Comparar contra modelo base",
       tip_cache: "Porcentaje de texto repetido (instrucciones o documentos) que se lee de caché más barato en modelos compatibles.",
       tip_batch: "Procesamiento asíncrono (habitualmente hasta 24h) a ~50% menos coste para tareas que no requieren respuesta inmediata.",
@@ -212,11 +234,12 @@
       equiv_cache_zero: "Sin descuento de caché (0%)",
       equiv_cache_pct: "{pct}% de la entrada a tarifa de caché",
       sum_baseline_label: "Tu modelo base",
-      sum_cheapest_label: "Alternativa de pago más barata",
+      sum_cheapest_label: "Menor coste estimado (filtrados)",
       sum_savings_label: "Ahorro anual estimado",
       sum_per_month: "{cost}/mes",
       sum_per_year: "{cost}/año",
-      sum_vs_baseline: "{pct}% más barato que el base",
+      sum_vs_baseline: "{pct}% menos ({inM}M entr. · {outM}M sal. · {cache}% caché)",
+      sum_cost_disclaimer: "Solo coste · no valida calidad",
       sum_none_cheaper: "Tu modelo base ya es el más barato",
       sum_no_match: "Ningún modelo de pago coincide con los filtros",
       sim_disclaimer: "Nota: El simulador por tokens aplica a modelos de Texto y Código. Los modelos de Imagen y Audio/Vídeo tienen tarificación multimedia y pueden consultarse en sus pestañas correspondientes.",
@@ -244,7 +267,7 @@
       col_baseline: "vs. Base",
       col_caps: "Capacidades",
       badge_baseline: "Base",
-      badge_cheapest: "Más barata",
+      badge_cheapest: "Menor coste",
       tier_name_free: "Gratis",
       tier_name_budget: "Económico",
       tier_name_mid: "Medio",
@@ -280,6 +303,23 @@
       modal_fx: "Tipo de cambio aplicado",
       not_supported: "No soportado",
       active: "Activo",
+      audit_breakdown_title: "Auditoría del cálculo mensual",
+      audit_std_in: "Entrada estándar",
+      audit_cache_read: "Lectura de caché",
+      audit_cache_write: "Escritura de caché (10% refresco)",
+      audit_output: "Tokens de salida",
+      audit_total: "Total mensual estimado",
+      audit_batch_cache_note: "Batch API + Prompt Caching combinados (admitido en Anthropic).",
+      audit_batch_only_note: "Batch API activo; no se combina descuento de caché.",
+      audit_cache_write_note: "Incluye hipótesis de un 10% de refresco (escritura en caché).",
+      audit_sources_title: "Trazabilidad de tarifas",
+      audit_base_source: "Entrada / salida base",
+      audit_cache_source: "Lectura / escritura caché",
+      audit_batch_source: "Batch API",
+      audit_openrouter_link: "Verificar ruta y tarifa en OpenRouter ↗",
+      audit_eligibility_title: "Por qué pasó el filtro",
+      audit_elig_compat: "Apto para {preset}: categoría={cat}, contexto {ctx} >= {req}.",
+      audit_elig_all: "Mostrado sin filtro de compatibilidad (categoría={cat}, contexto {ctx}).",
       footer_author_role: "Preventa Tecnológica · Desarrollo de Negocio · Transformación con IA",
       footer_bio: "Más de 15 años trabajando en la intersección entre tecnología y negocio: desde el desarrollo full-stack y la dirección de proyectos hasta la gerencia de desarrollo de software y automatización, y hoy en preventa tecnológica, desarrollo de negocio y transformación digital con IA, uniendo arquitectura, viabilidad económica y gobernanza operativa.",
       footer_sources_title: "Fuentes y Datos Abiertos",
@@ -343,8 +383,10 @@
   function isCompatibleWithPreset(model, presetKey) {
     const cat = model.task_category || "text";
     if (cat !== "text" && cat !== "code") return false;
+    const reqSize = state.sim.reqSize || 0;
+    if (reqSize > 0 && (model.context_length || 0) < reqSize) return false;
     if (presetKey === "coding") return Boolean(model.supports_tools);
-    if (presetKey === "longctx") return (model.context_length || 0) >= 128000;
+    if (presetKey === "longctx") return (model.context_length || 0) >= Math.max(128000, reqSize);
     if (presetKey === "batch") return Boolean(model.supports_batch);
     return true;
   }
@@ -436,19 +478,50 @@
     return fmtNum(tokens, 0, 0);
   }
 
-  function computeMonthlyCost(model) {
+  function computeMonthlyBreakdown(model) {
     const { inputM, outputM, cachePct, batch } = state.sim;
     const useBatch = batch && model.supports_batch && model.batch_input_per_1m !== null && model.batch_output_per_1m !== null;
     const inRate = useBatch ? model.batch_input_per_1m : model.input_per_1m;
     const outRate = useBatch ? model.batch_output_per_1m : model.output_per_1m;
 
-    let inputCost = inputM * inRate;
-    if (!useBatch && cachePct > 0 && model.supports_prompt_caching && model.cache_read_per_1m !== null) {
-      const hitRatio = cachePct / 100;
-      inputCost = inputM * ((1 - hitRatio) * inRate + hitRatio * model.cache_read_per_1m);
+    const canCache = model.supports_prompt_caching && model.cache_read_per_1m !== null && cachePct > 0;
+    const applyCache = canCache && (!useBatch || Boolean(model.supports_batch_and_cache));
+
+    let stdInM = inputM;
+    let cacheReadM = 0;
+    let cacheWriteM = 0;
+
+    if (applyCache) {
+      cacheReadM = inputM * (cachePct / 100);
+      const uncachedM = Math.max(0, inputM - cacheReadM);
+      if (model.cache_write_per_1m !== null && model.cache_write_per_1m > 0) {
+        cacheWriteM = Math.min(uncachedM, cacheReadM * 0.10);
+      }
+      stdInM = Math.max(0, uncachedM - cacheWriteM);
     }
+
+    const standardInCost = stdInM * inRate;
+    const cacheReadCost = cacheReadM * (applyCache ? model.cache_read_per_1m : 0);
+    const cacheWriteCost = cacheWriteM * (model.cache_write_per_1m || 0);
     const outputCost = outputM * outRate;
-    return inputCost + outputCost;
+    const total = standardInCost + cacheReadCost + cacheWriteCost + outputCost;
+
+    return {
+      useBatch,
+      applyCache,
+      stdInM,
+      cacheReadM,
+      cacheWriteM,
+      standardInCost,
+      cacheReadCost,
+      cacheWriteCost,
+      outputCost,
+      total,
+    };
+  }
+
+  function computeMonthlyCost(model) {
+    return computeMonthlyBreakdown(model).total;
   }
 
   function applyStaticI18n() {
@@ -738,14 +811,20 @@
       const cheapest = paidRows.reduce((best, cur) => (cur.monthly_cost < best.monthly_cost ? cur : best), paidRows[0]);
       state.cheapestPaidModel = cheapest;
       document.getElementById("sim-sum-cheapest-cost").textContent = t("sum_per_month", { cost: fmtMonthly(cheapest.monthly_cost) });
-      document.getElementById("sim-sum-cheapest-name").textContent = `${cheapest.provider}: ${cheapest.name}`;
+      document.getElementById("sim-sum-cheapest-name").textContent = `${cheapest.provider}: ${cheapest.name} · ${t("sum_cost_disclaimer")}`;
 
       if (baselineCost > 0 && cheapest.monthly_cost < baselineCost) {
         const annualSave = (baselineCost - cheapest.monthly_cost) * 12;
-        const pctSave = Math.round(((baselineCost - cheapest.monthly_cost) / baselineCost) * 100);
-        const barPct = Math.max(4, Math.min(100, pctSave));
+        const rawPct = ((baselineCost - cheapest.monthly_cost) / baselineCost) * 100;
+        const clampedPct = cheapest.monthly_cost > 0 ? Math.min(99.9, rawPct) : 100;
+        const barPct = Math.max(4, Math.min(100, Math.round(clampedPct)));
         document.getElementById("sim-sum-savings-annual").textContent = t("sum_per_year", { cost: fmtMonthly(annualSave) });
-        document.getElementById("sim-sum-savings-pct").textContent = t("sum_vs_baseline", { pct: fmtNum(pctSave, 0) });
+        document.getElementById("sim-sum-savings-pct").textContent = t("sum_vs_baseline", {
+          pct: fmtNum(clampedPct, 1),
+          inM: state.sim.inputM,
+          outM: state.sim.outputM,
+          cache: state.sim.cachePct,
+        });
         document.getElementById("sim-bar-cheapest").style.width = `${barPct}%`;
       } else {
         document.getElementById("sim-sum-savings-annual").textContent = fmtMonthly(0);
@@ -1086,6 +1165,45 @@
       .map(([label, val]) => `<div class="detail-item"><span>${escapeHtml(label)}</span><strong>${escapeHtml(val)}</strong></div>`)
       .join("");
 
+    const auditEl = document.getElementById("modal-audit");
+    if (auditEl) {
+      const b = computeMonthlyBreakdown(model);
+      const srcs = model.pricing_sources || { base: "OpenRouter" };
+      const notes = [];
+      if (b.useBatch && b.applyCache) notes.push(t("audit_batch_cache_note"));
+      else if (b.useBatch && state.sim.cachePct > 0) notes.push(t("audit_batch_only_note"));
+      if (b.cacheWriteM > 0) notes.push(t("audit_cache_write_note"));
+
+      const reqTxt = state.sim.reqSize > 0 ? fmtCtx(state.sim.reqSize) : t("req_size_any");
+      const eligText = state.compatOnly
+        ? t("audit_elig_compat", { preset: state.activePreset, cat: categoryLabel(model.task_category), ctx: fmtCtx(model.context_length), req: reqTxt })
+        : t("audit_elig_all", { cat: categoryLabel(model.task_category), ctx: fmtCtx(model.context_length) });
+
+      const sourceUrl = model.source_url || `https://openrouter.ai/${model.id}`;
+      auditEl.innerHTML = `
+        <div class="audit-section">
+          <h3>${escapeHtml(t("audit_breakdown_title"))}</h3>
+          <div class="audit-row"><span>${escapeHtml(t("audit_std_in"))} (${fmtNum(b.stdInM, 1)}M)</span><span class="mono">${fmtMonthly(b.standardInCost)}</span></div>
+          <div class="audit-row"><span>${escapeHtml(t("audit_cache_read"))} (${fmtNum(b.cacheReadM, 1)}M)</span><span class="mono">${fmtMonthly(b.cacheReadCost)}</span></div>
+          <div class="audit-row"><span>${escapeHtml(t("audit_cache_write"))} (${fmtNum(b.cacheWriteM, 1)}M)</span><span class="mono">${fmtMonthly(b.cacheWriteCost)}</span></div>
+          <div class="audit-row"><span>${escapeHtml(t("audit_output"))} (${fmtNum(state.sim.outputM, 0)}M)</span><span class="mono">${fmtMonthly(b.outputCost)}</span></div>
+          <div class="audit-row audit-total"><span>${escapeHtml(t("audit_total"))}</span><span class="mono">${fmtMonthly(b.total)}</span></div>
+          ${notes.length ? `<p class="audit-meta">${escapeHtml(notes.join(" "))}</p>` : ""}
+        </div>
+        <div class="audit-section">
+          <h3>${escapeHtml(t("audit_sources_title"))}</h3>
+          <div class="audit-row"><span>${escapeHtml(t("audit_base_source"))}</span><span class="mono">${escapeHtml(srcs.base || "OpenRouter")}</span></div>
+          <div class="audit-row"><span>${escapeHtml(t("audit_cache_source"))}</span><span class="mono">${escapeHtml((srcs.cache_read || "—") + " / " + (srcs.cache_write || "—"))}</span></div>
+          <div class="audit-row"><span>${escapeHtml(t("audit_batch_source"))}</span><span class="mono">${escapeHtml(srcs.batch || "—")}</span></div>
+          <a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="audit-source-link">${escapeHtml(t("audit_openrouter_link"))}</a>
+        </div>
+        <div class="audit-section">
+          <h3>${escapeHtml(t("audit_eligibility_title"))}</h3>
+          <p class="audit-meta">${escapeHtml(eligText)}</p>
+        </div>
+      `;
+    }
+
     document.getElementById("model-modal").hidden = false;
   }
 
@@ -1125,6 +1243,8 @@
       document.getElementById("sim-cache-pct").value = state.sim.cachePct;
       document.getElementById("sim-cache-pct-val").textContent = state.sim.cachePct + "%";
       document.getElementById("sim-batch-toggle").checked = state.sim.batch;
+      const reqEl = document.getElementById("sim-req-size");
+      if (reqEl) reqEl.value = String(state.sim.reqSize || 0);
       updateSliderTracks();
       renderTable(true);
     };
@@ -1149,6 +1269,11 @@
 
     document.getElementById("sim-compat-toggle").addEventListener("change", (e) => {
       state.compatOnly = e.target.checked;
+      populateBaselineOptions();
+      renderTable(true);
+    });
+    document.getElementById("sim-req-size").addEventListener("change", (e) => {
+      state.sim.reqSize = Number(e.target.value);
       populateBaselineOptions();
       renderTable(true);
     });

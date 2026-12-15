@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body>
   <header class="site-header">
@@ -184,6 +184,16 @@
               <span data-i18n="sim_compat_label">Compatible models only</span>
             </label>
             <button type="button" class="help-tip" data-i18n-tip="tip_compat" data-tip="Filters both the table and baseline selector to models suited for the active preset (e.g. excludes image/audio generators from Coding Agent)." aria-label="Compatibility filter help">?</button>
+          </div>
+          <div class="baseline-select-wrap">
+            <label for="sim-req-size" data-i18n="sim_req_size_label">Min. Request Context</label>
+            <select id="sim-req-size">
+              <option value="0" data-i18n="req_size_any">Any context</option>
+              <option value="32000" selected>32K+ tokens</option>
+              <option value="128000">128K+ tokens</option>
+              <option value="256000">256K+ tokens</option>
+              <option value="1000000">1M+ tokens</option>
+            </select>
           </div>
           <div class="baseline-select-wrap">
             <span class="label-with-tip">
@@ -451,10 +461,11 @@
         </div>
       </div>
       <div id="modal-body" class="modal-body"></div>
+      <div id="modal-audit" class="modal-audit"></div>
     </div>
   </div>
 
-  <script src="data/bootstrap.js?v=25"></script>
-  <script src="app.js?v=25"></script>
+  <script src="data/bootstrap.js?v=26"></script>
+  <script src="app.js?v=26"></script>
 </body>
 </html>
