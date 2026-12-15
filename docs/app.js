@@ -78,6 +78,7 @@
       sum_vs_baseline: "{pct}% cheaper than baseline",
       sum_none_cheaper: "Baseline is already lowest",
       sum_no_match: "No paid model matches filters",
+      sim_disclaimer: "Note: Token-based cost simulation applies to Text & Code LLMs. Image and Audio/Video generators use media-unit pricing and can be browsed in their respective tabs below.",
       search_placeholder: "Search model name or ID (e.g. claude, gpt-4o, deepseek)...",
       all_providers: "All Providers",
       tier_all: "All",
@@ -204,6 +205,7 @@
       sum_vs_baseline: "{pct}% más barato que el base",
       sum_none_cheaper: "Tu modelo base ya es el más barato",
       sum_no_match: "Ningún modelo de pago coincide con los filtros",
+      sim_disclaimer: "Nota: El simulador por tokens aplica a modelos de Texto y Código. Los modelos de Imagen y Audio/Vídeo tienen tarificación multimedia y pueden consultarse en sus pestañas correspondientes.",
       search_placeholder: "Buscar modelo o ID (ej. claude, gpt-4o, deepseek)...",
       all_providers: "Todos los proveedores",
       tier_all: "Todos",
@@ -305,6 +307,10 @@
   function categoryLabel(catKey) {
     const key = "cat_" + String(catKey || "text");
     return t(key);
+  }
+
+  function isMediaCategory() {
+    return state.category === "image" || state.category === "audio_video";
   }
 
   function isCompatibleWithPreset(model, presetKey) {
@@ -728,13 +734,14 @@
 
   function buildRowHtml(m, options = {}) {
     const { isPinnedCheapest = false, isBaseline = false } = options;
+    const isMediaModel = m.task_category === "image" || m.task_category === "audio_video";
     const tierBadgeClass =
       m.tier === "free" ? "badge-green" :
       m.tier === "budget" ? "badge-accent" :
       m.tier === "mid" ? "badge-amber" : "badge-red";
 
     let deltaHtml = "<span class='badge badge-muted'>—</span>";
-    if (m.vs_baseline !== null) {
+    if (!isMediaModel && m.vs_baseline !== null) {
       if (m.id === state.baselineId) {
         deltaHtml = `<span class="badge badge-accent">${escapeHtml(t("badge_baseline"))}</span>`;
       } else if (m.vs_baseline <= -1) {
@@ -776,7 +783,7 @@
         <td class="num">${fmtUsd(m.input_per_1m, 3)}</td>
         <td class="num">${fmtUsd(m.output_per_1m, 3)}</td>
         <td class="num"><strong>${fmtUsd(m.blended_per_1m, 3)}</strong></td>
-        <td class="num col-sim-highlight"><strong>${fmtMonthly(m.monthly_cost)}</strong></td>
+        <td class="num col-sim-highlight"><strong>${isMediaModel ? "—" : fmtMonthly(m.monthly_cost)}</strong></td>
         <td class="num col-sim-highlight">${deltaHtml}</td>
         <td class="caps-cell"><div class="cap-tags">${caps.join("")}</div></td>
       </tr>
@@ -831,16 +838,22 @@
     const clearBtn = document.getElementById("clear-filters-btn");
     if (clearBtn) clearBtn.hidden = !hasFilters;
 
+    const simCard = document.querySelector(".simulator-card");
+    const mediaMode = isMediaCategory();
+    if (simCard) simCard.classList.toggle("is-media-mode", mediaMode);
+
     let pinnedHtml = "";
     const pinnedIds = new Set();
-    if (baselineModel) {
-      const pinnedBaseline = { ...baselineModel, monthly_cost: baselineCost, vs_baseline: 0 };
-      pinnedHtml += buildRowHtml(pinnedBaseline, { isBaseline: true });
-      pinnedIds.add(baselineModel.id);
-    }
-    if (state.cheapestPaidModel && !pinnedIds.has(state.cheapestPaidModel.id)) {
-      pinnedHtml += buildRowHtml(state.cheapestPaidModel, { isPinnedCheapest: true });
-      pinnedIds.add(state.cheapestPaidModel.id);
+    if (!mediaMode) {
+      if (baselineModel) {
+        const pinnedBaseline = { ...baselineModel, monthly_cost: baselineCost, vs_baseline: 0 };
+        pinnedHtml += buildRowHtml(pinnedBaseline, { isBaseline: true });
+        pinnedIds.add(baselineModel.id);
+      }
+      if (state.cheapestPaidModel && !pinnedIds.has(state.cheapestPaidModel.id)) {
+        pinnedHtml += buildRowHtml(state.cheapestPaidModel, { isPinnedCheapest: true });
+        pinnedIds.add(state.cheapestPaidModel.id);
+      }
     }
 
     const bodyRows = rows.filter((r) => !pinnedIds.has(r.id));

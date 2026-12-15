@@ -823,6 +823,29 @@ body {
   transition: width 0.25s ease;
 }
 
+.sim-disclaimer {
+  margin: 14px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--border-strong);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-2);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.simulator-card.is-media-mode .simulator-grid,
+.simulator-card.is-media-mode .sim-summary-bar {
+  opacity: 0.42;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.simulator-card.is-media-mode .sim-disclaimer {
+  border-left-color: var(--accent);
+  color: var(--text);
+}
+
 select, input[type="search"] {
   background: var(--surface-2);
   color: var(--text);
