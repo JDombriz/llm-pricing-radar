@@ -18,6 +18,7 @@
   const I18N = {
     en: {
       subtitle: "Live OpenRouter + LiteLLM cost, context & capability index",
+      guide_btn: "Guide",
       open_data: "Open Data ▾",
       github_repo: "GitHub Repo ↗",
       clear_filters: "Clear filters",
@@ -144,9 +145,20 @@
       footer_sources_title: "Data Sources & Open Data",
       footer_sources_desc: "Synced daily at 06:00 UTC via GitHub Actions from OpenRouter Models API, LiteLLM Cost Map, and ECB reference FX rates (Frankfurter).",
       footer_license: "MIT License · Built by JDombriz",
+      brief_title: "Welcome to LLM Pricing Radar",
+      brief_subtitle: "Compare real-world AI model costs in 15 seconds",
+      brief_step1_title: "Simulate your real workload",
+      brief_step1_desc: "Pick a preset (RAG Chatbot, Coding Agent, Long-Context Docs, Nightly Batch) or adjust the sliders with page & daily request equivalents.",
+      brief_step2_title: "Compare at a glance",
+      brief_step2_desc: "Your Baseline model stays pinned in blue (Row 1) right above the Cheapest Paid alternative in green (Row 2), showing live monthly cost and annual savings.",
+      brief_step3_title: "Filter with precision",
+      brief_step3_desc: "Filter by task category (Text, Code, Image, Audio/Video) and capabilities, switch EN | ES for live ECB EUR conversion, and click any row for full specs.",
+      brief_dont_show: "Don't show again on startup",
+      brief_start: "Start exploring →",
     },
     es: {
       subtitle: "Índice en vivo de costes, contexto y capacidades (OpenRouter + LiteLLM)",
+      guide_btn: "Guía",
       open_data: "Datos abiertos ▾",
       github_repo: "Ver repositorio ↗",
       clear_filters: "Limpiar filtros",
@@ -273,6 +285,16 @@
       footer_sources_title: "Fuentes y Datos Abiertos",
       footer_sources_desc: "Sincronizado cada día a las 06:00 UTC mediante GitHub Actions desde OpenRouter Models API, LiteLLM Cost Map y el tipo de cambio de referencia del BCE (Frankfurter).",
       footer_license: "Licencia MIT · Creado por JDombriz",
+      brief_title: "Bienvenido a LLM Pricing Radar",
+      brief_subtitle: "Compara costes reales de modelos de IA en 15 segundos",
+      brief_step1_title: "Simula tu consumo real",
+      brief_step1_desc: "Elige un escenario (Chatbot RAG, Agente de código, Docs largos, Batch nocturno) o ajusta los deslizadores con equivalencias en páginas y consultas/día.",
+      brief_step2_title: "Compara de un vistazo",
+      brief_step2_desc: "Tu modelo Base queda fijado en azul (Fila 1) justo encima de la alternativa de pago más barata en verde (Fila 2), con el ahorro anual en vivo.",
+      brief_step3_title: "Filtra con precisión",
+      brief_step3_desc: "Filtra por categoría (Texto, Código, Imagen, Audio/Vídeo) y capacidades, alterna EN | ES para ver precios en euros (BCE) y pulsa cualquier fila para ver su ficha.",
+      brief_dont_show: "No volver a mostrar al inicio",
+      brief_start: "Empezar →",
     },
   };
 
@@ -1288,9 +1310,52 @@
     });
   }
 
+  function initBriefing() {
+    const modal = document.getElementById("briefing-modal");
+    const dontShow = document.getElementById("briefing-dont-show");
+    const openBtn = document.getElementById("guide-open-btn");
+    const closeBtn = document.getElementById("briefing-close");
+    const startBtn = document.getElementById("briefing-start");
+    if (!modal || !dontShow) return;
+
+    const persistPref = () => {
+      if (dontShow.checked) {
+        localStorage.setItem("lpr-hide-briefing", "1");
+      } else {
+        localStorage.removeItem("lpr-hide-briefing");
+      }
+    };
+
+    const openBriefing = () => {
+      dontShow.checked = localStorage.getItem("lpr-hide-briefing") === "1";
+      modal.hidden = false;
+    };
+
+    const closeBriefing = () => {
+      persistPref();
+      modal.hidden = true;
+    };
+
+    dontShow.addEventListener("change", persistPref);
+    if (openBtn) openBtn.addEventListener("click", openBriefing);
+    if (closeBtn) closeBtn.addEventListener("click", closeBriefing);
+    if (startBtn) startBtn.addEventListener("click", closeBriefing);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeBriefing();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeBriefing();
+    });
+
+    if (localStorage.getItem("lpr-hide-briefing") !== "1") {
+      openBriefing();
+    }
+  }
+
   async function boot() {
     initTheme();
     initLang();
+    initBriefing();
     await loadData();
     renderFxBanner();
     updateTierButtonLabels();

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
   <header class="site-header">
@@ -29,6 +29,11 @@
       </div>
 
       <div class="header-actions">
+        <button id="guide-open-btn" type="button" class="btn btn-ghost btn-sm">
+          <span aria-hidden="true">?</span>
+          <span data-i18n="guide_btn">Guide</span>
+        </button>
+
         <details id="data-dropdown" class="dropdown">
           <summary class="btn btn-secondary btn-sm" data-i18n="open_data">Open Data ▾</summary>
           <div class="dropdown-menu" role="menu">
@@ -380,6 +385,54 @@
   <!-- Chart Tooltip -->
   <div id="chart-tooltip" class="chart-tooltip" hidden></div>
 
+  <!-- Onboarding Briefing Modal -->
+  <div id="briefing-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="briefing-title">
+    <div class="modal-dialog card brief-dialog">
+      <div class="modal-header">
+        <div class="brief-header-left">
+          <img src="assets/logo.png" alt="LLM Pricing Radar logo" class="brand-logo" width="38" height="38">
+          <div>
+            <h2 id="briefing-title" data-i18n="brief_title">Welcome to LLM Pricing Radar</h2>
+            <p class="subtitle" data-i18n="brief_subtitle">Compare real-world AI model costs in 15 seconds</p>
+          </div>
+        </div>
+        <button id="briefing-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close briefing">✕</button>
+      </div>
+
+      <div class="brief-steps">
+        <div class="brief-step">
+          <span class="brief-step-num mono">1</span>
+          <div>
+            <strong data-i18n="brief_step1_title">Simulate your real workload</strong>
+            <p data-i18n="brief_step1_desc">Pick a preset (RAG Chatbot, Coding Agent, Long-Context Docs, Nightly Batch) or adjust the sliders with page &amp; daily request equivalents.</p>
+          </div>
+        </div>
+        <div class="brief-step">
+          <span class="brief-step-num mono">2</span>
+          <div>
+            <strong data-i18n="brief_step2_title">Compare at a glance</strong>
+            <p data-i18n="brief_step2_desc">Your Baseline model stays pinned in blue (Row 1) right above the Cheapest Paid alternative in green (Row 2), showing live monthly cost and annual savings.</p>
+          </div>
+        </div>
+        <div class="brief-step">
+          <span class="brief-step-num mono">3</span>
+          <div>
+            <strong data-i18n="brief_step3_title">Filter with precision</strong>
+            <p data-i18n="brief_step3_desc">Filter by task category (Text, Code, Image, Audio/Video) and capabilities, switch EN | ES for live ECB EUR conversion, and click any row for full specs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="brief-footer">
+        <label class="toggle-check">
+          <input id="briefing-dont-show" type="checkbox">
+          <span data-i18n="brief_dont_show">Don't show again on startup</span>
+        </label>
+        <button id="briefing-start" type="button" class="btn btn-primary btn-sm" data-i18n="brief_start">Start exploring →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Model Detail Modal -->
   <div id="model-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog card">
@@ -401,7 +454,7 @@
     </div>
   </div>
 
-  <script src="data/bootstrap.js?v=23"></script>
-  <script src="app.js?v=23"></script>
+  <script src="data/bootstrap.js?v=24"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>
