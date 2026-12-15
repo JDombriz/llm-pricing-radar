@@ -25,6 +25,10 @@
   --red: #ff7b72;
   --red-soft: rgba(255, 123, 114, 0.15);
   --purple: #C5C0C9;
+  --chart-free: #DDFF55;
+  --chart-budget: #56CCF2;
+  --chart-mid: #FFAA5C;
+  --chart-flagship: #C792EA;
   --shadow: 0 10px 30px rgba(0, 12, 20, 0.48), inset 0 1px 0 rgba(246, 242, 232, 0.06);
   --radius: 12px;
 }
@@ -52,6 +56,10 @@ html[data-theme="light"] {
   --red: #b91c1c;
   --red-soft: rgba(185, 28, 28, 0.12);
   --purple: #6b5f75;
+  --chart-free: #65A30D;
+  --chart-budget: #0284C7;
+  --chart-mid: #D97706;
+  --chart-flagship: #7C3AED;
   --shadow: 0 4px 18px rgba(0, 34, 51, 0.07);
 }
 
@@ -1061,6 +1069,28 @@ tbody.sim-flash td.col-sim-highlight {
 .chart-hint {
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
 .svg-wrap {

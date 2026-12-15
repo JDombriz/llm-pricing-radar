@@ -9,10 +9,10 @@
   };
 
   const TIER_COLORS = {
-    free: "#DDFF55",
-    budget: "#C0D6EA",
-    mid: "#C5C0C9",
-    flagship: "#11425D",
+    free: "var(--chart-free)",
+    budget: "var(--chart-budget)",
+    mid: "var(--chart-mid)",
+    flagship: "var(--chart-flagship)",
   };
 
   const I18N = {
@@ -842,12 +842,17 @@
       .map((m) => {
         const cx = xScale(m.context_length).toFixed(1);
         const cy = yScale(m.blended_per_1m).toFixed(1);
-        const fill = TIER_COLORS[m.tier] || "#4f8cff";
-        return `<circle class="scatter-pt" data-model-id="${escapeHtml(m.id)}" cx="${cx}" cy="${cy}" r="4.5" fill="${fill}" fill-opacity="0.82" stroke="var(--surface)" stroke-width="1" style="cursor:pointer" />`;
+        const fill = TIER_COLORS[m.tier] || "var(--chart-budget)";
+        return `<circle class="scatter-pt" data-model-id="${escapeHtml(m.id)}" cx="${cx}" cy="${cy}" r="5" fill="${fill}" fill-opacity="0.9" stroke="var(--surface)" stroke-width="1.2" style="cursor:pointer" />`;
       })
       .join("");
 
+    const legendHtml = ["budget", "mid", "flagship"]
+      .map((tk) => `<span class="chart-legend-item"><span class="legend-dot" style="background:${TIER_COLORS[tk]}"></span>${escapeHtml(tierLabel(tk))}</span>`)
+      .join("");
+
     wrap.innerHTML = `
+      <div class="chart-legend" aria-hidden="true">${legendHtml}</div>
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price versus Context Window scatter plot">
         ${gridLines}
         <text x="${W / 2}" y="${H - 4}" fill="var(--text-muted)" font-size="11" text-anchor="middle">${escapeHtml(t("chart_x_axis"))}</text>
@@ -904,9 +909,9 @@
         const barH = (val / maxVal) * plotH;
         const x = pad.left + i * step + (step - barW) / 2;
         const y = pad.top + plotH - barH;
-        const color = TIER_COLORS[tierKey] || "#4f8cff";
+        const color = TIER_COLORS[tierKey] || "var(--chart-budget)";
         return `
-          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="6" fill="${color}" fill-opacity="0.88" />
+          <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="6" fill="${color}" fill-opacity="0.95" stroke="var(--border-strong)" stroke-width="1" />
           <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">${fmtUsd(val, 2)}</text>
           <text x="${(x + barW / 2).toFixed(1)}" y="${H - 22}" fill="var(--text)" font-size="11" text-anchor="middle">${escapeHtml(tierLabel(tierKey))}</text>
           <text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${fmtNum(counts[tierKey] || 0, 0)}</text>
