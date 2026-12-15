@@ -144,6 +144,18 @@ body {
   color: var(--text-muted);
 }
 
+.version-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
