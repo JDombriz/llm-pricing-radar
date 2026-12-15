@@ -9,10 +9,10 @@
   };
 
   const TIER_COLORS = {
-    free: "#22c55e",
-    budget: "#4f8cff",
-    mid: "#f59e0b",
-    flagship: "#a855f7",
+    free: "#DDFF55",
+    budget: "#C0D6EA",
+    mid: "#C5C0C9",
+    flagship: "#11425D",
   };
 
   const I18N = {
@@ -678,11 +678,11 @@
     }
 
     const caps = [];
-    if (m.supports_vision) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_vision"))}</span>`);
-    if (m.supports_tools) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_tools"))}</span>`);
-    if (m.supports_reasoning) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_reasoning"))}</span>`);
-    if (m.supports_prompt_caching) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_caching"))}</span>`);
-    if (m.supports_batch) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_batch"))}</span>`);
+    if (m.supports_vision) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_vision"))}' aria-label='${escapeHtml(t("cap_vision"))}'>👁</span>`);
+    if (m.supports_tools) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_tools"))}' aria-label='${escapeHtml(t("cap_tools"))}'>🔧</span>`);
+    if (m.supports_reasoning) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_reasoning"))}' aria-label='${escapeHtml(t("cap_reasoning"))}'>🧠</span>`);
+    if (m.supports_prompt_caching) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_caching"))}' aria-label='${escapeHtml(t("cap_caching"))}'>⚡</span>`);
+    if (m.supports_batch) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_batch"))}' aria-label='${escapeHtml(t("cap_batch"))}'>📦</span>`);
 
     const rowClass = isPinnedCheapest
       ? ' class="cheapest-row"'
