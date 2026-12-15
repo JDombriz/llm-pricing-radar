@@ -12,6 +12,8 @@ CSV_COLUMNS = [
     "name",
     "provider",
     "tier",
+    "task_category",
+    "modality",
     "context_length",
     "max_output_tokens",
     "input_per_1m",

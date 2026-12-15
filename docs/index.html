@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
   <header class="site-header">
@@ -173,12 +173,20 @@
             </label>
             <button type="button" class="help-tip" data-i18n-tip="tip_batch" data-tip="Asynchronous processing (usually 24h turnaround) at ~50% lower cost for non-real-time jobs." aria-label="Batch API help">?</button>
           </div>
+          <div class="toggle-row">
+            <label class="toggle-check">
+              <input id="sim-compat-toggle" type="checkbox" checked>
+              <span data-i18n="sim_compat_label">Compatible models only</span>
+            </label>
+            <button type="button" class="help-tip" data-i18n-tip="tip_compat" data-tip="Filters both the table and baseline selector to models suited for the active preset (e.g. excludes image/audio generators from Coding Agent)." aria-label="Compatibility filter help">?</button>
+          </div>
           <div class="baseline-select-wrap">
             <span class="label-with-tip">
               <label for="sim-baseline" data-i18n="sim_baseline_label">Compare vs. Baseline Model</label>
               <button type="button" class="help-tip" data-i18n-tip="tip_baseline" data-tip="Your current reference model. The table compares every alternative's monthly cost against this baseline." aria-label="Baseline model help">?</button>
             </span>
             <select id="sim-baseline"></select>
+            <span id="sim-compat-note" class="compat-note"></span>
           </div>
         </div>
       </div>
@@ -218,6 +226,16 @@
           <select id="provider-filter" aria-label="Filter by provider">
             <option value="" data-i18n="all_providers">All Providers</option>
           </select>
+        </div>
+
+        <div class="toolbar-row toolbar-cats">
+          <div class="cat-pills" role="group" aria-label="Filter by task category">
+            <button type="button" class="pill cat-btn active" data-cat="all" data-i18n="cat_all">All Tasks</button>
+            <button type="button" class="pill cat-btn" data-cat="text"><span aria-hidden="true">💬</span> <span data-i18n="cat_text">Text / Chat</span></button>
+            <button type="button" class="pill cat-btn" data-cat="code"><span aria-hidden="true">💻</span> <span data-i18n="cat_code">Code</span></button>
+            <button type="button" class="pill cat-btn" data-cat="image"><span aria-hidden="true">🎨</span> <span data-i18n="cat_image">Image Gen</span></button>
+            <button type="button" class="pill cat-btn" data-cat="audio_video"><span aria-hidden="true">🎵</span> <span data-i18n="cat_audio_video">Audio / Video</span></button>
+          </div>
         </div>
 
         <div class="toolbar-row toolbar-filters">
@@ -376,7 +394,7 @@
     </div>
   </div>
 
-  <script src="data/bootstrap.js?v=20"></script>
-  <script src="app.js?v=20"></script>
+  <script src="data/bootstrap.js?v=21"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>

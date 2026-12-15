@@ -39,6 +39,7 @@ LITELLM_PROVIDER_PREFIXES: dict[str, tuple[str, ...]] = {
 }
 
 ROUTING_MODIFIERS = (":nitro", ":floor", ":online", ":exacto")
+CODE_MODEL_KEYWORDS = ("coder", "codex", "codestral", "devstral", "-code", "starcoder")
 
 
 def _to_float(value: Any) -> float | None:
@@ -76,6 +77,23 @@ def classify_tier(blended_per_1m: float) -> str:
     if blended_per_1m <= 3.00:
         return "mid"
     return "flagship"
+
+
+def classify_task_category(
+    model_id: str,
+    name: str,
+    output_modalities: list[str],
+) -> str:
+    """Classify a model's primary task category inspired by Hugging Face tasks."""
+    out_set = {m.lower() for m in output_modalities}
+    if "image" in out_set:
+        return "image"
+    if "audio" in out_set or "video" in out_set:
+        return "audio_video"
+    haystack = f"{model_id} {name}".lower()
+    if any(kw in haystack for kw in CODE_MODEL_KEYWORDS):
+        return "code"
+    return "text"
 
 
 def _match_litellm_entry(
@@ -117,10 +135,13 @@ def _build_summary(
 
     tier_counts: dict[str, int] = {"free": 0, "budget": 0, "mid": 0, "flagship": 0}
     tier_blended: dict[str, list[float]] = {"free": [], "budget": [], "mid": [], "flagship": []}
+    category_counts: dict[str, int] = {"text": 0, "code": 0, "image": 0, "audio_video": 0}
     for m in models:
         tier = m["tier"]
         tier_counts[tier] = tier_counts.get(tier, 0) + 1
         tier_blended.setdefault(tier, []).append(m["blended_per_1m"])
+        cat = m.get("task_category", "text")
+        category_counts[cat] = category_counts.get(cat, 0) + 1
 
     tier_medians = {
         tier: round(median(vals), 6) if vals else 0.0
@@ -154,6 +175,7 @@ def _build_summary(
         "median_output_per_1m": round(median(output_vals), 6) if output_vals else 0.0,
         "tier_counts": tier_counts,
         "tier_medians": tier_medians,
+        "category_counts": category_counts,
         "cheapest_paid_model": (
             {
                 "id": cheapest_paid["id"],
@@ -257,7 +279,10 @@ def normalize_models(
                 max_output_tokens = ll_entry.get("max_output_tokens")
 
         arch = raw.get("architecture") or {}
-        input_modalities = [str(m).lower() for m in (arch.get("input_modalities") or [])]
+        input_modalities = sorted({str(m).lower() for m in (arch.get("input_modalities") or ["text"])})
+        output_modalities = sorted({str(m).lower() for m in (arch.get("output_modalities") or ["text"])})
+        modality = str(arch.get("modality") or f"{'+'.join(input_modalities)}->{'+'.join(output_modalities)}")
+        task_category = classify_task_category(model_id, name, output_modalities)
         supported_params = {str(p).lower() for p in (raw.get("supported_parameters") or [])}
 
         supports_vision = "image" in input_modalities
@@ -285,6 +310,10 @@ def normalize_models(
                 "batch_input_per_1m": batch_in,
                 "batch_output_per_1m": batch_out,
                 "tier": tier,
+                "task_category": task_category,
+                "modality": modality,
+                "input_modalities": input_modalities,
+                "output_modalities": output_modalities,
                 "supports_vision": supports_vision,
                 "supports_tools": supports_tools,
                 "supports_reasoning": supports_reasoning,

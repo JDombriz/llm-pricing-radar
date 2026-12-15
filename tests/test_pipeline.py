@@ -56,6 +56,27 @@ class TestNormalizeModels(unittest.TestCase):
                 "context_length": 131072,
                 "pricing": {"prompt": "0", "completion": "0"},
             },
+            {
+                "id": "google/gemini-3-pro-image",
+                "name": "Nano Banana Pro",
+                "context_length": 131072,
+                "pricing": {"prompt": "0.000002", "completion": "0.000012"},
+                "architecture": {"input_modalities": ["text", "image"], "output_modalities": ["text", "image"], "modality": "text+image->text+image"},
+            },
+            {
+                "id": "google/lyria-3-pro-preview",
+                "name": "Lyria 3 Pro",
+                "context_length": 131072,
+                "pricing": {"prompt": "0.000001", "completion": "0.000005"},
+                "architecture": {"input_modalities": ["text"], "output_modalities": ["text", "audio"], "modality": "text->text+audio"},
+            },
+            {
+                "id": "openai/gpt-5.3-codex",
+                "name": "GPT-5.3-Codex",
+                "context_length": 400000,
+                "pricing": {"prompt": "0.000002", "completion": "0.000008"},
+                "supported_parameters": ["tools", "reasoning"],
+            },
         ]
 
         raw_ll = {
@@ -76,6 +97,9 @@ class TestNormalizeModels(unittest.TestCase):
             "openai/gpt-4o",
             "deepseek/deepseek-chat",
             "meta-llama/llama-3.3-70b-instruct:free",
+            "google/gemini-3-pro-image",
+            "google/lyria-3-pro-preview",
+            "openai/gpt-5.3-codex",
         })
 
         gpt4o = models["openai/gpt-4o"]
@@ -95,7 +119,11 @@ class TestNormalizeModels(unittest.TestCase):
 
         self.assertEqual(models["deepseek/deepseek-chat"]["tier"], "budget")
         self.assertEqual(models["meta-llama/llama-3.3-70b-instruct:free"]["tier"], "free")
-        self.assertEqual(result["summary"]["total_models"], 3)
+        self.assertEqual(gpt4o["task_category"], "text")
+        self.assertEqual(models["openai/gpt-5.3-codex"]["task_category"], "code")
+        self.assertEqual(models["google/gemini-3-pro-image"]["task_category"], "image")
+        self.assertEqual(models["google/lyria-3-pro-preview"]["task_category"], "audio_video")
+        self.assertEqual(result["summary"]["total_models"], 6)
         self.assertEqual(result["summary"]["date"], "2026-12-15")
         self.assertEqual(result["summary"]["fx"]["usd_to_eur"], 0.92989)
 

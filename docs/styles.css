@@ -550,7 +550,7 @@ body {
   color: var(--text-muted);
 }
 
-.preset-pills, .tier-pills, .cap-pills {
+.preset-pills, .tier-pills, .cap-pills, .cat-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -670,6 +670,12 @@ body {
   gap: 4px;
   font-size: 0.77rem;
   color: var(--text-muted);
+}
+
+.compat-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  min-height: 1.05em;
 }
 
 .label-with-tip, .th-with-tip {
