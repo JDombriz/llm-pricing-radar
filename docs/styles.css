@@ -370,7 +370,7 @@ body {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  align-items: end;
+  align-items: start;
 }
 
 .slider-group {
@@ -382,6 +382,7 @@ body {
 .slider-label {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 0.82rem;
 }
 
@@ -391,10 +392,22 @@ body {
   cursor: pointer;
 }
 
+.slider-equiv {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  min-height: 1.1em;
+}
+
 .sim-controls-extra {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .toggle-check {
@@ -409,6 +422,130 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.label-with-tip, .th-with-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Help Tooltip (?) */
+.help-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+  text-transform: none;
+  flex-shrink: 0;
+}
+
+.help-tip:hover, .help-tip:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.help-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.help-tip:hover::after, .help-tip:focus-visible::after {
+  opacity: 1;
+}
+
+/* Live Result Summary Bar inside Simulator */
+.sim-summary-bar {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sim-sum-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  text-align: left;
+  color: var(--text);
+}
+
+.sim-sum-clickable {
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.sim-sum-clickable:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.sim-sum-savings {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: var(--green-soft);
+}
+
+.sim-sum-label {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.sim-sum-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sim-sum-accent {
+  color: var(--accent);
+}
+
+.sim-sum-green {
+  color: var(--green);
+}
+
+.sim-sum-sub {
   font-size: 0.78rem;
   color: var(--text-muted);
 }
@@ -561,6 +698,29 @@ tbody tr:hover {
   background: var(--surface-2);
 }
 
+/* Pinned Baseline Row & Simulator Column Highlight */
+tbody tr.baseline-row {
+  background: var(--accent-soft);
+  border-bottom: 2px solid var(--accent);
+}
+
+tbody tr.baseline-row td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.col-sim-highlight {
+  background: rgba(79, 140, 255, 0.05);
+}
+
+@keyframes simPulse {
+  0% { background-color: var(--accent-soft); }
+  100% { background-color: rgba(79, 140, 255, 0.05); }
+}
+
+tbody.sim-flash td.col-sim-highlight {
+  animation: simPulse 0.55s ease-out;
+}
+
 .model-name-cell {
   max-width: 260px;
   overflow: hidden;
@@ -669,7 +829,7 @@ tbody tr:hover {
 }
 
 @media (max-width: 640px) {
-  .kpi-grid, .simulator-grid, .modal-body {
+  .kpi-grid, .simulator-grid, .sim-summary-bar, .modal-body {
     grid-template-columns: 1fr;
   }
   .download-links {

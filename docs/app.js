@@ -15,19 +15,215 @@
     flagship: "#a855f7",
   };
 
+  const I18N = {
+    en: {
+      subtitle: "Live OpenRouter + LiteLLM cost, context & capability index",
+      light_mode: "Light mode",
+      dark_mode: "Dark mode",
+      updated: "Updated",
+      kpi_active: "Active Models",
+      kpi_providers: "Providers",
+      kpi_median: "Median Blended / 1M",
+      kpi_median_sub: "3:1 input/output mix",
+      kpi_cheapest: "Cheapest Paid Model",
+      kpi_largest: "Largest Context",
+      paid_free: "{paid} paid · {free} free",
+      litellm_matched: "{n} LiteLLM matched",
+      changelog_title: "Market Changelog",
+      changelog_none: "No history",
+      changelog_empty: "No changelog entries recorded yet.",
+      changelog_baseline: "Baseline ({date})",
+      changelog_events: "{n} events on {date}",
+      changelog_baseline_item: "Initial baseline snapshot recorded.",
+      changelog_no_changes: "No price or catalog changes detected.",
+      sim_title: "Monthly Cost Simulator",
+      sim_desc: "Estimate monthly API spend across all models with prompt caching and Batch API discounts.",
+      preset_rag: "RAG Chatbot",
+      preset_coding: "Coding Agent",
+      preset_longctx: "Long-Context Docs",
+      preset_batch: "Nightly Batch",
+      sim_input_label: "Monthly Input Tokens",
+      sim_output_label: "Monthly Output Tokens",
+      sim_cache_label: "Cache Hit Rate",
+      sim_batch_label: "Use Batch API (where supported)",
+      sim_baseline_label: "Compare vs. Baseline Model",
+      tip_cache: "Percentage of repeated prompt/context tokens served from cache at a lower rate (on supported models).",
+      tip_batch: "Asynchronous processing (usually 24h turnaround) at ~50% lower cost for non-real-time jobs.",
+      tip_baseline: "Your current reference model. The table compares every alternative's monthly cost against this baseline.",
+      tip_blended: "Weighted average price assuming 75% input tokens and 25% output tokens.",
+      equiv_input: "≈ {pages} pages · ~{reqs} req/day",
+      equiv_output: "≈ {pages} pages of replies",
+      equiv_cache_batch: "Caching disabled when Batch API is active",
+      equiv_cache_zero: "No cache discount applied (0%)",
+      equiv_cache_pct: "{pct}% of input billed at cached rate",
+      sum_baseline_label: "Your Baseline Model",
+      sum_cheapest_label: "Cheapest Paid Match",
+      sum_savings_label: "Est. Annual Savings",
+      sum_per_month: "{cost}/mo",
+      sum_per_year: "{cost}/yr",
+      sum_vs_baseline: "{pct}% cheaper than baseline",
+      sum_none_cheaper: "Baseline is already lowest",
+      sum_no_match: "No paid model matches filters",
+      search_placeholder: "Search model name or ID (e.g. claude, gpt-4o, deepseek)...",
+      all_providers: "All Providers",
+      tier_all: "All",
+      tier_free: "Free",
+      tier_budget: "Budget (≤$0.50)",
+      tier_mid: "Mid (≤$3)",
+      tier_flagship: "Flagship (>$3)",
+      cap_vision: "Vision",
+      cap_tools: "Tools",
+      cap_reasoning: "Reasoning",
+      cap_caching: "Caching",
+      cap_batch: "Batch",
+      models_count: "{n} models",
+      col_model: "Model",
+      col_provider: "Provider",
+      col_tier: "Tier",
+      col_context: "Context",
+      col_input: "Input / 1M",
+      col_output: "Output / 1M",
+      col_blended: "Blended / 1M",
+      col_monthly: "Est. / Month",
+      col_baseline: "vs. Baseline",
+      col_caps: "Capabilities",
+      badge_baseline: "Baseline",
+      chart_scatter_title: "Price vs. Context Window (Log-Log)",
+      chart_scatter_hint: "Click any point to inspect",
+      chart_tier_title: "Median Blended Price by Tier",
+      chart_tier_hint: "USD per 1M tokens (3:1 mix)",
+      copy_id: "Copy ID",
+      copied: "Copied!",
+      modal_tier: "Tier",
+      modal_ctx: "Context Window",
+      modal_max_out: "Max Output Tokens",
+      modal_in: "Input / 1M",
+      modal_out: "Output / 1M",
+      modal_blend: "Blended / 1M (3:1)",
+      modal_cache: "Cache Read / 1M",
+      modal_batch: "Batch In / Out / 1M",
+      modal_monthly: "Estimated Monthly Cost",
+      modal_depr: "Deprecation Date",
+      not_supported: "Not supported",
+      active: "Active",
+    },
+    es: {
+      subtitle: "Índice en vivo de costes, contexto y capacidades (OpenRouter + LiteLLM)",
+      light_mode: "Modo claro",
+      dark_mode: "Modo oscuro",
+      updated: "Actualizado",
+      kpi_active: "Modelos activos",
+      kpi_providers: "Proveedores",
+      kpi_median: "Mediana combinada / 1M",
+      kpi_median_sub: "Mezcla 3:1 entrada/salida",
+      kpi_cheapest: "Modelo de pago más barato",
+      kpi_largest: "Mayor contexto",
+      paid_free: "{paid} de pago · {free} gratis",
+      litellm_matched: "{n} en LiteLLM",
+      changelog_title: "Registro de cambios del mercado",
+      changelog_none: "Sin histórico",
+      changelog_empty: "Aún no hay cambios registrados.",
+      changelog_baseline: "Línea base ({date})",
+      changelog_events: "{n} eventos el {date}",
+      changelog_baseline_item: "Instantánea inicial registrada.",
+      changelog_no_changes: "Sin cambios de precios ni catálogo.",
+      sim_title: "Simulador de coste mensual",
+      sim_desc: "Calcula cuánto gastarías al mes en cada modelo según tu volumen, caché y API Batch.",
+      preset_rag: "Chatbot RAG",
+      preset_coding: "Agente de código",
+      preset_longctx: "Docs largos",
+      preset_batch: "Batch nocturno",
+      sim_input_label: "Tokens de entrada / mes",
+      sim_output_label: "Tokens de salida / mes",
+      sim_cache_label: "Tasa de acierto caché",
+      sim_batch_label: "Usar Batch API (si está disponible)",
+      sim_baseline_label: "Comparar contra modelo base",
+      tip_cache: "Porcentaje de texto repetido (instrucciones o documentos) que se lee de caché más barato en modelos compatibles.",
+      tip_batch: "Procesamiento asíncrono (habitualmente hasta 24h) a ~50% menos coste para tareas que no requieren respuesta inmediata.",
+      tip_baseline: "Tu modelo de referencia actual. La tabla compara el coste mensual de cada alternativa frente a este modelo.",
+      tip_blended: "Precio medio ponderado asumiendo 75% de tokens de entrada y 25% de salida.",
+      equiv_input: "≈ {pages} páginas · ~{reqs} consultas/día",
+      equiv_output: "≈ {pages} páginas de respuestas",
+      equiv_cache_batch: "Caché desactivada al usar Batch API",
+      equiv_cache_zero: "Sin descuento de caché (0%)",
+      equiv_cache_pct: "{pct}% de la entrada a tarifa de caché",
+      sum_baseline_label: "Tu modelo base",
+      sum_cheapest_label: "Alternativa de pago más barata",
+      sum_savings_label: "Ahorro anual estimado",
+      sum_per_month: "{cost}/mes",
+      sum_per_year: "{cost}/año",
+      sum_vs_baseline: "{pct}% más barato que el base",
+      sum_none_cheaper: "Tu modelo base ya es el más barato",
+      sum_no_match: "Ningún modelo de pago coincide con los filtros",
+      search_placeholder: "Buscar modelo o ID (ej. claude, gpt-4o, deepseek)...",
+      all_providers: "Todos los proveedores",
+      tier_all: "Todos",
+      tier_free: "Gratis",
+      tier_budget: "Económico (≤$0.50)",
+      tier_mid: "Medio (≤$3)",
+      tier_flagship: "Flagship (>$3)",
+      cap_vision: "Visión",
+      cap_tools: "Herramientas",
+      cap_reasoning: "Razonamiento",
+      cap_caching: "Caché",
+      cap_batch: "Batch",
+      models_count: "{n} modelos",
+      col_model: "Modelo",
+      col_provider: "Proveedor",
+      col_tier: "Gama",
+      col_context: "Contexto",
+      col_input: "Entrada / 1M",
+      col_output: "Salida / 1M",
+      col_blended: "Combinado / 1M",
+      col_monthly: "Est. / Mes",
+      col_baseline: "vs. Base",
+      col_caps: "Capacidades",
+      badge_baseline: "Base",
+      chart_scatter_title: "Precio vs. Ventana de contexto (Log-Log)",
+      chart_scatter_hint: "Haz clic en un punto para inspeccionar",
+      chart_tier_title: "Precio combinado mediano por gama",
+      chart_tier_hint: "USD por 1M tokens (mezcla 3:1)",
+      copy_id: "Copiar ID",
+      copied: "¡Copiado!",
+      modal_tier: "Gama",
+      modal_ctx: "Ventana de contexto",
+      modal_max_out: "Máx. tokens de salida",
+      modal_in: "Entrada / 1M",
+      modal_out: "Salida / 1M",
+      modal_blend: "Combinado / 1M (3:1)",
+      modal_cache: "Lectura caché / 1M",
+      modal_batch: "Batch Entr. / Sal. / 1M",
+      modal_monthly: "Coste mensual estimado",
+      modal_depr: "Fecha de retirada",
+      not_supported: "No soportado",
+      active: "Activo",
+    },
+  };
+
   const state = {
     latest: null,
     changelog: [],
     history: [],
+    lang: "en",
     search: "",
     provider: "",
     tier: "all",
     caps: new Set(),
-    sortKey: "blended_per_1m",
+    sortKey: "monthly_cost",
     sortDir: "asc",
     sim: { ...PRESETS.rag },
     baselineId: "",
+    cheapestPaidModel: null,
   };
+
+  function t(key, vars = {}) {
+    const dict = I18N[state.lang] || I18N.en;
+    let str = dict[key] ?? I18N.en[key] ?? key;
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replaceAll(`{${k}}`, String(v));
+    }
+    return str;
+  }
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -75,16 +271,47 @@
     return inputCost + outputCost;
   }
 
+  function applyStaticI18n() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
+    });
+    document.querySelectorAll("[data-i18n-tip]").forEach((el) => {
+      el.setAttribute("data-tip", t(el.dataset.i18nTip));
+    });
+    const theme = document.documentElement.getAttribute("data-theme") || "dark";
+    document.getElementById("theme-toggle").textContent = theme === "dark" ? t("light_mode") : t("dark_mode");
+    document.getElementById("lang-toggle").textContent = state.lang === "en" ? "ES" : "EN";
+  }
+
   function initTheme() {
     const saved = localStorage.getItem("lpr-theme") || "dark";
     document.documentElement.setAttribute("data-theme", saved);
     const btn = document.getElementById("theme-toggle");
-    btn.textContent = saved === "dark" ? "Light mode" : "Dark mode";
     btn.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
       localStorage.setItem("lpr-theme", next);
-      btn.textContent = next === "dark" ? "Light mode" : "Dark mode";
+      btn.textContent = next === "dark" ? t("light_mode") : t("dark_mode");
+    });
+  }
+
+  function initLang() {
+    state.lang = localStorage.getItem("lpr-lang") || "en";
+    applyStaticI18n();
+    document.getElementById("lang-toggle").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "es" : "en";
+      localStorage.setItem("lpr-lang", state.lang);
+      applyStaticI18n();
+      if (state.latest) {
+        renderKPIs();
+        renderChangelog();
+        renderTierChart();
+        renderTable(false);
+      }
     });
   }
 
@@ -108,11 +335,11 @@
 
   function renderKPIs() {
     const s = state.latest.summary;
-    document.getElementById("last-updated-badge").textContent = "Updated " + s.date;
+    document.getElementById("last-updated-badge").textContent = `${t("updated")} ${s.date}`;
     document.getElementById("kpi-total-models").textContent = s.total_models.toLocaleString("en-US");
-    document.getElementById("kpi-paid-free").textContent = `${s.paid_models} paid · ${s.free_models} free`;
+    document.getElementById("kpi-paid-free").textContent = t("paid_free", { paid: s.paid_models, free: s.free_models });
     document.getElementById("kpi-providers").textContent = String(s.provider_count);
-    document.getElementById("kpi-litellm").textContent = `${s.litellm_matched_count} LiteLLM matched`;
+    document.getElementById("kpi-litellm").textContent = t("litellm_matched", { n: s.litellm_matched_count });
     document.getElementById("kpi-median-blended").textContent = fmtUsd(s.median_blended_per_1m);
 
     if (s.cheapest_paid_model) {
@@ -130,18 +357,18 @@
     const badge = document.getElementById("changelog-summary-badge");
 
     if (!state.changelog.length) {
-      badge.textContent = "No history";
-      list.innerHTML = "<p class='section-desc'>No changelog entries recorded yet.</p>";
+      badge.textContent = t("changelog_none");
+      list.innerHTML = `<p class='section-desc'>${escapeHtml(t("changelog_empty"))}</p>`;
       return;
     }
 
     const latestDiff = state.changelog[0];
     const st = latestDiff.stats || {};
     if (latestDiff.is_baseline) {
-      badge.textContent = `Baseline (${latestDiff.date})`;
+      badge.textContent = t("changelog_baseline", { date: latestDiff.date });
     } else {
       const total = (st.added_count || 0) + (st.removed_count || 0) + (st.price_drops_count || 0) + (st.price_increases_count || 0);
-      badge.textContent = `${total} events on ${latestDiff.date}`;
+      badge.textContent = t("changelog_events", { n: total, date: latestDiff.date });
     }
 
     list.innerHTML = state.changelog
@@ -149,7 +376,7 @@
       .map((entry) => {
         const items = [];
         if (entry.is_baseline) {
-          items.push("<li>Initial baseline snapshot recorded.</li>");
+          items.push(`<li>${escapeHtml(t("changelog_baseline_item"))}</li>`);
         } else {
           for (const a of entry.added || []) {
             items.push(`<li><strong>Added:</strong> ${escapeHtml(a.name)} (${escapeHtml(a.provider)}) — ${fmtUsd(a.blended_per_1m)}/1M</li>`);
@@ -165,14 +392,14 @@
             );
           }
           if (!items.length) {
-            items.push("<li>No price or catalog changes detected.</li>");
+            items.push(`<li>${escapeHtml(t("changelog_no_changes"))}</li>`);
           }
         }
         return `
           <div class="changelog-day">
             <div class="changelog-day-head">
               <strong>${escapeHtml(entry.date)}</strong>
-              <span class="badge badge-muted">${entry.is_baseline ? "Baseline" : `${items.length} updates`}</span>
+              <span class="badge badge-muted">${entry.is_baseline ? t("badge_baseline") : `${items.length}`}</span>
             </div>
             <ul class="changelog-items">${items.join("")}</ul>
           </div>
@@ -226,7 +453,99 @@
     });
   }
 
-  function renderTable() {
+  function renderSimMeta(filteredRows, baselineModel, baselineCost) {
+    const { inputM, outputM, cachePct, batch } = state.sim;
+    const inPages = Math.round(inputM * 750).toLocaleString("en-US");
+    const inReqs = Math.round((inputM * 1_000_000) / (30 * 1000)).toLocaleString("en-US");
+    const outPages = Math.round(outputM * 750).toLocaleString("en-US");
+
+    document.getElementById("sim-input-equiv").textContent = t("equiv_input", { pages: inPages, reqs: inReqs });
+    document.getElementById("sim-output-equiv").textContent = t("equiv_output", { pages: outPages });
+    document.getElementById("sim-cache-equiv").textContent = batch
+      ? t("equiv_cache_batch")
+      : cachePct === 0
+        ? t("equiv_cache_zero")
+        : t("equiv_cache_pct", { pct: cachePct });
+
+    // Summary bar
+    if (baselineModel) {
+      document.getElementById("sim-sum-baseline-cost").textContent = t("sum_per_month", { cost: fmtMonthly(baselineCost) });
+      document.getElementById("sim-sum-baseline-name").textContent = `${baselineModel.provider}: ${baselineModel.name}`;
+    } else {
+      document.getElementById("sim-sum-baseline-cost").textContent = "—";
+      document.getElementById("sim-sum-baseline-name").textContent = "—";
+    }
+
+    const paidRows = filteredRows.filter((r) => r.blended_per_1m > 0);
+    if (paidRows.length) {
+      const cheapest = paidRows.reduce((best, cur) => (cur.monthly_cost < best.monthly_cost ? cur : best), paidRows[0]);
+      state.cheapestPaidModel = cheapest;
+      document.getElementById("sim-sum-cheapest-cost").textContent = t("sum_per_month", { cost: fmtMonthly(cheapest.monthly_cost) });
+      document.getElementById("sim-sum-cheapest-name").textContent = `${cheapest.provider}: ${cheapest.name}`;
+
+      if (baselineCost > 0 && cheapest.monthly_cost < baselineCost) {
+        const annualSave = (baselineCost - cheapest.monthly_cost) * 12;
+        const pctSave = Math.round(((baselineCost - cheapest.monthly_cost) / baselineCost) * 100);
+        document.getElementById("sim-sum-savings-annual").textContent = t("sum_per_year", { cost: fmtMonthly(annualSave) });
+        document.getElementById("sim-sum-savings-pct").textContent = t("sum_vs_baseline", { pct: pctSave });
+      } else {
+        document.getElementById("sim-sum-savings-annual").textContent = "$0";
+        document.getElementById("sim-sum-savings-pct").textContent = t("sum_none_cheaper");
+      }
+    } else {
+      state.cheapestPaidModel = null;
+      document.getElementById("sim-sum-cheapest-cost").textContent = "—";
+      document.getElementById("sim-sum-cheapest-name").textContent = t("sum_no_match");
+      document.getElementById("sim-sum-savings-annual").textContent = "—";
+      document.getElementById("sim-sum-savings-pct").textContent = "—";
+    }
+  }
+
+  function buildRowHtml(m, isPinnedBaseline) {
+    const tierBadgeClass =
+      m.tier === "free" ? "badge-green" :
+      m.tier === "budget" ? "badge-accent" :
+      m.tier === "mid" ? "badge-amber" : "badge-red";
+
+    let deltaHtml = "<span class='badge badge-muted'>—</span>";
+    if (m.vs_baseline !== null) {
+      if (m.id === state.baselineId) {
+        deltaHtml = `<span class="badge badge-accent">${escapeHtml(t("badge_baseline"))}</span>`;
+      } else if (m.vs_baseline <= -1) {
+        deltaHtml = `<span class="badge badge-green">${m.vs_baseline.toFixed(1)}%</span>`;
+      } else if (m.vs_baseline >= 1) {
+        deltaHtml = `<span class="badge badge-red">+${m.vs_baseline.toFixed(1)}%</span>`;
+      } else {
+        deltaHtml = "<span class='badge badge-muted'>~0%</span>";
+      }
+    }
+
+    const caps = [];
+    if (m.supports_vision) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_vision"))}</span>`);
+    if (m.supports_tools) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_tools"))}</span>`);
+    if (m.supports_reasoning) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_reasoning"))}</span>`);
+    if (m.supports_prompt_caching) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_caching"))}</span>`);
+    if (m.supports_batch) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_batch"))}</span>`);
+
+    const rowClass = isPinnedBaseline ? ' class="baseline-row"' : "";
+
+    return `
+      <tr${rowClass} data-model-id="${escapeHtml(m.id)}">
+        <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}</td>
+        <td>${escapeHtml(m.provider)}</td>
+        <td><span class="badge ${tierBadgeClass}">${escapeHtml(m.tier)}</span></td>
+        <td class="num">${fmtCtx(m.context_length)}</td>
+        <td class="num">${fmtUsd(m.input_per_1m, 3)}</td>
+        <td class="num">${fmtUsd(m.output_per_1m, 3)}</td>
+        <td class="num"><strong>${fmtUsd(m.blended_per_1m, 3)}</strong></td>
+        <td class="num col-sim-highlight"><strong>${fmtMonthly(m.monthly_cost)}</strong></td>
+        <td class="num col-sim-highlight">${deltaHtml}</td>
+        <td><div class="cap-tags">${caps.join("")}</div></td>
+      </tr>
+    `;
+  }
+
+  function renderTable(flashSim = false) {
     const tbody = document.getElementById("models-tbody");
     const baselineModel = state.latest.models.find((m) => m.id === state.baselineId);
     const baselineCost = baselineModel ? computeMonthlyCost(baselineModel) : 0;
@@ -240,6 +559,8 @@
       return { ...m, monthly_cost: monthlyCost, vs_baseline: vsBaseline };
     });
 
+    renderSimMeta(rows, baselineModel, baselineCost);
+
     rows.sort((a, b) => {
       const key = state.sortKey;
       const dir = state.sortDir === "asc" ? 1 : -1;
@@ -251,51 +572,23 @@
       return (va - vb) * dir;
     });
 
-    document.getElementById("results-count").textContent = `${rows.length} models`;
+    document.getElementById("results-count").textContent = t("models_count", { n: rows.length });
 
-    tbody.innerHTML = rows
-      .map((m) => {
-        const tierBadgeClass =
-          m.tier === "free" ? "badge-green" :
-          m.tier === "budget" ? "badge-accent" :
-          m.tier === "mid" ? "badge-amber" : "badge-red";
+    let pinnedHtml = "";
+    let bodyRows = rows;
+    if (baselineModel) {
+      const pinnedRow = { ...baselineModel, monthly_cost: baselineCost, vs_baseline: 0 };
+      pinnedHtml = buildRowHtml(pinnedRow, true);
+      bodyRows = rows.filter((r) => r.id !== baselineModel.id);
+    }
 
-        let deltaHtml = "<span class='badge badge-muted'>—</span>";
-        if (m.vs_baseline !== null) {
-          if (m.id === state.baselineId) {
-            deltaHtml = "<span class='badge badge-muted'>Baseline</span>";
-          } else if (m.vs_baseline <= -1) {
-            deltaHtml = `<span class="badge badge-green">${m.vs_baseline.toFixed(1)}%</span>`;
-          } else if (m.vs_baseline >= 1) {
-            deltaHtml = `<span class="badge badge-red">+${m.vs_baseline.toFixed(1)}%</span>`;
-          } else {
-            deltaHtml = "<span class='badge badge-muted'>~0%</span>";
-          }
-        }
+    tbody.innerHTML = pinnedHtml + bodyRows.map((m) => buildRowHtml(m, false)).join("");
 
-        const caps = [];
-        if (m.supports_vision) caps.push("<span class='cap-tag'>Vision</span>");
-        if (m.supports_tools) caps.push("<span class='cap-tag'>Tools</span>");
-        if (m.supports_reasoning) caps.push("<span class='cap-tag'>Reason</span>");
-        if (m.supports_prompt_caching) caps.push("<span class='cap-tag'>Cache</span>");
-        if (m.supports_batch) caps.push("<span class='cap-tag'>Batch</span>");
-
-        return `
-          <tr data-model-id="${escapeHtml(m.id)}">
-            <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}</td>
-            <td>${escapeHtml(m.provider)}</td>
-            <td><span class="badge ${tierBadgeClass}">${escapeHtml(m.tier)}</span></td>
-            <td class="num">${fmtCtx(m.context_length)}</td>
-            <td class="num">${fmtUsd(m.input_per_1m, 3)}</td>
-            <td class="num">${fmtUsd(m.output_per_1m, 3)}</td>
-            <td class="num"><strong>${fmtUsd(m.blended_per_1m, 3)}</strong></td>
-            <td class="num"><strong>${fmtMonthly(m.monthly_cost)}</strong></td>
-            <td class="num">${deltaHtml}</td>
-            <td><div class="cap-tags">${caps.join("")}</div></td>
-          </tr>
-        `;
-      })
-      .join("");
+    if (flashSim) {
+      tbody.classList.remove("sim-flash");
+      void tbody.offsetWidth;
+      tbody.classList.add("sim-flash");
+    }
 
     renderScatterChart(rows);
   }
@@ -310,7 +603,7 @@
     const plotH = H - pad.top - pad.bottom;
 
     if (!pts.length) {
-      wrap.innerHTML = "<p class='section-desc'>No paid models with context length match current filters.</p>";
+      wrap.innerHTML = `<p class='section-desc'>${escapeHtml(t("sum_no_match"))}</p>`;
       return;
     }
 
@@ -396,7 +689,7 @@
     const medians = state.latest.summary.tier_medians || {};
     const counts = state.latest.summary.tier_counts || {};
     const tiers = ["budget", "mid", "flagship"];
-    const maxVal = Math.max(...tiers.map((t) => medians[t] || 0), 1);
+    const maxVal = Math.max(...tiers.map((tKey) => medians[tKey] || 0), 1);
 
     const W = 440;
     const H = 290;
@@ -407,17 +700,17 @@
     const step = plotW / tiers.length;
 
     const bars = tiers
-      .map((t, i) => {
-        const val = medians[t] || 0;
+      .map((tierKey, i) => {
+        const val = medians[tierKey] || 0;
         const barH = (val / maxVal) * plotH;
         const x = pad.left + i * step + (step - barW) / 2;
         const y = pad.top + plotH - barH;
-        const color = TIER_COLORS[t] || "#4f8cff";
+        const color = TIER_COLORS[tierKey] || "#4f8cff";
         return `
           <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="6" fill="${color}" fill-opacity="0.88" />
           <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">${fmtUsd(val, 2)}</text>
-          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 22}" fill="var(--text)" font-size="11" text-anchor="middle" style="text-transform:capitalize">${t}</text>
-          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${counts[t] || 0} models</text>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 22}" fill="var(--text)" font-size="11" text-anchor="middle" style="text-transform:capitalize">${tierKey}</text>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${counts[tierKey] || 0}</text>
         `;
       })
       .join("");
@@ -436,16 +729,16 @@
     document.getElementById("modal-id").textContent = model.id;
 
     const items = [
-      ["Tier", model.tier],
-      ["Context Window", fmtCtx(model.context_length)],
-      ["Max Output Tokens", model.max_output_tokens ? fmtCtx(model.max_output_tokens) : "—"],
-      ["Input / 1M", fmtUsd(model.input_per_1m, 4)],
-      ["Output / 1M", fmtUsd(model.output_per_1m, 4)],
-      ["Blended / 1M (3:1)", fmtUsd(model.blended_per_1m, 4)],
-      ["Cache Read / 1M", model.cache_read_per_1m !== null ? fmtUsd(model.cache_read_per_1m, 4) : "Not supported"],
-      ["Batch In / Out / 1M", model.supports_batch ? `${fmtUsd(model.batch_input_per_1m, 3)} / ${fmtUsd(model.batch_output_per_1m, 3)}` : "Not supported"],
-      ["Estimated Monthly Cost", fmtMonthly(computeMonthlyCost(model))],
-      ["Deprecation Date", model.deprecation_date || "Active"],
+      [t("modal_tier"), model.tier],
+      [t("modal_ctx"), fmtCtx(model.context_length)],
+      [t("modal_max_out"), model.max_output_tokens ? fmtCtx(model.max_output_tokens) : "—"],
+      [t("modal_in"), fmtUsd(model.input_per_1m, 4)],
+      [t("modal_out"), fmtUsd(model.output_per_1m, 4)],
+      [t("modal_blend"), fmtUsd(model.blended_per_1m, 4)],
+      [t("modal_cache"), model.cache_read_per_1m !== null ? fmtUsd(model.cache_read_per_1m, 4) : t("not_supported")],
+      [t("modal_batch"), model.supports_batch ? `${fmtUsd(model.batch_input_per_1m, 3)} / ${fmtUsd(model.batch_output_per_1m, 3)}` : t("not_supported")],
+      [t("modal_monthly"), fmtMonthly(computeMonthlyCost(model))],
+      [t("modal_depr"), model.deprecation_date || t("active")],
     ];
 
     document.getElementById("modal-body").innerHTML = items
@@ -471,7 +764,7 @@
       document.getElementById("sim-cache-pct").value = state.sim.cachePct;
       document.getElementById("sim-cache-pct-val").textContent = state.sim.cachePct + "%";
       document.getElementById("sim-batch-toggle").checked = state.sim.batch;
-      renderTable();
+      renderTable(true);
     };
 
     document.querySelectorAll(".preset-btn").forEach((btn) => {
@@ -501,16 +794,24 @@
     });
     document.getElementById("sim-baseline").addEventListener("change", (e) => {
       state.baselineId = e.target.value;
-      renderTable();
+      renderTable(true);
+    });
+
+    document.getElementById("sim-sum-cheapest-card").addEventListener("click", () => {
+      if (state.cheapestPaidModel) openModal(state.cheapestPaidModel);
+    });
+
+    document.querySelectorAll(".help-tip").forEach((btn) => {
+      btn.addEventListener("click", (e) => e.stopPropagation());
     });
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       state.search = e.target.value;
-      renderTable();
+      renderTable(false);
     });
     document.getElementById("provider-filter").addEventListener("change", (e) => {
       state.provider = e.target.value;
-      renderTable();
+      renderTable(false);
     });
 
     document.querySelectorAll(".tier-btn").forEach((btn) => {
@@ -518,7 +819,7 @@
         document.querySelectorAll(".tier-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.tier = btn.dataset.tier;
-        renderTable();
+        renderTable(false);
       });
     });
 
@@ -532,7 +833,7 @@
           state.caps.add(cap);
           btn.classList.add("active");
         }
-        renderTable();
+        renderTable(false);
       });
     });
 
@@ -547,7 +848,7 @@
         }
         document.querySelectorAll("th.sortable").forEach((el) => el.classList.remove("sort-asc", "sort-desc"));
         th.classList.add(state.sortDir === "asc" ? "sort-asc" : "sort-desc");
-        renderTable();
+        renderTable(false);
       });
     });
 
@@ -573,9 +874,9 @@
       try {
         await navigator.clipboard.writeText(idText);
         const btn = document.getElementById("modal-copy-id");
-        btn.textContent = "Copied!";
+        btn.textContent = t("copied");
         setTimeout(() => {
-          btn.textContent = "Copy ID";
+          btn.textContent = t("copy_id");
         }, 1400);
       } catch (_) {}
     });
@@ -583,13 +884,14 @@
 
   async function boot() {
     initTheme();
+    initLang();
     await loadData();
     populateDropdowns();
     renderKPIs();
     renderChangelog();
     renderTierChart();
     bindEvents();
-    renderTable();
+    renderTable(false);
   }
 
   boot().catch((err) => {
