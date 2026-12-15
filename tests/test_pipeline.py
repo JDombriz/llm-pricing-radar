@@ -140,6 +140,61 @@ class TestNormalizeModels(unittest.TestCase):
         self.assertEqual(result["summary"]["date"], "2026-12-15")
         self.assertEqual(result["summary"]["fx"]["usd_to_eur"], 0.92989)
 
+    def test_negative_cache_and_batch_prices_are_ignored_and_anthropic_combines(self) -> None:
+        raw_or = [
+            {
+                "id": "anthropic/claude-sonnet-4",
+                "name": "Anthropic: Claude Sonnet 4",
+                "context_length": 200000,
+                "pricing": {
+                    "prompt": "0.000003",
+                    "completion": "0.000015",
+                    "input_cache_read": "0.0000003",
+                    "input_cache_write": "0.00000375",
+                },
+            },
+            {
+                "id": "anthropic/claude-sonnet-4:batch",
+                "name": "Anthropic: Claude Sonnet 4 (Batch)",
+                "context_length": 200000,
+                "pricing": {"prompt": "0.0000015", "completion": "0.0000075"},
+            },
+            {
+                "id": "vendor/neg-cache-batch",
+                "name": "Vendor: Neg Cache Batch",
+                "context_length": 32768,
+                "pricing": {
+                    "prompt": "0.000001",
+                    "completion": "0.000002",
+                    "input_cache_read": "-1",
+                    "input_cache_write": "-0.0001",
+                },
+            },
+        ]
+        raw_ll = {
+            "vendor/neg-cache-batch": {
+                "input_cost_per_token_batches": -0.000001,
+                "output_cost_per_token_batches": 0.000001,
+            }
+        }
+        result = normalize_models(raw_or, raw_ll)
+        models = {m["id"]: m for m in result["models"]}
+
+        claude = models["anthropic/claude-sonnet-4"]
+        self.assertTrue(claude["supports_prompt_caching"])
+        self.assertTrue(claude["supports_batch"])
+        self.assertTrue(claude["supports_batch_and_cache"])
+        self.assertAlmostEqual(claude["cache_write_per_1m"], 3.75)
+        self.assertEqual(claude["pricing_sources"]["cache_write"], "OpenRouter")
+
+        neg = models["vendor/neg-cache-batch"]
+        self.assertIsNone(neg["cache_read_per_1m"])
+        self.assertIsNone(neg["cache_write_per_1m"])
+        self.assertIsNone(neg["batch_input_per_1m"])
+        self.assertIsNone(neg["batch_output_per_1m"])
+        self.assertFalse(neg["supports_prompt_caching"])
+        self.assertFalse(neg["supports_batch"])
+
 
 class TestDiffEngine(unittest.TestCase):
     def test_baseline_and_subsequent_diff_with_dedup(self) -> None:
@@ -210,6 +265,136 @@ class TestDiffEngine(unittest.TestCase):
         self.assertEqual(len(history), 2)
         self.assertEqual([h["date"] for h in history], ["2026-12-14", "2026-12-15"])
 
+    def test_same_day_changelog_preserves_and_merges_events_and_truncates(self) -> None:
+        day_first_run = {
+            "date": "2026-12-15",
+            "updated_at": "2026-12-15T06:00:00Z",
+            "is_baseline": False,
+            "added": [{"id": "c/three", "name": "Three", "provider": "C", "blended_per_1m": 5.0}],
+            "removed": [{"id": "b/two", "name": "Two", "provider": "B", "blended_per_1m": 2.5}],
+            "price_changes": [
+                {
+                    "id": "a/one",
+                    "name": "One",
+                    "provider": "A",
+                    "old_input_per_1m": 1.0,
+                    "new_input_per_1m": 0.5,
+                    "old_output_per_1m": 1.0,
+                    "new_output_per_1m": 0.5,
+                    "old_blended_per_1m": 1.0,
+                    "new_blended_per_1m": 0.5,
+                    "blended_pct_change": -50.0,
+                    "direction": "drop",
+                }
+            ],
+            "stats": {
+                "added_count": 1,
+                "removed_count": 1,
+                "price_drops_count": 1,
+                "price_increases_count": 0,
+            },
+        }
+        empty_rerun = {
+            "date": "2026-12-15",
+            "updated_at": "2026-12-15T10:00:00Z",
+            "is_baseline": False,
+            "added": [],
+            "removed": [],
+            "price_changes": [],
+            "stats": {
+                "added_count": 0,
+                "removed_count": 0,
+                "price_drops_count": 0,
+                "price_increases_count": 0,
+            },
+        }
+
+        # Empty same-day rerun must preserve morning events
+        cl = update_changelog([day_first_run], empty_rerun)
+        self.assertEqual(len(cl), 1)
+        self.assertEqual(len(cl[0]["added"]), 1)
+        self.assertEqual(len(cl[0]["removed"]), 1)
+        self.assertEqual(len(cl[0]["price_changes"]), 1)
+        self.assertEqual(cl[0]["updated_at"], "2026-12-15T10:00:00Z")
+
+        # Second change on same model merges preserving original old_* and updating new_*
+        second_drop = {
+            "date": "2026-12-15",
+            "updated_at": "2026-12-15T12:00:00Z",
+            "is_baseline": False,
+            "added": [],
+            "removed": [],
+            "price_changes": [
+                {
+                    "id": "a/one",
+                    "name": "One",
+                    "provider": "A",
+                    "old_input_per_1m": 0.5,
+                    "new_input_per_1m": 0.25,
+                    "old_output_per_1m": 0.5,
+                    "new_output_per_1m": 0.25,
+                    "old_blended_per_1m": 0.5,
+                    "new_blended_per_1m": 0.25,
+                    "blended_pct_change": -50.0,
+                    "direction": "drop",
+                }
+            ],
+            "stats": {
+                "added_count": 0,
+                "removed_count": 0,
+                "price_drops_count": 1,
+                "price_increases_count": 0,
+            },
+        }
+        cl = update_changelog(cl, second_drop)
+        self.assertEqual(len(cl[0]["price_changes"]), 1)
+        pc = cl[0]["price_changes"][0]
+        self.assertAlmostEqual(pc["old_blended_per_1m"], 1.0)
+        self.assertAlmostEqual(pc["new_blended_per_1m"], 0.25)
+        self.assertAlmostEqual(pc["blended_pct_change"], -75.0)
+        self.assertEqual(pc["direction"], "drop")
+
+        # Idempotent when applying exact same diff twice
+        cl_idem = update_changelog(cl, second_drop)
+        self.assertEqual(cl_idem[0]["price_changes"], cl[0]["price_changes"])
+
+        # Same-day baseline preserved when rerun has 0 events
+        baseline_day = {
+            "date": "2026-12-14",
+            "updated_at": "2026-12-14T06:00:00Z",
+            "is_baseline": True,
+            "added": [],
+            "removed": [],
+            "price_changes": [],
+            "stats": {"added_count": 0, "removed_count": 0, "price_drops_count": 0, "price_increases_count": 0},
+        }
+        cl_base = update_changelog(
+            [baseline_day],
+            {**baseline_day, "is_baseline": False, "updated_at": "2026-12-14T11:00:00Z"},
+        )
+        self.assertTrue(cl_base[0]["is_baseline"])
+        self.assertEqual(cl_base[0]["updated_at"], "2026-12-14T11:00:00Z")
+
+        # max_days truncation for changelog and history
+        cl_trunc = update_changelog(
+            [{"date": "2026-12-13"}, {"date": "2026-12-14"}],
+            {"date": "2026-12-15", "added": [], "removed": [], "price_changes": []},
+            max_days=2,
+        )
+        self.assertEqual([e["date"] for e in cl_trunc], ["2026-12-15", "2026-12-14"])
+
+        base_sum = {
+            "total_models": 1, "paid_models": 1, "free_models": 0, "provider_count": 1,
+            "median_blended_per_1m": 1.0, "median_input_per_1m": 1.0, "median_output_per_1m": 1.0,
+            "tier_medians": {},
+        }
+        hist_trunc = update_history(
+            [{**base_sum, "date": "2026-12-13"}, {**base_sum, "date": "2026-12-14"}],
+            {**base_sum, "date": "2026-12-15"},
+            max_days=2,
+        )
+        self.assertEqual([h["date"] for h in hist_trunc], ["2026-12-14", "2026-12-15"])
+
 
 class TestBuildSite(unittest.TestCase):
     def test_build_site_artifacts_exports_all_files(self) -> None:
@@ -236,6 +421,7 @@ class TestBuildSite(unittest.TestCase):
                     "supports_structured_outputs": True,
                     "supports_prompt_caching": True,
                     "supports_batch": True,
+                    "supports_batch_and_cache": False,
                     "litellm_matched": True,
                     "deprecation_date": None,
                 }
@@ -253,9 +439,13 @@ class TestBuildSite(unittest.TestCase):
             self.assertTrue((docs_dir / "data" / "history.json").exists())
 
             with (docs_dir / "data" / "prices.csv").open(encoding="utf-8") as fh:
-                rows = list(csv.DictReader(fh))
+                reader = csv.DictReader(fh)
+                fieldnames = reader.fieldnames or []
+                rows = list(reader)
+            self.assertIn("supports_batch_and_cache", fieldnames)
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["id"], "openai/gpt-4o")
+            self.assertEqual(rows[0]["supports_batch_and_cache"], "False")
 
             bootstrap_text = (docs_dir / "data" / "bootstrap.js").read_text(encoding="utf-8")
             self.assertTrue(bootstrap_text.startswith("window.__LLM_PRICING_BOOTSTRAP__ = "))
