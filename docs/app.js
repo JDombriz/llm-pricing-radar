@@ -122,6 +122,8 @@
       chart_tier_hint: "USD per 1M tokens (3:1 mix)",
       copy_id: "Copy ID",
       copied: "Copied!",
+      set_as_baseline: "Set as Baseline",
+      empty_table_msg: "No models match your current filters.",
       modal_tier: "Tier",
       modal_category: "Task Category",
       modal_modality: "Modality",
@@ -249,6 +251,8 @@
       chart_tier_hint: "EUR por 1M tokens (mezcla 3:1)",
       copy_id: "Copiar ID",
       copied: "¡Copiado!",
+      set_as_baseline: "Usar como Base",
+      empty_table_msg: "Ningún modelo coincide con los filtros actuales.",
       modal_tier: "Gama",
       modal_category: "Categoría",
       modal_modality: "Modalidad",
@@ -289,6 +293,7 @@
     sim: { ...PRESETS.rag },
     baselineId: "",
     cheapestPaidModel: null,
+    modalModel: null,
   };
 
   function t(key, vars = {}) {
@@ -712,15 +717,15 @@
 
       if (baselineCost > 0 && cheapest.monthly_cost < baselineCost) {
         const annualSave = (baselineCost - cheapest.monthly_cost) * 12;
-        const pctSave = fmtNum(Math.round(((baselineCost - cheapest.monthly_cost) / baselineCost) * 100), 0);
-        const ratioPct = Math.max(4, Math.min(100, Math.round((cheapest.monthly_cost / baselineCost) * 100)));
+        const pctSave = Math.round(((baselineCost - cheapest.monthly_cost) / baselineCost) * 100);
+        const barPct = Math.max(4, Math.min(100, pctSave));
         document.getElementById("sim-sum-savings-annual").textContent = t("sum_per_year", { cost: fmtMonthly(annualSave) });
-        document.getElementById("sim-sum-savings-pct").textContent = t("sum_vs_baseline", { pct: pctSave });
-        document.getElementById("sim-bar-cheapest").style.width = `${ratioPct}%`;
+        document.getElementById("sim-sum-savings-pct").textContent = t("sum_vs_baseline", { pct: fmtNum(pctSave, 0) });
+        document.getElementById("sim-bar-cheapest").style.width = `${barPct}%`;
       } else {
         document.getElementById("sim-sum-savings-annual").textContent = fmtMonthly(0);
         document.getElementById("sim-sum-savings-pct").textContent = t("sum_none_cheaper");
-        document.getElementById("sim-bar-cheapest").style.width = "100%";
+        document.getElementById("sim-bar-cheapest").style.width = "0%";
       }
     } else {
       state.cheapestPaidModel = null;
@@ -858,11 +863,22 @@
 
     const bodyRows = rows.filter((r) => !pinnedIds.has(r.id));
 
-    tbody.innerHTML =
-      pinnedHtml +
-      bodyRows
-        .map((m) => buildRowHtml(m, {}))
-        .join("");
+    if (!pinnedHtml && !bodyRows.length) {
+      tbody.innerHTML = `
+        <tr class="empty-row">
+          <td colspan="10" class="empty-state-cell">
+            <p>${escapeHtml(t("empty_table_msg"))}</p>
+            <button type="button" class="btn btn-secondary btn-sm empty-clear-btn">${escapeHtml(t("clear_filters"))}</button>
+          </td>
+        </tr>
+      `;
+    } else {
+      tbody.innerHTML =
+        pinnedHtml +
+        bodyRows
+          .map((m) => buildRowHtml(m, {}))
+          .join("");
+    }
 
     if (flashSim) {
       tbody.classList.remove("sim-flash");
@@ -1012,9 +1028,16 @@
   }
 
   function openModal(model) {
+    state.modalModel = model;
     document.getElementById("modal-provider").textContent = model.provider;
     document.getElementById("modal-title").textContent = model.name;
     document.getElementById("modal-id").textContent = model.id;
+
+    const setBaseBtn = document.getElementById("modal-set-baseline");
+    if (setBaseBtn) {
+      const canBeBaseline = model.blended_per_1m > 0 && model.task_category !== "image" && model.task_category !== "audio_video";
+      setBaseBtn.hidden = !canBeBaseline;
+    }
 
     const items = [
       [t("modal_tier"), tierLabel(model.tier)],
@@ -1088,6 +1111,12 @@
         btn.classList.add("active");
         state.activePreset = btn.dataset.preset;
         state.sim = { ...PRESETS[state.activePreset] };
+        if (isMediaCategory()) {
+          state.category = "all";
+          document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
+          state.compatOnly = true;
+          document.getElementById("sim-compat-toggle").checked = true;
+        }
         populateBaselineOptions();
         syncSimUI();
       });
@@ -1174,7 +1203,7 @@
       });
     });
 
-    document.getElementById("clear-filters-btn").addEventListener("click", () => {
+    const resetFilters = () => {
       state.search = "";
       state.provider = "";
       state.tier = "all";
@@ -1187,7 +1216,9 @@
       document.querySelectorAll(".cap-btn").forEach((b) => b.classList.remove("active"));
       populateBaselineOptions();
       renderTable(false);
-    });
+    };
+
+    document.getElementById("clear-filters-btn").addEventListener("click", resetFilters);
 
     document.addEventListener("click", (e) => {
       const dd = document.getElementById("data-dropdown");
@@ -1211,10 +1242,27 @@
     });
 
     document.getElementById("models-tbody").addEventListener("click", (e) => {
+      if (e.target.closest(".empty-clear-btn")) {
+        resetFilters();
+        return;
+      }
       const tr = e.target.closest("tr[data-model-id]");
       if (!tr) return;
       const model = state.latest.models.find((m) => m.id === tr.dataset.modelId);
       if (model) openModal(model);
+    });
+
+    document.getElementById("modal-set-baseline").addEventListener("click", () => {
+      const m = state.modalModel;
+      if (!m) return;
+      if (state.compatOnly && !isCompatibleWithPreset(m, state.activePreset)) {
+        state.compatOnly = false;
+        document.getElementById("sim-compat-toggle").checked = false;
+      }
+      state.baselineId = m.id;
+      populateBaselineOptions();
+      document.getElementById("model-modal").hidden = true;
+      renderTable(true);
     });
 
     const modal = document.getElementById("model-modal");

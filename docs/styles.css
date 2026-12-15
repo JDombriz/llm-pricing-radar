@@ -740,6 +740,12 @@ body {
   opacity: 1;
 }
 
+/* Open table-header tooltips downward so sticky thead never clips them */
+.th-with-tip .help-tip::after {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
 /* Live Result Summary Bar inside Simulator */
 .sim-summary-bar {
   margin-top: 18px;
@@ -1104,6 +1110,33 @@ td.caps-cell {
   opacity: 1;
 }
 
+/* Open capability tooltips downward on top 2 pinned rows so sticky thead never clips them */
+tbody tr:nth-child(-n+2) .cap-tag::after {
+  bottom: auto;
+  top: calc(100% + 6px);
+  z-index: 30;
+}
+
+tbody tr.empty-row {
+  cursor: default;
+}
+
+tbody tr.empty-row:hover {
+  background: transparent;
+}
+
+.empty-state-cell {
+  text-align: center;
+  padding: 36px 20px;
+  color: var(--text-muted);
+  white-space: normal;
+}
+
+.empty-state-cell p {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+}
+
 /* Charts */
 .charts-grid {
   display: grid;
@@ -1306,6 +1339,13 @@ td.caps-cell {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   word-break: break-all;
+}
+
+.modal-id-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .modal-body {
