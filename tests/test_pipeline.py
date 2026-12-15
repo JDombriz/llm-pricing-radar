@@ -8,9 +8,11 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 from src.build_site import build_site_artifacts
 from src.diff_engine import compute_diff, update_changelog, update_history
+from src.fetch import fetch_usd_to_eur_rate
 from src.normalize import normalize_models
 
 
@@ -76,6 +78,12 @@ class TestNormalizeModels(unittest.TestCase):
                 "context_length": 400000,
                 "pricing": {"prompt": "0.000002", "completion": "0.000008"},
                 "supported_parameters": ["tools", "reasoning"],
+            },
+            {
+                "id": "broken/bad-price",
+                "name": "Broken Price",
+                "context_length": 8192,
+                "pricing": {"prompt": "N/A", "completion": None},
             },
         ]
 
@@ -172,6 +180,20 @@ class TestDiffEngine(unittest.TestCase):
         self.assertEqual(diff2["price_changes"][0]["direction"], "drop")
         self.assertEqual(diff2["stats"]["price_drops_count"], 1)
 
+        # Price increase + noise threshold filtering
+        day3 = {
+            "summary": {**day2["summary"], "date": "2026-12-16", "updated_at": "2026-12-16T06:00:00Z"},
+            "models": [
+                {"id": "a/one", "name": "One", "provider": "A", "input_per_1m": 0.50005, "output_per_1m": 1.0, "blended_per_1m": 0.625038},
+                {"id": "c/three", "name": "Three", "provider": "C", "input_per_1m": 5.0, "output_per_1m": 10.0, "blended_per_1m": 6.25},
+            ],
+        }
+        diff3 = compute_diff(day2, day3)
+        self.assertEqual(len(diff3["price_changes"]), 1)
+        self.assertEqual(diff3["price_changes"][0]["id"], "c/three")
+        self.assertEqual(diff3["price_changes"][0]["direction"], "increase")
+        self.assertEqual(diff3["stats"]["price_increases_count"], 1)
+
         changelog = update_changelog([baseline_diff], diff2)
         changelog = update_changelog(changelog, diff2)  # duplicate date should replace
         self.assertEqual(len(changelog), 2)
@@ -234,6 +256,20 @@ class TestBuildSite(unittest.TestCase):
             self.assertTrue(bootstrap_text.startswith("window.__LLM_PRICING_BOOTSTRAP__ = "))
             payload = json.loads(bootstrap_text[len("window.__LLM_PRICING_BOOTSTRAP__ = "):-2])
             self.assertEqual(payload["latest"]["models"][0]["id"], "openai/gpt-4o")
+
+
+class TestFetchFx(unittest.TestCase):
+    def test_fetch_usd_to_eur_success_and_fallback(self) -> None:
+        with patch("src.fetch.fetch_json", return_value={"date": "2026-12-15", "rates": {"EUR": 0.9312346}}):
+            res = fetch_usd_to_eur_rate()
+        self.assertEqual(res["usd_to_eur"], 0.931235)
+        self.assertEqual(res["date"], "2026-12-15")
+        self.assertEqual(res["source"], "ECB (Frankfurter)")
+
+        with patch("src.fetch.fetch_json", side_effect=TimeoutError("timed out")):
+            fallback = fetch_usd_to_eur_rate()
+        self.assertEqual(fallback["usd_to_eur"], 0.92)
+        self.assertEqual(fallback["source"], "fallback")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import sys
+import urllib.error
 import urllib.request
 from typing import Any
 
@@ -58,8 +60,8 @@ def fetch_usd_to_eur_rate(timeout: int = 15) -> dict[str, Any]:
                 "date": payload.get("date"),
                 "source": "ECB (Frankfurter)",
             }
-    except Exception:
-        pass
+    except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        print(f"Warning: FX rate fetch failed ({exc}); using fallback 0.92.", file=sys.stderr)
     return {
         "usd_to_eur": 0.92,
         "date": None,

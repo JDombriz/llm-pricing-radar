@@ -534,9 +534,12 @@
       return;
     }
     const [latest, changelog, history] = await Promise.all([
-      fetch("./data/latest.json").then((r) => r.json()),
-      fetch("./data/changelog.json").then((r) => r.json()).catch(() => []),
-      fetch("./data/history.json").then((r) => r.json()).catch(() => []),
+      fetch("./data/latest.json").then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status} loading latest.json`);
+        return r.json();
+      }),
+      fetch("./data/changelog.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch("./data/history.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
     ]);
     state.latest = latest;
     state.changelog = changelog;
@@ -1369,5 +1372,14 @@
 
   boot().catch((err) => {
     console.error("Failed to initialize LLM Pricing Radar:", err);
+    const statusText = document.querySelector("#last-updated-badge .status-text");
+    if (statusText) statusText.textContent = state.lang === "es" ? "Error de carga" : "Load error";
+    const tbody = document.getElementById("models-tbody");
+    if (tbody) {
+      const msg = state.lang === "es"
+        ? "No se pudieron cargar los datos de precios. Recarga la página o verifica los archivos en docs/data/."
+        : "Failed to load pricing data. Please reload the page or verify docs/data/ files.";
+      tbody.innerHTML = `<tr class="empty-row"><td colspan="10" class="empty-state-cell"><p>${escapeHtml(msg)}</p></td></tr>`;
+    }
   });
 })();

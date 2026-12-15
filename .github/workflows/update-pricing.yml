@@ -32,10 +32,15 @@ jobs:
       - name: Run unit tests
         run: python3 -m unittest discover -s tests -v
 
+      - name: Validate JavaScript syntax
+        run: node --check docs/app.js && node --check docs/data/bootstrap.js
+
       - name: Sync live pricing data
+        if: github.event_name != 'push'
         run: python3 -m src.pipeline
 
       - name: Commit updated datasets
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
