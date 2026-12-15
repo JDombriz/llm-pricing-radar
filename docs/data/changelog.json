@@ -1,16 +1,43 @@
 [
   {
     "date": "2026-12-15",
-    "updated_at": "2026-12-15T09:28:20Z",
+    "updated_at": "2026-12-15T09:32:07Z",
     "is_baseline": false,
     "added": [],
     "removed": [],
-    "price_changes": [],
+    "price_changes": [
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.018,
+        "new_input_per_1m": 0.018,
+        "old_output_per_1m": 0.2,
+        "new_output_per_1m": 0.3,
+        "old_blended_per_1m": 0.0635,
+        "new_blended_per_1m": 0.0885,
+        "blended_pct_change": 39.37,
+        "direction": "increase"
+      },
+      {
+        "id": "~deepseek/deepseek-flash-latest",
+        "name": "DeepSeek: DeepSeek Flash Latest",
+        "provider": "~Deepseek",
+        "old_input_per_1m": 0.018,
+        "new_input_per_1m": 0.018,
+        "old_output_per_1m": 0.2,
+        "new_output_per_1m": 0.3,
+        "old_blended_per_1m": 0.0635,
+        "new_blended_per_1m": 0.0885,
+        "blended_pct_change": 39.37,
+        "direction": "increase"
+      }
+    ],
     "stats": {
       "added_count": 0,
       "removed_count": 0,
       "price_drops_count": 0,
-      "price_increases_count": 0
+      "price_increases_count": 2
     }
   }
 ]
