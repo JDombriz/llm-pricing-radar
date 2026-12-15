@@ -96,8 +96,8 @@ Open `docs/index.html` directly in any browser (works offline via `docs/data/boo
 
 <table>
   <tr>
-    <td width="116" valign="top">
-      <img src="docs/assets/pepe.jpg" alt="Pepe (José Domingo Dombriz)" width="96" />
+    <td width="136" valign="top">
+      <img src="docs/assets/pepe.jpg" alt="Pepe (José Domingo Dombriz)" width="115" />
     </td>
     <td valign="top">
       <strong>Pepe (José Domingo Dombriz)</strong><br />
