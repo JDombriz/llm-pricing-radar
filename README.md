@@ -1,3 +1,5 @@
+<img src="docs/assets/logo.png" alt="LLM Pricing Radar" width="56" align="left" />
+
 # LLM Pricing Radar
 
 [![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-DDFF55?style=for-the-badge&logo=githubpages&logoColor=002233&labelColor=002233)](https://jdombriz.github.io/llm-pricing-radar/)
@@ -60,7 +62,9 @@ Updated daily at `06:00 UTC` via GitHub Actions:
 ├── .github/workflows/update-pricing.yml   # Daily 06:00 UTC sync + GitHub Pages deploy
 ├── data/                                  # Committed JSON/CSV snapshots
 ├── docs/                                  # GitHub Pages static app (zero build step)
-│   ├── assets/pepe.jpg
+│   ├── assets/
+│   │   ├── logo.png
+│   │   └── pepe.jpg
 │   ├── data/                              # Mirrored datasets + offline bootstrap.js
 │   ├── index.html
 │   ├── styles.css
