@@ -1,15 +1,29 @@
 [
   {
     "date": "2026-12-15",
-    "updated_at": "2026-12-15T08:35:32Z",
+    "updated_at": "2026-12-15T08:40:34Z",
     "is_baseline": false,
     "added": [],
     "removed": [],
-    "price_changes": [],
+    "price_changes": [
+      {
+        "id": "qwen/qwen3.5-9b",
+        "name": "Qwen: Qwen3.5-9B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.085,
+        "new_input_per_1m": 0.08,
+        "old_output_per_1m": 0.125,
+        "new_output_per_1m": 0.118,
+        "old_blended_per_1m": 0.095,
+        "new_blended_per_1m": 0.0895,
+        "blended_pct_change": -5.79,
+        "direction": "drop"
+      }
+    ],
     "stats": {
       "added_count": 0,
       "removed_count": 0,
-      "price_drops_count": 0,
+      "price_drops_count": 1,
       "price_increases_count": 0
     }
   }
