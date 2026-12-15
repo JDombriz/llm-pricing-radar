@@ -46,6 +46,9 @@
       preset_coding: "Coding Agent",
       preset_longctx: "Long-Context Docs",
       preset_batch: "Nightly Batch",
+      share_scenario: "Share scenario",
+      share_copied: "Link copied!",
+      baseline_search_placeholder: "Filter baseline model...",
       sim_input_label: "Monthly Input Tokens",
       sim_output_label: "Monthly Output Tokens",
       sim_cache_label: "Cache Hit Rate",
@@ -206,6 +209,9 @@
       preset_coding: "Agente de código",
       preset_longctx: "Docs largos",
       preset_batch: "Batch nocturno",
+      share_scenario: "Compartir escenario",
+      share_copied: "¡Enlace copiado!",
+      baseline_search_placeholder: "Buscar modelo base...",
       sim_input_label: "Tokens de entrada / mes",
       sim_output_label: "Tokens de salida / mes",
       sim_cache_label: "Tasa de acierto caché",
@@ -354,6 +360,7 @@
     compatOnly: true,
     sim: { ...PRESETS.rag },
     baselineId: "",
+    baselineQuery: "",
     cheapestPaidModel: null,
     modalModel: null,
   };
@@ -711,6 +718,12 @@
     }
     if (state.category !== "all") {
       paidModels = paidModels.filter((m) => (m.task_category || "text") === state.category);
+    }
+    const bq = state.baselineQuery.trim().toLowerCase();
+    if (bq) {
+      paidModels = paidModels.filter(
+        (m) => m.name.toLowerCase().includes(bq) || m.provider.toLowerCase().includes(bq) || m.id.toLowerCase().includes(bq)
+      );
     }
     if (!paidModels.length) {
       paidModels = state.latest.models.filter((m) => m.blended_per_1m > 0);
@@ -1294,9 +1307,40 @@
       state.sim.batch = e.target.checked;
       syncSimUI();
     });
+    document.getElementById("sim-baseline-search").addEventListener("input", (e) => {
+      state.baselineQuery = e.target.value;
+      populateBaselineOptions();
+      renderTable(true);
+    });
+    document.getElementById("sim-baseline-search").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const sel = document.getElementById("sim-baseline");
+        if (sel && sel.options.length > 0) {
+          sel.selectedIndex = 0;
+          state.baselineId = sel.value;
+          renderTable(true);
+        }
+      }
+    });
     document.getElementById("sim-baseline").addEventListener("change", (e) => {
       state.baselineId = e.target.value;
       renderTable(true);
+    });
+
+    document.getElementById("share-scenario-btn").addEventListener("click", async () => {
+      const shareUrl = buildShareUrl();
+      try {
+        window.history.replaceState(null, "", shareUrl);
+        await navigator.clipboard.writeText(shareUrl);
+      } catch (_) {}
+      const labelSpan = document.querySelector("#share-scenario-btn [data-i18n]");
+      if (labelSpan) {
+        labelSpan.textContent = t("share_copied");
+        setTimeout(() => {
+          labelSpan.textContent = t("share_scenario");
+        }, 1800);
+      }
     });
 
     document.getElementById("sim-sum-cheapest-card").addEventListener("click", () => {
@@ -1438,7 +1482,75 @@
     });
   }
 
-  function initBriefing() {
+  function buildShareUrl() {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.searchParams.set("preset", state.activePreset);
+    url.searchParams.set("in", String(state.sim.inputM));
+    url.searchParams.set("out", String(state.sim.outputM));
+    url.searchParams.set("cache", String(state.sim.cachePct));
+    url.searchParams.set("batch", state.sim.batch ? "1" : "0");
+    url.searchParams.set("req", String(state.sim.reqSize || 0));
+    url.searchParams.set("compat", state.compatOnly ? "1" : "0");
+    if (state.baselineId) url.searchParams.set("base", state.baselineId);
+    url.searchParams.set("lang", state.lang);
+    return url.toString();
+  }
+
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.toString()) return false;
+
+    const langParam = params.get("lang");
+    if (langParam === "en" || langParam === "es") {
+      state.lang = langParam;
+      applyStaticI18n();
+    }
+
+    const presetParam = params.get("preset");
+    if (presetParam && PRESETS[presetParam]) {
+      state.activePreset = presetParam;
+      state.sim = { ...PRESETS[presetParam] };
+      document.querySelectorAll(".preset-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.preset === presetParam);
+      });
+    }
+
+    const inNum = Number(params.get("in"));
+    if (inNum >= 1 && inNum <= 500) state.sim.inputM = Math.round(inNum);
+    const outNum = Number(params.get("out"));
+    if (outNum >= 1 && outNum <= 200) state.sim.outputM = Math.round(outNum);
+    const cacheNum = Number(params.get("cache"));
+    if (params.has("cache") && cacheNum >= 0 && cacheNum <= 95) state.sim.cachePct = Math.round(cacheNum);
+    if (params.has("batch")) state.sim.batch = params.get("batch") === "1";
+    if (params.has("req")) {
+      const reqNum = Number(params.get("req"));
+      if ([0, 32000, 128000, 256000, 1000000].includes(reqNum)) state.sim.reqSize = reqNum;
+    }
+    if (params.has("compat")) {
+      state.compatOnly = params.get("compat") === "1";
+      const compatEl = document.getElementById("sim-compat-toggle");
+      if (compatEl) compatEl.checked = state.compatOnly;
+    }
+    const baseParam = params.get("base");
+    if (baseParam && state.latest?.models?.some((m) => m.id === baseParam)) {
+      state.baselineId = baseParam;
+    }
+
+    document.getElementById("sim-input-m").value = state.sim.inputM;
+    document.getElementById("sim-input-m-val").textContent = state.sim.inputM + "M";
+    document.getElementById("sim-output-m").value = state.sim.outputM;
+    document.getElementById("sim-output-m-val").textContent = state.sim.outputM + "M";
+    document.getElementById("sim-cache-pct").value = state.sim.cachePct;
+    document.getElementById("sim-cache-pct-val").textContent = state.sim.cachePct + "%";
+    document.getElementById("sim-batch-toggle").checked = state.sim.batch;
+    const reqEl = document.getElementById("sim-req-size");
+    if (reqEl) reqEl.value = String(state.sim.reqSize || 0);
+
+    return Boolean(presetParam || baseParam);
+  }
+
+  function initBriefing(skipAutoOpen = false) {
     const modal = document.getElementById("briefing-modal");
     const dontShow = document.getElementById("briefing-dont-show");
     const openBtn = document.getElementById("guide-open-btn");
@@ -1475,7 +1587,7 @@
       if (e.key === "Escape" && !modal.hidden) closeBriefing();
     });
 
-    if (localStorage.getItem("lpr-hide-briefing") !== "1") {
+    if (!skipAutoOpen && localStorage.getItem("lpr-hide-briefing") !== "1") {
       openBriefing();
     }
   }
@@ -1483,8 +1595,9 @@
   async function boot() {
     initTheme();
     initLang();
-    initBriefing();
     await loadData();
+    const hasSharedScenario = applyUrlParams();
+    initBriefing(hasSharedScenario);
     renderFxBanner();
     updateTierButtonLabels();
     populateDropdowns();

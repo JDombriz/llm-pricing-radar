@@ -563,6 +563,13 @@ body {
   color: var(--text-muted);
 }
 
+.sim-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .preset-pills, .tier-pills, .cap-pills, .cat-pills {
   display: flex;
   flex-wrap: wrap;
@@ -683,6 +690,11 @@ body {
   gap: 4px;
   font-size: 0.77rem;
   color: var(--text-muted);
+}
+
+.baseline-search-input {
+  padding: 6px 9px !important;
+  font-size: 0.78rem !important;
 }
 
 .compat-note {

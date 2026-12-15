@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
   <header class="site-header">
@@ -73,68 +73,30 @@
       <div id="fx-banner-rate" class="fx-rate-pill">—</div>
     </section>
 
-    <!-- KPI Row -->
-    <section class="kpi-grid" aria-label="Market KPIs">
-      <article class="card kpi-card">
-        <span class="kpi-label" data-i18n="kpi_active">Active Models</span>
-        <strong id="kpi-total-models" class="kpi-value mono">—</strong>
-        <span id="kpi-paid-free" class="kpi-sub">—</span>
-      </article>
-      <article class="card kpi-card">
-        <span class="kpi-label" data-i18n="kpi_providers">Providers</span>
-        <strong id="kpi-providers" class="kpi-value mono">—</strong>
-        <span id="kpi-litellm" class="kpi-sub">—</span>
-      </article>
-      <article class="card kpi-card">
-        <span class="kpi-label" data-i18n="kpi_median">Median Blended / 1M</span>
-        <strong id="kpi-median-blended" class="kpi-value mono">—</strong>
-        <span id="kpi-median-io" class="kpi-sub" data-i18n="kpi_median_sub">3:1 input/output mix</span>
-      </article>
-      <article class="card kpi-card">
-        <span class="kpi-label" data-i18n="kpi_cheapest">Cheapest Paid Model</span>
-        <strong id="kpi-cheapest-price" class="kpi-value mono">—</strong>
-        <span id="kpi-cheapest-name" class="kpi-sub truncate">—</span>
-      </article>
-      <article class="card kpi-card">
-        <span class="kpi-label" data-i18n="kpi_largest">Largest Context</span>
-        <strong id="kpi-largest-ctx" class="kpi-value mono">—</strong>
-        <span id="kpi-largest-name" class="kpi-sub truncate">—</span>
-      </article>
-    </section>
-
-    <!-- Collapsible Market Changelog -->
-    <section class="card changelog-card">
-      <button id="changelog-toggle" type="button" class="collapsible-header" aria-expanded="false" aria-controls="changelog-body">
-        <div class="collapsible-title">
-          <h2 data-i18n="changelog_title">Market Changelog</h2>
-          <span id="changelog-summary-badge" class="badge badge-muted">0 changes</span>
-        </div>
-        <span class="chevron" aria-hidden="true">▾</span>
-      </button>
-      <div id="changelog-body" class="collapsible-body" hidden>
-        <div id="changelog-list" class="changelog-list"></div>
-      </div>
-    </section>
-
-    <!-- Monthly Cost Simulator -->
+    <!-- Monthly Cost Simulator (first interactive block) -->
     <section class="card simulator-card" aria-label="Monthly Cost Simulator">
       <div class="section-head">
         <div>
           <h2 data-i18n="sim_title">Monthly Cost Simulator</h2>
           <p class="section-desc" data-i18n="sim_desc">Estimate monthly API spend across all models with prompt caching and Batch API discounts.</p>
         </div>
-        <div class="preset-pills" role="group" aria-label="Workload presets">
-          <button type="button" class="pill preset-btn active" data-preset="rag">
-            <span aria-hidden="true">💬</span> <span data-i18n="preset_rag">RAG Chatbot</span>
-          </button>
-          <button type="button" class="pill preset-btn" data-preset="coding">
-            <span aria-hidden="true">⚡</span> <span data-i18n="preset_coding">Coding Agent</span>
-          </button>
-          <button type="button" class="pill preset-btn" data-preset="longctx">
-            <span aria-hidden="true">📄</span> <span data-i18n="preset_longctx">Long-Context Docs</span>
-          </button>
-          <button type="button" class="pill preset-btn" data-preset="batch">
-            <span aria-hidden="true">🌙</span> <span data-i18n="preset_batch">Nightly Batch</span>
+        <div class="sim-head-actions">
+          <div class="preset-pills" role="group" aria-label="Workload presets">
+            <button type="button" class="pill preset-btn active" data-preset="rag">
+              <span aria-hidden="true">💬</span> <span data-i18n="preset_rag">RAG Chatbot</span>
+            </button>
+            <button type="button" class="pill preset-btn" data-preset="coding">
+              <span aria-hidden="true">⚡</span> <span data-i18n="preset_coding">Coding Agent</span>
+            </button>
+            <button type="button" class="pill preset-btn" data-preset="longctx">
+              <span aria-hidden="true">📄</span> <span data-i18n="preset_longctx">Long-Context Docs</span>
+            </button>
+            <button type="button" class="pill preset-btn" data-preset="batch">
+              <span aria-hidden="true">🌙</span> <span data-i18n="preset_batch">Nightly Batch</span>
+            </button>
+          </div>
+          <button id="share-scenario-btn" type="button" class="btn btn-secondary btn-sm">
+            <span aria-hidden="true">🔗</span> <span data-i18n="share_scenario">Share scenario</span>
           </button>
         </div>
       </div>
@@ -200,6 +162,7 @@
               <label for="sim-baseline" data-i18n="sim_baseline_label">Compare vs. Baseline Model</label>
               <button type="button" class="help-tip" data-i18n-tip="tip_baseline" data-tip="Your current reference model. The table compares every alternative's monthly cost against this baseline." aria-label="Baseline model help">?</button>
             </span>
+            <input id="sim-baseline-search" type="search" class="baseline-search-input" data-i18n-placeholder="baseline_search_placeholder" placeholder="Filter baseline model..." aria-label="Filter baseline model">
             <select id="sim-baseline"></select>
             <span id="sim-compat-note" class="compat-note"></span>
           </div>
@@ -215,7 +178,7 @@
         </div>
 
         <button id="sim-sum-cheapest-card" type="button" class="sim-sum-item sim-sum-clickable">
-          <span class="sim-sum-label" data-i18n="sum_cheapest_label">Cheapest Paid Match</span>
+          <span class="sim-sum-label" data-i18n="sum_cheapest_label">Lowest-cost filtered model</span>
           <strong id="sim-sum-cheapest-cost" class="sim-sum-value sim-sum-accent mono">—</strong>
           <span id="sim-sum-cheapest-name" class="sim-sum-sub truncate">—</span>
         </button>
@@ -326,6 +289,49 @@
           </thead>
           <tbody id="models-tbody"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- KPI Row -->
+    <section class="kpi-grid" aria-label="Market KPIs">
+      <article class="card kpi-card">
+        <span class="kpi-label" data-i18n="kpi_active">Active Models</span>
+        <strong id="kpi-total-models" class="kpi-value mono">—</strong>
+        <span id="kpi-paid-free" class="kpi-sub">—</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label" data-i18n="kpi_providers">Providers</span>
+        <strong id="kpi-providers" class="kpi-value mono">—</strong>
+        <span id="kpi-litellm" class="kpi-sub">—</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label" data-i18n="kpi_median">Median Blended / 1M</span>
+        <strong id="kpi-median-blended" class="kpi-value mono">—</strong>
+        <span id="kpi-median-io" class="kpi-sub" data-i18n="kpi_median_sub">3:1 input/output mix</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label" data-i18n="kpi_cheapest">Cheapest Paid Model</span>
+        <strong id="kpi-cheapest-price" class="kpi-value mono">—</strong>
+        <span id="kpi-cheapest-name" class="kpi-sub truncate">—</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label" data-i18n="kpi_largest">Largest Context</span>
+        <strong id="kpi-largest-ctx" class="kpi-value mono">—</strong>
+        <span id="kpi-largest-name" class="kpi-sub truncate">—</span>
+      </article>
+    </section>
+
+    <!-- Collapsible Market Changelog -->
+    <section class="card changelog-card">
+      <button id="changelog-toggle" type="button" class="collapsible-header" aria-expanded="false" aria-controls="changelog-body">
+        <div class="collapsible-title">
+          <h2 data-i18n="changelog_title">Market Changelog</h2>
+          <span id="changelog-summary-badge" class="badge badge-muted">0 changes</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <div id="changelog-body" class="collapsible-body" hidden>
+        <div id="changelog-list" class="changelog-list"></div>
       </div>
     </section>
 
@@ -465,7 +471,7 @@
     </div>
   </div>
 
-  <script src="data/bootstrap.js?v=26"></script>
-  <script src="app.js?v=26"></script>
+  <script src="data/bootstrap.js?v=27"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>
