@@ -678,11 +678,11 @@
     }
 
     const caps = [];
-    if (m.supports_vision) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_vision"))}' aria-label='${escapeHtml(t("cap_vision"))}'>👁</span>`);
-    if (m.supports_tools) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_tools"))}' aria-label='${escapeHtml(t("cap_tools"))}'>🔧</span>`);
-    if (m.supports_reasoning) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_reasoning"))}' aria-label='${escapeHtml(t("cap_reasoning"))}'>🧠</span>`);
-    if (m.supports_prompt_caching) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_caching"))}' aria-label='${escapeHtml(t("cap_caching"))}'>⚡</span>`);
-    if (m.supports_batch) caps.push(`<span class='cap-tag' title='${escapeHtml(t("cap_batch"))}' aria-label='${escapeHtml(t("cap_batch"))}'>📦</span>`);
+    if (m.supports_vision) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_vision"))}' aria-label='${escapeHtml(t("cap_vision"))}'>👁</span>`);
+    if (m.supports_tools) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_tools"))}' aria-label='${escapeHtml(t("cap_tools"))}'>🔧</span>`);
+    if (m.supports_reasoning) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_reasoning"))}' aria-label='${escapeHtml(t("cap_reasoning"))}'>🧠</span>`);
+    if (m.supports_prompt_caching) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_caching"))}' aria-label='${escapeHtml(t("cap_caching"))}'>⚡</span>`);
+    if (m.supports_batch) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_batch"))}' aria-label='${escapeHtml(t("cap_batch"))}'>📦</span>`);
 
     const rowClass = isPinnedCheapest
       ? ' class="cheapest-row"'
@@ -709,7 +709,7 @@
         <td class="num"><strong>${fmtUsd(m.blended_per_1m, 3)}</strong></td>
         <td class="num col-sim-highlight"><strong>${fmtMonthly(m.monthly_cost)}</strong></td>
         <td class="num col-sim-highlight">${deltaHtml}</td>
-        <td><div class="cap-tags">${caps.join("")}</div></td>
+        <td class="caps-cell"><div class="cap-tags">${caps.join("")}</div></td>
       </tr>
     `;
   }
