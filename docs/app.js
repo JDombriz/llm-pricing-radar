@@ -89,9 +89,20 @@
       col_caps: "Capabilities",
       badge_baseline: "Baseline",
       badge_cheapest: "Cheapest paid",
+      tier_name_free: "Free",
+      tier_name_budget: "Budget",
+      tier_name_mid: "Mid",
+      tier_name_flagship: "Flagship",
       chart_scatter_title: "Price vs. Context Window (Log-Log)",
       chart_scatter_hint: "Click any point to inspect",
+      chart_x_axis: "Context Window (log scale)",
       chart_y_axis: "Blended $/1M (log)",
+      tooltip_blended: "Blended",
+      tooltip_context: "Context",
+      cl_added: "Added",
+      cl_removed: "Removed",
+      cl_price_drop: "Price drop",
+      cl_price_increase: "Price increase",
       chart_tier_title: "Median Blended Price by Tier",
       chart_tier_hint: "USD per 1M tokens (3:1 mix)",
       copy_id: "Copy ID",
@@ -183,9 +194,20 @@
       col_caps: "Capacidades",
       badge_baseline: "Base",
       badge_cheapest: "Más barata",
+      tier_name_free: "Gratis",
+      tier_name_budget: "Económico",
+      tier_name_mid: "Medio",
+      tier_name_flagship: "Flagship",
       chart_scatter_title: "Precio vs. Ventana de contexto (Log-Log)",
       chart_scatter_hint: "Haz clic en un punto para inspeccionar",
+      chart_x_axis: "Ventana de contexto (escala log)",
       chart_y_axis: "Combinado €/1M (log)",
+      tooltip_blended: "Combinado",
+      tooltip_context: "Contexto",
+      cl_added: "Añadido",
+      cl_removed: "Retirado",
+      cl_price_drop: "Bajada de precio",
+      cl_price_increase: "Subida de precio",
       chart_tier_title: "Precio combinado mediano por gama",
       chart_tier_hint: "EUR por 1M tokens (mezcla 3:1)",
       copy_id: "Copiar ID",
@@ -229,6 +251,10 @@
       str = str.replaceAll(`{${k}}`, String(v));
     }
     return str;
+  }
+
+  function tierLabel(tierKey) {
+    return t("tier_name_" + String(tierKey || "").toLowerCase());
   }
 
   function escapeHtml(str) {
@@ -416,9 +442,14 @@
     const s = state.latest.summary;
     document.getElementById("last-updated-badge").textContent = `${t("updated")} ${s.date}`;
     document.getElementById("kpi-total-models").textContent = fmtNum(s.total_models, 0);
-    document.getElementById("kpi-paid-free").textContent = t("paid_free", { paid: s.paid_models, free: s.free_models });
-    document.getElementById("kpi-providers").textContent = String(s.provider_count);
-    document.getElementById("kpi-litellm").textContent = t("litellm_matched", { n: s.litellm_matched_count });
+    document.getElementById("kpi-paid-free").textContent = t("paid_free", {
+      paid: fmtNum(s.paid_models, 0),
+      free: fmtNum(s.free_models, 0),
+    });
+    document.getElementById("kpi-providers").textContent = fmtNum(s.provider_count, 0);
+    document.getElementById("kpi-litellm").textContent = t("litellm_matched", {
+      n: fmtNum(s.litellm_matched_count, 0),
+    });
     document.getElementById("kpi-median-blended").textContent = fmtUsd(s.median_blended_per_1m);
 
     if (s.cheapest_paid_model) {
@@ -458,15 +489,16 @@
           items.push(`<li>${escapeHtml(t("changelog_baseline_item"))}</li>`);
         } else {
           for (const a of entry.added || []) {
-            items.push(`<li><strong>Added:</strong> ${escapeHtml(a.name)} (${escapeHtml(a.provider)}) — ${fmtUsd(a.blended_per_1m)}/1M</li>`);
+            items.push(`<li><strong>${escapeHtml(t("cl_added"))}:</strong> ${escapeHtml(a.name)} (${escapeHtml(a.provider)}) — ${fmtUsd(a.blended_per_1m)}/1M</li>`);
           }
           for (const r of entry.removed || []) {
-            items.push(`<li><strong>Removed:</strong> ${escapeHtml(r.name)} (${escapeHtml(r.provider)})</li>`);
+            items.push(`<li><strong>${escapeHtml(t("cl_removed"))}:</strong> ${escapeHtml(r.name)} (${escapeHtml(r.provider)})</li>`);
           }
           for (const c of entry.price_changes || []) {
             const sign = c.blended_pct_change > 0 ? "+" : "";
+            const changeLabel = c.direction === "drop" ? t("cl_price_drop") : t("cl_price_increase");
             items.push(
-              `<li><strong>Price ${escapeHtml(c.direction)}:</strong> ${escapeHtml(c.name)} ` +
+              `<li><strong>${escapeHtml(changeLabel)}:</strong> ${escapeHtml(c.name)} ` +
               `${fmtUsd(c.old_blended_per_1m)} → ${fmtUsd(c.new_blended_per_1m)} (${sign}${fmtNum(c.blended_pct_change, 2)}%)</li>`
             );
           }
@@ -626,7 +658,7 @@
       <tr${rowClass} data-model-id="${escapeHtml(m.id)}">
         <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}${pinnedTag}</td>
         <td>${escapeHtml(m.provider)}</td>
-        <td><span class="badge ${tierBadgeClass}">${escapeHtml(m.tier)}</span></td>
+        <td><span class="badge ${tierBadgeClass}">${escapeHtml(tierLabel(m.tier))}</span></td>
         <td class="num">${fmtCtx(m.context_length)}</td>
         <td class="num">${fmtUsd(m.input_per_1m, 3)}</td>
         <td class="num">${fmtUsd(m.output_per_1m, 3)}</td>
@@ -678,7 +710,7 @@
       return a.name.localeCompare(b.name);
     });
 
-    document.getElementById("results-count").textContent = t("models_count", { n: rows.length });
+    document.getElementById("results-count").textContent = t("models_count", { n: fmtNum(rows.length, 0) });
 
     let pinnedHtml = "";
     const pinnedIds = new Set();
@@ -770,7 +802,7 @@
     wrap.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price versus Context Window scatter plot">
         ${gridLines}
-        <text x="${W / 2}" y="${H - 4}" fill="var(--text-muted)" font-size="11" text-anchor="middle">Context Window (log scale)</text>
+        <text x="${W / 2}" y="${H - 4}" fill="var(--text-muted)" font-size="11" text-anchor="middle">${escapeHtml(t("chart_x_axis"))}</text>
         <text x="14" y="${H / 2}" fill="var(--text-muted)" font-size="11" text-anchor="middle" transform="rotate(-90 14 ${H / 2})">${escapeHtml(t("chart_y_axis"))}</text>
         ${circles}
       </svg>
@@ -784,9 +816,9 @@
       el.addEventListener("mouseenter", (ev) => {
         tooltip.innerHTML = `
           <strong>${escapeHtml(model.name)}</strong><br>
-          ${escapeHtml(model.provider)} · ${escapeHtml(model.tier)}<br>
-          Blended: <strong>${fmtUsd(model.blended_per_1m)}/1M</strong><br>
-          Context: ${fmtCtx(model.context_length)}
+          ${escapeHtml(model.provider)} · ${escapeHtml(tierLabel(model.tier))}<br>
+          ${escapeHtml(t("tooltip_blended"))}: <strong>${fmtUsd(model.blended_per_1m)}/1M</strong><br>
+          ${escapeHtml(t("tooltip_context"))}: ${fmtCtx(model.context_length)}
         `;
         tooltip.hidden = false;
         tooltip.style.left = ev.clientX + 12 + "px";
@@ -828,8 +860,8 @@
         return `
           <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="6" fill="${color}" fill-opacity="0.88" />
           <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" fill="var(--text)" font-size="11" font-weight="600" text-anchor="middle">${fmtUsd(val, 2)}</text>
-          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 22}" fill="var(--text)" font-size="11" text-anchor="middle" style="text-transform:capitalize">${tierKey}</text>
-          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${counts[tierKey] || 0}</text>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 22}" fill="var(--text)" font-size="11" text-anchor="middle">${escapeHtml(tierLabel(tierKey))}</text>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${fmtNum(counts[tierKey] || 0, 0)}</text>
         `;
       })
       .join("");
@@ -848,7 +880,7 @@
     document.getElementById("modal-id").textContent = model.id;
 
     const items = [
-      [t("modal_tier"), model.tier],
+      [t("modal_tier"), tierLabel(model.tier)],
       [t("modal_ctx"), fmtCtx(model.context_length)],
       [t("modal_max_out"), model.max_output_tokens ? fmtCtx(model.max_output_tokens) : "—"],
       [t("modal_in"), fmtUsd(model.input_per_1m, 4)],
