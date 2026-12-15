@@ -677,16 +677,23 @@
     document.getElementById("results-count").textContent = t("models_count", { n: rows.length });
 
     let pinnedHtml = "";
-    let bodyRows = rows;
-    if (state.cheapestPaidModel) {
-      pinnedHtml = buildRowHtml(state.cheapestPaidModel, { isPinnedCheapest: true });
-      bodyRows = rows.filter((r) => r.id !== state.cheapestPaidModel.id);
+    const pinnedIds = new Set();
+    if (baselineModel) {
+      const pinnedBaseline = { ...baselineModel, monthly_cost: baselineCost, vs_baseline: 0 };
+      pinnedHtml += buildRowHtml(pinnedBaseline, { isBaseline: true });
+      pinnedIds.add(baselineModel.id);
     }
+    if (state.cheapestPaidModel && !pinnedIds.has(state.cheapestPaidModel.id)) {
+      pinnedHtml += buildRowHtml(state.cheapestPaidModel, { isPinnedCheapest: true });
+      pinnedIds.add(state.cheapestPaidModel.id);
+    }
+
+    const bodyRows = rows.filter((r) => !pinnedIds.has(r.id));
 
     tbody.innerHTML =
       pinnedHtml +
       bodyRows
-        .map((m) => buildRowHtml(m, { isBaseline: m.id === state.baselineId }))
+        .map((m) => buildRowHtml(m, {}))
         .join("");
 
     if (flashSim) {
