@@ -275,43 +275,47 @@
     document.getElementById("fx-banner-rate").textContent = formatFxRateText();
   }
 
+  function getLocale() {
+    return state.lang === "es" ? "es-ES" : "en-US";
+  }
+
+  function fmtNum(val, minDec = 0, maxDec = minDec) {
+    return Number(val).toLocaleString(getLocale(), {
+      minimumFractionDigits: minDec,
+      maximumFractionDigits: maxDec,
+      useGrouping: "always",
+    });
+  }
+
   function fmtUsd(val, decimals = 3) {
     if (val === null || val === undefined || Number.isNaN(val)) return "—";
     const converted = convertCurrency(val);
     if (converted === 0) return isEur() ? "0,00 €" : "$0.00";
     const d = converted < 0.01 ? 4 : decimals;
-    if (isEur()) {
-      return converted.toLocaleString("es-ES", {
-        minimumFractionDigits: d,
-        maximumFractionDigits: d,
-      }) + " €";
-    }
-    return "$" + converted.toFixed(d);
+    const formatted = fmtNum(converted, d, d);
+    return isEur() ? `${formatted} €` : `$${formatted}`;
   }
 
   function fmtMonthly(val) {
     if (val === null || val === undefined || Number.isNaN(val)) return "—";
     const converted = convertCurrency(val);
     if (converted === 0) return isEur() ? "0,00 €" : "$0.00";
-    if (isEur()) {
-      if (converted < 1) {
-        return converted.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + " €";
-      }
-      if (converted < 100) {
-        return converted.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-      }
-      return Math.round(converted).toLocaleString("es-ES") + " €";
+    let formatted;
+    if (converted < 1) {
+      formatted = fmtNum(converted, 3, 3);
+    } else if (converted < 100) {
+      formatted = fmtNum(converted, 2, 2);
+    } else {
+      formatted = fmtNum(Math.round(converted), 0, 0);
     }
-    if (converted < 1) return "$" + converted.toFixed(3);
-    if (converted < 100) return "$" + converted.toFixed(2);
-    return "$" + Math.round(converted).toLocaleString("en-US");
+    return isEur() ? `${formatted} €` : `$${formatted}`;
   }
 
   function fmtCtx(tokens) {
     if (!tokens) return "—";
-    if (tokens >= 1_000_000) return (tokens / 1_000_000).toFixed(1).replace(/\.0$/, "") + "M";
-    if (tokens >= 1_000) return Math.round(tokens / 1_000) + "K";
-    return String(tokens);
+    if (tokens >= 1_000_000) return fmtNum(tokens / 1_000_000, 0, 1) + "M";
+    if (tokens >= 1_000) return fmtNum(Math.round(tokens / 1_000), 0, 0) + "K";
+    return fmtNum(tokens, 0, 0);
   }
 
   function computeMonthlyCost(model) {
@@ -411,7 +415,7 @@
   function renderKPIs() {
     const s = state.latest.summary;
     document.getElementById("last-updated-badge").textContent = `${t("updated")} ${s.date}`;
-    document.getElementById("kpi-total-models").textContent = s.total_models.toLocaleString("en-US");
+    document.getElementById("kpi-total-models").textContent = fmtNum(s.total_models, 0);
     document.getElementById("kpi-paid-free").textContent = t("paid_free", { paid: s.paid_models, free: s.free_models });
     document.getElementById("kpi-providers").textContent = String(s.provider_count);
     document.getElementById("kpi-litellm").textContent = t("litellm_matched", { n: s.litellm_matched_count });
@@ -463,7 +467,7 @@
             const sign = c.blended_pct_change > 0 ? "+" : "";
             items.push(
               `<li><strong>Price ${escapeHtml(c.direction)}:</strong> ${escapeHtml(c.name)} ` +
-              `${fmtUsd(c.old_blended_per_1m)} → ${fmtUsd(c.new_blended_per_1m)} (${sign}${c.blended_pct_change}%)</li>`
+              `${fmtUsd(c.old_blended_per_1m)} → ${fmtUsd(c.new_blended_per_1m)} (${sign}${fmtNum(c.blended_pct_change, 2)}%)</li>`
             );
           }
           if (!items.length) {
@@ -535,9 +539,9 @@
 
   function renderSimMeta(filteredRows, baselineModel, baselineCost) {
     const { inputM, outputM, cachePct, batch } = state.sim;
-    const inPages = Math.round(inputM * 750).toLocaleString("en-US");
-    const inReqs = Math.round((inputM * 1_000_000) / (30 * 1000)).toLocaleString("en-US");
-    const outPages = Math.round(outputM * 750).toLocaleString("en-US");
+    const inPages = fmtNum(Math.round(inputM * 750), 0);
+    const inReqs = fmtNum(Math.round((inputM * 1_000_000) / (30 * 1000)), 0);
+    const outPages = fmtNum(Math.round(outputM * 750), 0);
 
     document.getElementById("sim-input-equiv").textContent = t("equiv_input", { pages: inPages, reqs: inReqs });
     document.getElementById("sim-output-equiv").textContent = t("equiv_output", { pages: outPages });
@@ -565,7 +569,7 @@
 
       if (baselineCost > 0 && cheapest.monthly_cost < baselineCost) {
         const annualSave = (baselineCost - cheapest.monthly_cost) * 12;
-        const pctSave = Math.round(((baselineCost - cheapest.monthly_cost) / baselineCost) * 100);
+        const pctSave = fmtNum(Math.round(((baselineCost - cheapest.monthly_cost) / baselineCost) * 100), 0);
         document.getElementById("sim-sum-savings-annual").textContent = t("sum_per_year", { cost: fmtMonthly(annualSave) });
         document.getElementById("sim-sum-savings-pct").textContent = t("sum_vs_baseline", { pct: pctSave });
       } else {
@@ -593,9 +597,9 @@
       if (m.id === state.baselineId) {
         deltaHtml = `<span class="badge badge-accent">${escapeHtml(t("badge_baseline"))}</span>`;
       } else if (m.vs_baseline <= -1) {
-        deltaHtml = `<span class="badge badge-green">${m.vs_baseline.toFixed(1)}%</span>`;
+        deltaHtml = `<span class="badge badge-green">${fmtNum(m.vs_baseline, 1)}%</span>`;
       } else if (m.vs_baseline >= 1) {
-        deltaHtml = `<span class="badge badge-red">+${m.vs_baseline.toFixed(1)}%</span>`;
+        deltaHtml = `<span class="badge badge-red">+${fmtNum(m.vs_baseline, 1)}%</span>`;
       } else {
         deltaHtml = "<span class='badge badge-muted'>~0%</span>";
       }
@@ -742,8 +746,8 @@
       ...yTicks.map((v) => {
         const y = yScale(v).toFixed(1);
         const label = isEur()
-          ? convertCurrency(v).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "€"
-          : "$" + v;
+          ? fmtNum(convertCurrency(v), 0, 2) + "€"
+          : "$" + fmtNum(v, 0, 2);
         return `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />
                 <text x="${pad.left - 8}" y="${y}" fill="var(--text-muted)" font-size="10" text-anchor="end" dominant-baseline="middle">${label}</text>`;
       }),
