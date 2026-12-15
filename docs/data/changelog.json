@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2026-12-15",
+    "updated_at": "2026-12-15T08:11:14Z",
+    "is_baseline": true,
+    "added": [],
+    "removed": [],
+    "price_changes": [],
+    "stats": {
+      "added_count": 0,
+      "removed_count": 0,
+      "price_drops_count": 0,
+      "price_increases_count": 0
+    }
+  }
+]

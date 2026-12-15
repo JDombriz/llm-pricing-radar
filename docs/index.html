@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Pricing Radar — Live Model Cost &amp; Capability Index</title>
+  <meta name="description" content="Automated daily tracker comparing LLM API pricing, context windows, prompt caching, batch discounts, and monthly workload costs across providers.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>LLM Pricing Radar</h1>
+          <p class="subtitle">Live OpenRouter + LiteLLM cost, context &amp; capability index</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="last-updated-badge" class="badge badge-muted">Loading...</span>
+        <div class="download-links" aria-label="Open data downloads">
+          <a href="data/latest.json" download class="btn btn-ghost btn-sm">JSON</a>
+          <a href="data/prices.csv" download class="btn btn-ghost btn-sm">CSV</a>
+          <a href="data/changelog.json" download class="btn btn-ghost btn-sm">Changelog</a>
+          <a href="data/history.json" download class="btn btn-ghost btn-sm">History</a>
+        </div>
+        <a href="https://github.com/JDombriz/llm-pricing-radar" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub</a>
+        <button id="theme-toggle" type="button" class="btn btn-secondary btn-sm" aria-label="Toggle color theme">
+          Light mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- KPI Row -->
+    <section class="kpi-grid" aria-label="Market KPIs">
+      <article class="card kpi-card">
+        <span class="kpi-label">Active Models</span>
+        <strong id="kpi-total-models" class="kpi-value">—</strong>
+        <span id="kpi-paid-free" class="kpi-sub">—</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Providers</span>
+        <strong id="kpi-providers" class="kpi-value">—</strong>
+        <span id="kpi-litellm" class="kpi-sub">—</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Median Blended / 1M</span>
+        <strong id="kpi-median-blended" class="kpi-value">—</strong>
+        <span id="kpi-median-io" class="kpi-sub">3:1 input/output mix</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Cheapest Paid Model</span>
+        <strong id="kpi-cheapest-price" class="kpi-value">—</strong>
+        <span id="kpi-cheapest-name" class="kpi-sub truncate">—</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Largest Context</span>
+        <strong id="kpi-largest-ctx" class="kpi-value">—</strong>
+        <span id="kpi-largest-name" class="kpi-sub truncate">—</span>
+      </article>
+    </section>
+
+    <!-- Collapsible Market Changelog -->
+    <section class="card changelog-card">
+      <button id="changelog-toggle" type="button" class="collapsible-header" aria-expanded="false" aria-controls="changelog-body">
+        <div class="collapsible-title">
+          <h2>Market Changelog</h2>
+          <span id="changelog-summary-badge" class="badge badge-muted">0 changes</span>
+        </div>
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+      <div id="changelog-body" class="collapsible-body" hidden>
+        <div id="changelog-list" class="changelog-list"></div>
+      </div>
+    </section>
+
+    <!-- Monthly Cost Simulator -->
+    <section class="card simulator-card" aria-label="Monthly Cost Simulator">
+      <div class="section-head">
+        <div>
+          <h2>Monthly Cost Simulator</h2>
+          <p class="section-desc">Estimate monthly API spend across all models with prompt caching and Batch API discounts.</p>
+        </div>
+        <div class="preset-pills" role="group" aria-label="Workload presets">
+          <button type="button" class="pill preset-btn active" data-preset="rag">RAG Chatbot</button>
+          <button type="button" class="pill preset-btn" data-preset="coding">Coding Agent</button>
+          <button type="button" class="pill preset-btn" data-preset="longctx">Long-Context Docs</button>
+          <button type="button" class="pill preset-btn" data-preset="batch">Nightly Batch</button>
+        </div>
+      </div>
+
+      <div class="simulator-grid">
+        <div class="slider-group">
+          <div class="slider-label">
+            <label for="sim-input-m">Monthly Input Tokens</label>
+            <strong id="sim-input-m-val">50M</strong>
+          </div>
+          <input id="sim-input-m" type="range" min="1" max="500" step="1" value="50">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <label for="sim-output-m">Monthly Output Tokens</label>
+            <strong id="sim-output-m-val">10M</strong>
+          </div>
+          <input id="sim-output-m" type="range" min="1" max="200" step="1" value="10">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <label for="sim-cache-pct">Cache Hit Rate</label>
+            <strong id="sim-cache-pct-val">40%</strong>
+          </div>
+          <input id="sim-cache-pct" type="range" min="0" max="95" step="5" value="40">
+        </div>
+
+        <div class="sim-controls-extra">
+          <label class="toggle-check">
+            <input id="sim-batch-toggle" type="checkbox">
+            <span>Use Batch API (where supported)</span>
+          </label>
+          <div class="baseline-select-wrap">
+            <label for="sim-baseline">Compare vs. Baseline Model</label>
+            <select id="sim-baseline"></select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Side by Side -->
+    <section class="charts-grid" aria-label="Market Visualizations">
+      <article class="card chart-card">
+        <div class="chart-head">
+          <h3>Price vs. Context Window (Log-Log)</h3>
+          <span class="chart-hint">Click any point to inspect</span>
+        </div>
+        <div id="scatter-chart-wrap" class="svg-wrap"></div>
+      </article>
+
+      <article class="card chart-card">
+        <div class="chart-head">
+          <h3>Median Blended Price by Tier</h3>
+          <span class="chart-hint">USD per 1M tokens (3:1 mix)</span>
+        </div>
+        <div id="tier-chart-wrap" class="svg-wrap"></div>
+      </article>
+    </section>
+
+    <!-- Search, Filters & Table -->
+    <section class="card table-card" aria-label="Model Pricing Table">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <input id="search-input" type="search" placeholder="Search model name or ID (e.g. claude, gpt-4o, deepseek)..." aria-label="Search models">
+          <select id="provider-filter" aria-label="Filter by provider">
+            <option value="">All Providers</option>
+          </select>
+        </div>
+
+        <div class="toolbar-row toolbar-filters">
+          <div class="tier-pills" role="group" aria-label="Filter by tier">
+            <button type="button" class="pill tier-btn active" data-tier="all">All</button>
+            <button type="button" class="pill tier-btn" data-tier="free">Free</button>
+            <button type="button" class="pill tier-btn" data-tier="budget">Budget (&le;$0.50)</button>
+            <button type="button" class="pill tier-btn" data-tier="mid">Mid (&le;$3)</button>
+            <button type="button" class="pill tier-btn" data-tier="flagship">Flagship (&gt;$3)</button>
+          </div>
+
+          <div class="cap-pills" role="group" aria-label="Filter by capability">
+            <button type="button" class="pill cap-btn" data-cap="supports_vision">Vision</button>
+            <button type="button" class="pill cap-btn" data-cap="supports_tools">Tools</button>
+            <button type="button" class="pill cap-btn" data-cap="supports_reasoning">Reasoning</button>
+            <button type="button" class="pill cap-btn" data-cap="supports_prompt_caching">Caching</button>
+            <button type="button" class="pill cap-btn" data-cap="supports_batch">Batch</button>
+          </div>
+
+          <span id="results-count" class="results-count">0 models</span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="models-table">
+          <thead>
+            <tr>
+              <th data-sort="name" class="sortable">Model</th>
+              <th data-sort="provider" class="sortable">Provider</th>
+              <th data-sort="tier" class="sortable">Tier</th>
+              <th data-sort="context_length" class="sortable num">Context</th>
+              <th data-sort="input_per_1m" class="sortable num">Input / 1M</th>
+              <th data-sort="output_per_1m" class="sortable num">Output / 1M</th>
+              <th data-sort="blended_per_1m" class="sortable num">Blended / 1M</th>
+              <th data-sort="monthly_cost" class="sortable num">Est. / Month</th>
+              <th data-sort="vs_baseline" class="sortable num">vs. Baseline</th>
+              <th>Capabilities</th>
+            </tr>
+          </thead>
+          <tbody id="models-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+
+  <!-- Model Detail Modal -->
+  <div id="model-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-provider" class="badge badge-accent"></span>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="modal-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-id-row">
+        <code id="modal-id"></code>
+        <button id="modal-copy-id" type="button" class="btn btn-secondary btn-sm">Copy ID</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/bootstrap.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
