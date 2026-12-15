@@ -62,6 +62,8 @@ Updated daily at `06:00 UTC` via GitHub Actions:
 │   ├── data/                              # Mirrored datasets + offline bootstrap.js
 │   ├── index.html
 │   ├── styles.css
+│   ├── i18n.js
+│   ├── charts.js
 │   └── app.js
 ├── src/                                   # Zero-dependency Python ETL
 │   ├── fetch.py
@@ -84,7 +86,7 @@ python3 -m unittest discover -s tests -v
 python3 -m src.pipeline
 
 # Validate JavaScript syntax
-node --check docs/app.js && node --check docs/data/bootstrap.js
+node --check docs/i18n.js && node --check docs/charts.js && node --check docs/app.js && node --check docs/data/bootstrap.js
 ```
 
 Open `docs/index.html` directly in any browser (works offline via `docs/data/bootstrap.js`) or serve locally with `python3 -m http.server -d docs 8080`.

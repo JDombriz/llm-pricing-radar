@@ -123,14 +123,101 @@ def compute_diff(
     }
 
 
+def _merge_same_day_diff(existing: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
+    """Merge a same-day diff rerun into ``existing`` without losing earlier events."""
+    inc_added = incoming.get("added") or []
+    inc_removed = incoming.get("removed") or []
+    inc_changes = incoming.get("price_changes") or []
+    has_incoming_events = bool(inc_added or inc_removed or inc_changes)
+
+    if existing.get("is_baseline") and not has_incoming_events:
+        return {
+            **existing,
+            "updated_at": incoming.get("updated_at", existing.get("updated_at")),
+        }
+
+    added_map: dict[str, dict[str, Any]] = {m["id"]: m for m in (existing.get("added") or []) if m.get("id")}
+    removed_map: dict[str, dict[str, Any]] = {m["id"]: m for m in (existing.get("removed") or []) if m.get("id")}
+
+    for item in inc_added:
+        mid = item.get("id")
+        if mid:
+            added_map[mid] = item
+            removed_map.pop(mid, None)
+
+    for item in inc_removed:
+        mid = item.get("id")
+        if mid:
+            removed_map[mid] = item
+            added_map.pop(mid, None)
+
+    changes_map: dict[str, dict[str, Any]] = {
+        c["id"]: dict(c) for c in (existing.get("price_changes") or []) if c.get("id")
+    }
+    for change in inc_changes:
+        mid = change.get("id")
+        if not mid:
+            continue
+        if mid not in changes_map:
+            changes_map[mid] = dict(change)
+            continue
+
+        prev = changes_map[mid]
+        old_in = prev["old_input_per_1m"]
+        old_out = prev["old_output_per_1m"]
+        old_blend = prev["old_blended_per_1m"]
+        new_in = change["new_input_per_1m"]
+        new_out = change["new_output_per_1m"]
+        new_blend = change["new_blended_per_1m"]
+
+        if not (_changed_significantly(old_in, new_in) or _changed_significantly(old_out, new_out)):
+            changes_map.pop(mid, None)
+            continue
+
+        pct = round(((new_blend - old_blend) / old_blend) * 100.0, 2) if old_blend > 0 else (100.0 if new_blend > 0 else 0.0)
+        changes_map[mid] = {
+            **prev,
+            "name": change.get("name", prev.get("name")),
+            "provider": change.get("provider", prev.get("provider")),
+            "new_input_per_1m": new_in,
+            "new_output_per_1m": new_out,
+            "new_blended_per_1m": new_blend,
+            "blended_pct_change": pct,
+            "direction": "drop" if new_blend < old_blend else "increase",
+        }
+
+    added = [added_map[k] for k in sorted(added_map)]
+    removed = [removed_map[k] for k in sorted(removed_map)]
+    price_changes = [changes_map[k] for k in sorted(changes_map)]
+    drops = sum(1 for c in price_changes if c.get("direction") == "drop")
+    increases = sum(1 for c in price_changes if c.get("direction") == "increase")
+
+    return {
+        "date": incoming["date"],
+        "updated_at": incoming.get("updated_at", existing.get("updated_at")),
+        "is_baseline": False,
+        "added": added,
+        "removed": removed,
+        "price_changes": price_changes,
+        "stats": {
+            "added_count": len(added),
+            "removed_count": len(removed),
+            "price_drops_count": drops,
+            "price_increases_count": increases,
+        },
+    }
+
+
 def update_changelog(
     existing_changelog: list[dict[str, Any]] | None,
     diff_entry: dict[str, Any],
     max_days: int = 90,
 ) -> list[dict[str, Any]]:
-    """Upsert ``diff_entry`` by date, keeping newest first up to ``max_days``."""
+    """Upsert ``diff_entry`` by date, merging same-day reruns up to ``max_days``."""
+    same_day = next((e for e in (existing_changelog or []) if e.get("date") == diff_entry["date"]), None)
+    merged_entry = _merge_same_day_diff(same_day, diff_entry) if same_day is not None else diff_entry
     entries = [e for e in (existing_changelog or []) if e.get("date") != diff_entry["date"]]
-    entries.insert(0, diff_entry)
+    entries.insert(0, merged_entry)
     entries.sort(key=lambda e: e.get("date", ""), reverse=True)
     return entries[:max_days]
 

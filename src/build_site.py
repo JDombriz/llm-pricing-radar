@@ -29,6 +29,7 @@ CSV_COLUMNS = [
     "supports_structured_outputs",
     "supports_prompt_caching",
     "supports_batch",
+    "supports_batch_and_cache",
     "litellm_matched",
     "deprecation_date",
     "source_url",
