@@ -642,12 +642,25 @@
     rows.sort((a, b) => {
       const key = state.sortKey;
       const dir = state.sortDir === "asc" ? 1 : -1;
+
+      // Keep paid models ranked above $0.00 free models when sorting by cost
+      if (key === "monthly_cost" || key === "vs_baseline" || key === "blended_per_1m") {
+        const aFree = a.blended_per_1m === 0;
+        const bFree = b.blended_per_1m === 0;
+        if (aFree !== bFree) return aFree ? 1 : -1;
+      }
+
       const va = a[key];
       const vb = b[key];
       if (va === null || va === undefined) return 1;
       if (vb === null || vb === undefined) return -1;
       if (typeof va === "string") return va.localeCompare(vb) * dir;
-      return (va - vb) * dir;
+      if (va !== vb) return (va - vb) * dir;
+
+      if (a.blended_per_1m !== b.blended_per_1m) {
+        return a.blended_per_1m - b.blended_per_1m;
+      }
+      return a.name.localeCompare(b.name);
     });
 
     document.getElementById("results-count").textContent = t("models_count", { n: rows.length });
@@ -840,6 +853,15 @@
       document.getElementById("changelog-body").hidden = expanded;
     });
 
+    const setSortHeaderUI = () => {
+      document.querySelectorAll("th.sortable").forEach((el) => {
+        el.classList.remove("sort-asc", "sort-desc");
+        if (el.dataset.sort === state.sortKey) {
+          el.classList.add(state.sortDir === "asc" ? "sort-asc" : "sort-desc");
+        }
+      });
+    };
+
     const syncSimUI = () => {
       document.getElementById("sim-input-m").value = state.sim.inputM;
       document.getElementById("sim-input-m-val").textContent = state.sim.inputM + "M";
@@ -848,6 +870,9 @@
       document.getElementById("sim-cache-pct").value = state.sim.cachePct;
       document.getElementById("sim-cache-pct-val").textContent = state.sim.cachePct + "%";
       document.getElementById("sim-batch-toggle").checked = state.sim.batch;
+      state.sortKey = "monthly_cost";
+      state.sortDir = "asc";
+      setSortHeaderUI();
       renderTable(true);
     };
 
@@ -878,6 +903,9 @@
     });
     document.getElementById("sim-baseline").addEventListener("change", (e) => {
       state.baselineId = e.target.value;
+      state.sortKey = "monthly_cost";
+      state.sortDir = "asc";
+      setSortHeaderUI();
       renderTable(true);
     });
 
@@ -930,8 +958,7 @@
           state.sortKey = key;
           state.sortDir = "asc";
         }
-        document.querySelectorAll("th.sortable").forEach((el) => el.classList.remove("sort-asc", "sort-desc"));
-        th.classList.add(state.sortDir === "asc" ? "sort-asc" : "sort-desc");
+        setSortHeaderUI();
         renderTable(false);
       });
     });
