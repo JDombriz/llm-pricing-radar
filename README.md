@@ -7,7 +7,7 @@
 [![Python 3.10+ stdlib](https://img.shields.io/badge/Python-3.10%2B%20(stdlib%20only)-11425D?style=flat-square&logo=python&logoColor=F6F2E8)](src/pipeline.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-C0D6EA?style=flat-square)](LICENSE)
 
-Automated daily tracker, interactive monthly cost simulator, and open-data index for Large Language Model APIs—combining **OpenRouter's live models API**, **LiteLLM's cost & context window map**, and **ECB reference FX rates (Frankfurter)**.
+Automated daily tracker, auditable monthly cost simulator, and open-data index for Large Language Model APIs—combining **OpenRouter's live models API**, **LiteLLM's cost & context window map**, and **ECB reference FX rates (Frankfurter)**.
 
 **[Open Live Dashboard → https://jdombriz.github.io/llm-pricing-radar/](https://jdombriz.github.io/llm-pricing-radar/)**
 
@@ -31,18 +31,12 @@ flowchart LR
 
 ## Key Features
 
-- **Zero-Dependency Python ETL (`src/`):** Pure Python standard library pipeline (`urllib`, `json`, `csv`, `statistics`). Automatically folds `:batch` variants into their base models, enriches prompt-caching/batch/deprecation metadata from LiteLLM, computes 3:1 blended pricing, classifies tiers (`free`, `budget`, `mid`, `flagship`), tracks daily price diffs, and fetches daily ECB `USD → EUR` exchange rates.
-- **Bilingual `EN | ES` + Live EUR Conversion:** Switch between English (`USD`, `en-US`) and Spanish (`EUR`, `es-ES` with `.` thousands grouping and `,` decimals). In `ES` mode, a prominent banner displays the exact ECB conversion rate applied.
-- **Interactive Monthly Cost Simulator:**
-  - 4 workload presets (*RAG Chatbot*, *Coding Agent*, *Long-Context Docs*, *Nightly Batch*)
-  - Real-time human-readable equivalences (estimated pages & daily requests)
-  - Prompt caching hit-rate slider, Batch API toggle, and Baseline model selector
-  - Live summary strip showing **Your Baseline**, **Cheapest Paid Match**, **Annual Savings**, and a visual cost comparison bar
-- **Zero-Horizontal-Scroll Comparison Table:**
-  - Fixed desktop layout with sticky headers and `?` help tooltips on `Input / 1M`, `Output / 1M`, and `Blended / 1M`
-  - **Row 1** dynamically pins your **Baseline** model (blue) and **Row 2** pins the **Cheapest Paid Match** (green), while remaining models stay sorted alphabetically (`A → Z`) with real-time `Est. / Month` and `vs. Baseline` updates
-  - Search, provider dropdown, tier pills, capability icon filters (`👁 Vision`, `🔧 Tools`, `🧠 Reasoning`, `⚡ Caching`, `📦 Batch`), and click-to-inspect detail modal
-- **Pure SVG Visualizations & MP206 Theme:** Log-log *Price vs. Context Window* scatter plot and *Median Blended Price by Tier* bar chart, styled in the **MP206** Dark & Light color palette (`#002233`, `#11425D`, `#DDFF55`, `#C0D6EA`, `#C5C0C9`, `#F6F2E8`) with `Inter` + `JetBrains Mono` typography and offline `bootstrap.js` support.
+- **Zero-Dependency Python ETL (`src/`):** Pure Python standard library pipeline (`urllib`, `json`, `csv`, `statistics`). Folds `:batch` variants into base models, classifies Hugging-Face-style tasks (`text`, `code`, `image`, `audio_video`) and `modality`, records per-tariff `pricing_sources` (`OpenRouter`, `OpenRouter :batch`, `LiteLLM`) + `source_url`, flags combined Batch + Caching support (`supports_batch_and_cache` on Anthropic), tracks daily diffs, and fetches daily ECB `USD → EUR` exchange rates.
+- **Simulator-First, Meeting-Ready UX (`docs/`):**
+  - **Monthly Cost Simulator & Table first:** 4 workload presets (*RAG Chatbot*, *Coding Agent*, *Long-Context Docs*, *Nightly Batch*), human-readable equivalences (pages & daily requests), **Min. Request Context** selector (`32K+`, `128K+`, `256K+`, `1M+`), compatible-models filter, instant **Baseline** search, and **`🔗 Share scenario`** reproducible URLs.
+  - **Auditable Cost Math & Honest Framing:** Accounts for 10% cache-write refresh on cached volume, combines Batch + Prompt Caching on Anthropic, displays **1-decimal savings** (never rounded to `100%` for paid models) alongside active assumptions, states clearly that estimates cover **token cost only** (not output quality, accuracy, or latency), and provides a line-by-line **Monthly Cost Audit** + tariff provenance + OpenRouter route link inside every model detail modal.
+- **Bilingual `EN | ES` + Live EUR Conversion:** Instant switch between English (`USD`, `en-US`) and Spanish (`EUR`, `es-ES` with `.` thousands grouping and `,` decimals), displaying a prominent ECB FX rate banner in `ES`.
+- **Zero-Horizontal-Scroll Table & Visuals:** Fixed desktop layout with sticky header and `scrollbar-gutter: stable`, pinned Row 1 (**Baseline**, blue) and Row 2 (**Lowest-cost filtered model**, green), alphabetical Model `A → Z` sorting, capability legend pills + instant hover tooltips (`👁`, `🔧`, `🧠`, `⚡`, `📦`), empty-state reset, onboarding **Guide** modal, pure SVG charts in the **MP206** Dark & Light palette, and offline `bootstrap.js` support.
 
 ## Open Data Endpoints
 
@@ -82,7 +76,8 @@ Updated daily at `06:00 UTC` via GitHub Actions:
 ## Local Usage & Verification
 
 ```bash
-# Run unit tests
+# Compile check & unit tests
+python3 -m py_compile src/*.py tests/*.py
 python3 -m unittest discover -s tests -v
 
 # Run live ETL pipeline (OpenRouter + LiteLLM + ECB FX)
