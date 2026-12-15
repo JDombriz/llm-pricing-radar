@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LLM Pricing Radar — Live Model Cost &amp; Capability Index</title>
   <meta name="description" content="Automated daily tracker comparing LLM API pricing, context windows, prompt caching, batch discounts, and monthly workload costs across providers.">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <header class="site-header">
@@ -211,7 +211,7 @@
         <table id="models-table">
           <thead>
             <tr>
-              <th data-sort="name" class="sortable" data-i18n="col_model">Model</th>
+              <th data-sort="name" class="sortable sort-asc" data-i18n="col_model">Model</th>
               <th data-sort="provider" class="sortable" data-i18n="col_provider">Provider</th>
               <th data-sort="tier" class="sortable" data-i18n="col_tier">Tier</th>
               <th data-sort="context_length" class="sortable num" data-i18n="col_context">Context</th>
@@ -223,7 +223,7 @@
                   <button type="button" class="help-tip" data-i18n-tip="tip_blended" data-tip="Weighted average price assuming 75% input tokens and 25% output tokens." aria-label="Blended price help">?</button>
                 </span>
               </th>
-              <th data-sort="monthly_cost" class="sortable num sort-asc col-sim-highlight" data-i18n="col_monthly">Est. / Month</th>
+              <th data-sort="monthly_cost" class="sortable num col-sim-highlight" data-i18n="col_monthly">Est. / Month</th>
               <th data-sort="vs_baseline" class="sortable num col-sim-highlight" data-i18n="col_baseline">vs. Baseline</th>
               <th data-i18n="col_caps">Capabilities</th>
             </tr>
@@ -274,7 +274,7 @@
     </div>
   </div>
 
-  <script src="data/bootstrap.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="data/bootstrap.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

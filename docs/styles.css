@@ -753,7 +753,16 @@ tbody tr:hover {
   background: var(--surface-2);
 }
 
-/* Pinned Baseline Row & Simulator Column Highlight */
+/* Pinned Cheapest Row, Baseline Row & Simulator Column Highlight */
+tbody tr.cheapest-row {
+  background: var(--green-soft);
+  border-bottom: 2px solid var(--green);
+}
+
+tbody tr.cheapest-row td:first-child {
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
 tbody tr.baseline-row {
   background: var(--accent-soft);
   border-bottom: 2px solid var(--accent);
@@ -761,6 +770,11 @@ tbody tr.baseline-row {
 
 tbody tr.baseline-row td:first-child {
   box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.pinned-tag {
+  margin-left: 6px;
+  vertical-align: middle;
 }
 
 .col-sim-highlight {

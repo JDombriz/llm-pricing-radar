@@ -88,6 +88,7 @@
       col_baseline: "vs. Baseline",
       col_caps: "Capabilities",
       badge_baseline: "Baseline",
+      badge_cheapest: "Cheapest paid",
       chart_scatter_title: "Price vs. Context Window (Log-Log)",
       chart_scatter_hint: "Click any point to inspect",
       chart_y_axis: "Blended $/1M (log)",
@@ -181,6 +182,7 @@
       col_baseline: "vs. Base",
       col_caps: "Capacidades",
       badge_baseline: "Base",
+      badge_cheapest: "Más barata",
       chart_scatter_title: "Precio vs. Ventana de contexto (Log-Log)",
       chart_scatter_hint: "Haz clic en un punto para inspeccionar",
       chart_y_axis: "Combinado €/1M (log)",
@@ -213,7 +215,7 @@
     provider: "",
     tier: "all",
     caps: new Set(),
-    sortKey: "monthly_cost",
+    sortKey: "name",
     sortDir: "asc",
     sim: { ...PRESETS.rag },
     baselineId: "",
@@ -579,7 +581,8 @@
     }
   }
 
-  function buildRowHtml(m, isPinnedBaseline) {
+  function buildRowHtml(m, options = {}) {
+    const { isPinnedCheapest = false, isBaseline = false } = options;
     const tierBadgeClass =
       m.tier === "free" ? "badge-green" :
       m.tier === "budget" ? "badge-accent" :
@@ -605,11 +608,19 @@
     if (m.supports_prompt_caching) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_caching"))}</span>`);
     if (m.supports_batch) caps.push(`<span class='cap-tag'>${escapeHtml(t("cap_batch"))}</span>`);
 
-    const rowClass = isPinnedBaseline ? ' class="baseline-row"' : "";
+    const rowClass = isPinnedCheapest
+      ? ' class="cheapest-row"'
+      : isBaseline
+        ? ' class="baseline-row"'
+        : "";
+
+    const pinnedTag = isPinnedCheapest
+      ? `<span class="badge badge-green pinned-tag">${escapeHtml(t("badge_cheapest"))}</span>`
+      : "";
 
     return `
       <tr${rowClass} data-model-id="${escapeHtml(m.id)}">
-        <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}</td>
+        <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}${pinnedTag}</td>
         <td>${escapeHtml(m.provider)}</td>
         <td><span class="badge ${tierBadgeClass}">${escapeHtml(m.tier)}</span></td>
         <td class="num">${fmtCtx(m.context_length)}</td>
@@ -667,13 +678,16 @@
 
     let pinnedHtml = "";
     let bodyRows = rows;
-    if (baselineModel) {
-      const pinnedRow = { ...baselineModel, monthly_cost: baselineCost, vs_baseline: 0 };
-      pinnedHtml = buildRowHtml(pinnedRow, true);
-      bodyRows = rows.filter((r) => r.id !== baselineModel.id);
+    if (state.cheapestPaidModel) {
+      pinnedHtml = buildRowHtml(state.cheapestPaidModel, { isPinnedCheapest: true });
+      bodyRows = rows.filter((r) => r.id !== state.cheapestPaidModel.id);
     }
 
-    tbody.innerHTML = pinnedHtml + bodyRows.map((m) => buildRowHtml(m, false)).join("");
+    tbody.innerHTML =
+      pinnedHtml +
+      bodyRows
+        .map((m) => buildRowHtml(m, { isBaseline: m.id === state.baselineId }))
+        .join("");
 
     if (flashSim) {
       tbody.classList.remove("sim-flash");
@@ -870,9 +884,6 @@
       document.getElementById("sim-cache-pct").value = state.sim.cachePct;
       document.getElementById("sim-cache-pct-val").textContent = state.sim.cachePct + "%";
       document.getElementById("sim-batch-toggle").checked = state.sim.batch;
-      state.sortKey = "monthly_cost";
-      state.sortDir = "asc";
-      setSortHeaderUI();
       renderTable(true);
     };
 
@@ -903,9 +914,6 @@
     });
     document.getElementById("sim-baseline").addEventListener("change", (e) => {
       state.baselineId = e.target.value;
-      state.sortKey = "monthly_cost";
-      state.sortDir = "asc";
-      setSortHeaderUI();
       renderTable(true);
     });
 
