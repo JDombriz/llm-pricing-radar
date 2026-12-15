@@ -101,7 +101,11 @@ def _match_litellm_entry(
     return None
 
 
-def _build_summary(models: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
+def _build_summary(
+    models: list[dict[str, Any]],
+    now: datetime,
+    fx_rates: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Compute market KPIs and tier medians from normalized models."""
     paid = [m for m in models if m["blended_per_1m"] > 0]
     free = [m for m in models if m["blended_per_1m"] == 0]
@@ -170,6 +174,11 @@ def _build_summary(models: list[dict[str, Any]], now: datetime) -> dict[str, Any
             if largest_ctx
             else None
         ),
+        "fx": fx_rates or {
+            "usd_to_eur": 0.92,
+            "date": None,
+            "source": "fallback",
+        },
     }
 
 
@@ -177,6 +186,7 @@ def normalize_models(
     openrouter_models: list[dict[str, Any]],
     litellm_prices: dict[str, dict[str, Any]] | None = None,
     now: datetime | None = None,
+    fx_rates: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Normalize raw OpenRouter and LiteLLM records into ``latest.json`` structure."""
     now_dt = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
@@ -287,7 +297,7 @@ def normalize_models(
         )
 
     normalized.sort(key=lambda m: (m["blended_per_1m"], m["provider"], m["name"]))
-    summary = _build_summary(normalized, now_dt)
+    summary = _build_summary(normalized, now_dt, fx_rates=fx_rates)
     return {
         "summary": summary,
         "models": normalized,

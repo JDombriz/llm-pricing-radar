@@ -11,6 +11,7 @@ LITELLM_PRICES_URL = (
     "https://raw.githubusercontent.com/BerriAI/litellm/main/"
     "model_prices_and_context_window.json"
 )
+FRANKFURTER_FX_URL = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR"
 DEFAULT_USER_AGENT = "llm-pricing-radar/1.0"
 
 
@@ -43,3 +44,24 @@ def fetch_litellm_prices(timeout: int = 30) -> dict[str, dict[str, Any]]:
     if not isinstance(payload, dict):
         raise ValueError("Unexpected LiteLLM response: expected JSON object")
     return payload
+
+
+def fetch_usd_to_eur_rate(timeout: int = 15) -> dict[str, Any]:
+    """Fetch daily ECB USD -> EUR reference rate from Frankfurter, with safe fallback."""
+    try:
+        payload = fetch_json(FRANKFURTER_FX_URL, timeout=timeout)
+        rates = payload.get("rates") if isinstance(payload, dict) else None
+        eur_rate = rates.get("EUR") if isinstance(rates, dict) else None
+        if eur_rate is not None and float(eur_rate) > 0:
+            return {
+                "usd_to_eur": round(float(eur_rate), 6),
+                "date": payload.get("date"),
+                "source": "ECB (Frankfurter)",
+            }
+    except Exception:
+        pass
+    return {
+        "usd_to_eur": 0.92,
+        "date": None,
+        "source": "fallback",
+    }

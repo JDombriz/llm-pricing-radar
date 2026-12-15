@@ -67,7 +67,8 @@ class TestNormalizeModels(unittest.TestCase):
         }
 
         fixed_now = datetime(2026, 12, 15, 6, 0, tzinfo=timezone.utc)
-        result = normalize_models(raw_or, raw_ll, now=fixed_now)
+        mock_fx = {"usd_to_eur": 0.92989, "date": "2026-12-14", "source": "ECB (Frankfurter)"}
+        result = normalize_models(raw_or, raw_ll, now=fixed_now, fx_rates=mock_fx)
         models = {m["id"]: m for m in result["models"]}
 
         # Auto router, :nitro, and :batch should not appear as standalone rows
@@ -96,6 +97,7 @@ class TestNormalizeModels(unittest.TestCase):
         self.assertEqual(models["meta-llama/llama-3.3-70b-instruct:free"]["tier"], "free")
         self.assertEqual(result["summary"]["total_models"], 3)
         self.assertEqual(result["summary"]["date"], "2026-12-15")
+        self.assertEqual(result["summary"]["fx"]["usd_to_eur"], 0.92989)
 
 
 class TestDiffEngine(unittest.TestCase):

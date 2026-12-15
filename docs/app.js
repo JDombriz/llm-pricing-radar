@@ -90,6 +90,7 @@
       badge_baseline: "Baseline",
       chart_scatter_title: "Price vs. Context Window (Log-Log)",
       chart_scatter_hint: "Click any point to inspect",
+      chart_y_axis: "Blended $/1M (log)",
       chart_tier_title: "Median Blended Price by Tier",
       chart_tier_hint: "USD per 1M tokens (3:1 mix)",
       copy_id: "Copy ID",
@@ -104,6 +105,7 @@
       modal_batch: "Batch In / Out / 1M",
       modal_monthly: "Estimated Monthly Cost",
       modal_depr: "Deprecation Date",
+      modal_fx: "Applied FX Rate",
       not_supported: "Not supported",
       active: "Active",
     },
@@ -181,8 +183,9 @@
       badge_baseline: "Base",
       chart_scatter_title: "Precio vs. Ventana de contexto (Log-Log)",
       chart_scatter_hint: "Haz clic en un punto para inspeccionar",
+      chart_y_axis: "Combinado €/1M (log)",
       chart_tier_title: "Precio combinado mediano por gama",
-      chart_tier_hint: "USD por 1M tokens (mezcla 3:1)",
+      chart_tier_hint: "EUR por 1M tokens (mezcla 3:1)",
       copy_id: "Copiar ID",
       copied: "¡Copiado!",
       modal_tier: "Gama",
@@ -195,6 +198,7 @@
       modal_batch: "Batch Entr. / Sal. / 1M",
       modal_monthly: "Coste mensual estimado",
       modal_depr: "Fecha de retirada",
+      modal_fx: "Tipo de cambio aplicado",
       not_supported: "No soportado",
       active: "Activo",
     },
@@ -234,19 +238,71 @@
       .replace(/'/g, "&#39;");
   }
 
+  function getFxInfo() {
+    return state.latest?.summary?.fx || { usd_to_eur: 0.92, date: null, source: "fallback" };
+  }
+
+  function isEur() {
+    return state.lang === "es";
+  }
+
+  function convertCurrency(usdVal) {
+    if (usdVal === null || usdVal === undefined || Number.isNaN(usdVal)) return usdVal;
+    return isEur() ? usdVal * getFxInfo().usd_to_eur : usdVal;
+  }
+
+  function formatFxRateText() {
+    const fx = getFxInfo();
+    const rateStr = Number(fx.usd_to_eur || 0.92).toLocaleString("es-ES", {
+      minimumFractionDigits: 4,
+      maximumFractionDigits: 4,
+    });
+    const srcLabel = fx.source === "ECB (Frankfurter)" ? "BCE" : (fx.source || "ref.");
+    const datePart = fx.date ? ` (${fx.date})` : "";
+    return `1 USD = ${rateStr} EUR · ${srcLabel}${datePart}`;
+  }
+
+  function renderFxBanner() {
+    const banner = document.getElementById("fx-banner");
+    if (!banner) return;
+    if (!isEur()) {
+      banner.hidden = true;
+      return;
+    }
+    banner.hidden = false;
+    document.getElementById("fx-banner-rate").textContent = formatFxRateText();
+  }
+
   function fmtUsd(val, decimals = 3) {
     if (val === null || val === undefined || Number.isNaN(val)) return "—";
-    if (val === 0) return "$0.00";
-    if (val < 0.01) return "$" + val.toFixed(4);
-    return "$" + val.toFixed(decimals);
+    const converted = convertCurrency(val);
+    if (converted === 0) return isEur() ? "0,00 €" : "$0.00";
+    const d = converted < 0.01 ? 4 : decimals;
+    if (isEur()) {
+      return converted.toLocaleString("es-ES", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      }) + " €";
+    }
+    return "$" + converted.toFixed(d);
   }
 
   function fmtMonthly(val) {
     if (val === null || val === undefined || Number.isNaN(val)) return "—";
-    if (val === 0) return "$0.00";
-    if (val < 1) return "$" + val.toFixed(3);
-    if (val < 100) return "$" + val.toFixed(2);
-    return "$" + Math.round(val).toLocaleString("en-US");
+    const converted = convertCurrency(val);
+    if (converted === 0) return isEur() ? "0,00 €" : "$0.00";
+    if (isEur()) {
+      if (converted < 1) {
+        return converted.toLocaleString("es-ES", { minimumFractionDigits: 3, maximumFractionDigits: 3 }) + " €";
+      }
+      if (converted < 100) {
+        return converted.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      }
+      return Math.round(converted).toLocaleString("es-ES") + " €";
+    }
+    if (converted < 1) return "$" + converted.toFixed(3);
+    if (converted < 100) return "$" + converted.toFixed(2);
+    return "$" + Math.round(converted).toLocaleString("en-US");
   }
 
   function fmtCtx(tokens) {
@@ -299,6 +355,20 @@
     });
   }
 
+  function updateTierButtonLabels() {
+    if (!isEur()) {
+      document.querySelector('.tier-btn[data-tier="budget"]').textContent = t("tier_budget");
+      document.querySelector('.tier-btn[data-tier="mid"]').textContent = t("tier_mid");
+      document.querySelector('.tier-btn[data-tier="flagship"]').textContent = t("tier_flagship");
+      return;
+    }
+    const low = fmtUsd(0.50, 2);
+    const high = fmtUsd(3.00, 2);
+    document.querySelector('.tier-btn[data-tier="budget"]').textContent = `Económico (≤${low})`;
+    document.querySelector('.tier-btn[data-tier="mid"]').textContent = `Medio (≤${high})`;
+    document.querySelector('.tier-btn[data-tier="flagship"]').textContent = `Flagship (>${high})`;
+  }
+
   function initLang() {
     state.lang = localStorage.getItem("lpr-lang") || "en";
     applyStaticI18n();
@@ -307,6 +377,9 @@
       localStorage.setItem("lpr-lang", state.lang);
       applyStaticI18n();
       if (state.latest) {
+        renderFxBanner();
+        updateTierButtonLabels();
+        populateBaselineOptions();
         renderKPIs();
         renderChangelog();
         renderTierChart();
@@ -408,6 +481,28 @@
       .join("");
   }
 
+  function populateBaselineOptions() {
+    const baseSelect = document.getElementById("sim-baseline");
+    const paidModels = state.latest.models.filter((m) => m.blended_per_1m > 0);
+    const preferred = paidModels.find((m) => m.id === "openai/gpt-4o") ||
+      paidModels.find((m) => m.id.includes("gpt-4o")) ||
+      paidModels.find((m) => m.id.includes("claude")) ||
+      paidModels[0];
+
+    const currentId = state.baselineId || (preferred ? preferred.id : "");
+    baseSelect.innerHTML = "";
+    for (const m of paidModels) {
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = `${m.provider}: ${m.name} (${fmtUsd(m.blended_per_1m)}/1M)`;
+      baseSelect.appendChild(opt);
+    }
+    if (currentId) {
+      state.baselineId = currentId;
+      baseSelect.value = currentId;
+    }
+  }
+
   function populateDropdowns() {
     const models = state.latest.models;
     const providers = Array.from(new Set(models.map((m) => m.provider))).sort();
@@ -418,24 +513,7 @@
       opt.textContent = p;
       provSelect.appendChild(opt);
     }
-
-    const baseSelect = document.getElementById("sim-baseline");
-    const paidModels = models.filter((m) => m.blended_per_1m > 0);
-    const preferred = paidModels.find((m) => m.id === "openai/gpt-4o") ||
-      paidModels.find((m) => m.id.includes("gpt-4o")) ||
-      paidModels.find((m) => m.id.includes("claude")) ||
-      paidModels[0];
-
-    for (const m of paidModels) {
-      const opt = document.createElement("option");
-      opt.value = m.id;
-      opt.textContent = `${m.provider}: ${m.name} (${fmtUsd(m.blended_per_1m)}/1M)`;
-      baseSelect.appendChild(opt);
-    }
-    if (preferred) {
-      state.baselineId = preferred.id;
-      baseSelect.value = preferred.id;
-    }
+    populateBaselineOptions();
   }
 
   function getFilteredModels() {
@@ -489,7 +567,7 @@
         document.getElementById("sim-sum-savings-annual").textContent = t("sum_per_year", { cost: fmtMonthly(annualSave) });
         document.getElementById("sim-sum-savings-pct").textContent = t("sum_vs_baseline", { pct: pctSave });
       } else {
-        document.getElementById("sim-sum-savings-annual").textContent = "$0";
+        document.getElementById("sim-sum-savings-annual").textContent = fmtMonthly(0);
         document.getElementById("sim-sum-savings-pct").textContent = t("sum_none_cheaper");
       }
     } else {
@@ -629,8 +707,11 @@
     const gridLines = [
       ...yTicks.map((v) => {
         const y = yScale(v).toFixed(1);
+        const label = isEur()
+          ? convertCurrency(v).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + "€"
+          : "$" + v;
         return `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />
-                <text x="${pad.left - 8}" y="${y}" fill="var(--text-muted)" font-size="10" text-anchor="end" dominant-baseline="middle">$${v}</text>`;
+                <text x="${pad.left - 8}" y="${y}" fill="var(--text-muted)" font-size="10" text-anchor="end" dominant-baseline="middle">${label}</text>`;
       }),
       ...xTicks.map((v) => {
         const x = xScale(v).toFixed(1);
@@ -652,7 +733,7 @@
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Price versus Context Window scatter plot">
         ${gridLines}
         <text x="${W / 2}" y="${H - 4}" fill="var(--text-muted)" font-size="11" text-anchor="middle">Context Window (log scale)</text>
-        <text x="14" y="${H / 2}" fill="var(--text-muted)" font-size="11" text-anchor="middle" transform="rotate(-90 14 ${H / 2})">Blended $/1M (log)</text>
+        <text x="14" y="${H / 2}" fill="var(--text-muted)" font-size="11" text-anchor="middle" transform="rotate(-90 14 ${H / 2})">${escapeHtml(t("chart_y_axis"))}</text>
         ${circles}
       </svg>
     `;
@@ -740,6 +821,9 @@
       [t("modal_monthly"), fmtMonthly(computeMonthlyCost(model))],
       [t("modal_depr"), model.deprecation_date || t("active")],
     ];
+    if (isEur()) {
+      items.push([t("modal_fx"), formatFxRateText()]);
+    }
 
     document.getElementById("modal-body").innerHTML = items
       .map(([label, val]) => `<div class="detail-item"><span>${escapeHtml(label)}</span><strong>${escapeHtml(val)}</strong></div>`)
@@ -886,6 +970,8 @@
     initTheme();
     initLang();
     await loadData();
+    renderFxBanner();
+    updateTierButtonLabels();
     populateDropdowns();
     renderKPIs();
     renderChangelog();

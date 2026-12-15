@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LLM Pricing Radar — Live Model Cost &amp; Capability Index</title>
   <meta name="description" content="Automated daily tracker comparing LLM API pricing, context windows, prompt caching, batch discounts, and monthly workload costs across providers.">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -38,6 +38,15 @@
   </header>
 
   <main class="container main-content">
+    <!-- Prominent FX Conversion Banner (shown in ES / EUR mode) -->
+    <section id="fx-banner" class="fx-banner" hidden role="status" aria-live="polite">
+      <div class="fx-banner-left">
+        <span class="fx-badge">EUR €</span>
+        <span id="fx-banner-text" class="fx-banner-text">Precios convertidos automáticamente a euros (EUR)</span>
+      </div>
+      <div id="fx-banner-rate" class="fx-rate-pill">—</div>
+    </section>
+
     <!-- KPI Row -->
     <section class="kpi-grid" aria-label="Market KPIs">
       <article class="card kpi-card">
@@ -265,7 +274,7 @@
     </div>
   </div>
 
-  <script src="data/bootstrap.js"></script>
-  <script src="app.js"></script>
+  <script src="data/bootstrap.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

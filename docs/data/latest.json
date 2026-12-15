@@ -1,6 +1,6 @@
 {
   "summary": {
-    "updated_at": "2026-12-15T08:26:14Z",
+    "updated_at": "2026-12-15T08:30:46Z",
     "date": "2026-12-15",
     "total_models": 372,
     "paid_models": 356,
@@ -35,6 +35,11 @@
       "name": "SpaceXSI: Grok 4.20",
       "provider": "xAI",
       "context_length": 2000000
+    },
+    "fx": {
+      "usd_to_eur": 0.92989,
+      "date": "2026-12-14",
+      "source": "ECB (Frankfurter)"
     }
   },
   "models": [
