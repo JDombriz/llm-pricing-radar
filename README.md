@@ -64,8 +64,7 @@ Updated daily at `06:00 UTC` via GitHub Actions:
 │   ├── data/                              # Mirrored datasets + offline bootstrap.js
 │   ├── index.html
 │   ├── styles.css
-│   ├── app.js
-│   └── HANDOFF.md
+│   └── app.js
 ├── src/                                   # Zero-dependency Python ETL
 │   ├── fetch.py
 │   ├── normalize.py
