@@ -1,5 +1,298 @@
 [
   {
+    "date": "2026-12-16",
+    "updated_at": "2026-12-16T16:30:42Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "id": "google/lyria-4",
+        "name": "Google: Lyria 4",
+        "provider": "Google",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "juice/juice-1",
+        "name": "MagicPath: Juice 1",
+        "provider": "Juice",
+        "blended_per_1m": 8.5
+      },
+      {
+        "id": "meta/muse-ember-1.1",
+        "name": "Meta: Muse Ember 1.1",
+        "provider": "Meta",
+        "blended_per_1m": 0.14
+      },
+      {
+        "id": "qwen/qwen3.8-flash-next",
+        "name": "Qwen: Qwen3.8 Flash Next",
+        "provider": "Qwen",
+        "blended_per_1m": 0.2375
+      },
+      {
+        "id": "scaledown/toolcall-fast:free",
+        "name": "ScaleDown: Toolcall Fast (free)",
+        "provider": "Scaledown",
+        "blended_per_1m": 0.0
+      }
+    ],
+    "removed": [
+      {
+        "id": "inclusionai/ling-3.0-flash-vl",
+        "name": "inclusionAI: Ling 3.0 Flash VL",
+        "provider": "Inclusionai",
+        "blended_per_1m": 0.09
+      },
+      {
+        "id": "meta/muse-ember-1.1:free",
+        "name": "Meta: Muse Ember 1.1 (free)",
+        "provider": "Meta",
+        "blended_per_1m": 0.0
+      }
+    ],
+    "price_changes": [
+      {
+        "id": "deepseek/deepseek-chat",
+        "name": "DeepSeek: DeepSeek V3",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.32,
+        "new_input_per_1m": 0.2574,
+        "old_output_per_1m": 0.89,
+        "new_output_per_1m": 1.0287,
+        "old_blended_per_1m": 0.4625,
+        "new_blended_per_1m": 0.450225,
+        "blended_pct_change": -2.65,
+        "direction": "drop"
+      },
+      {
+        "id": "deepseek/deepseek-v4-pro",
+        "name": "DeepSeek: DeepSeek V4 Pro 0423",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.888188,
+        "new_input_per_1m": 0.83669,
+        "old_output_per_1m": 1.5075,
+        "new_output_per_1m": 1.5369,
+        "old_blended_per_1m": 1.043016,
+        "new_blended_per_1m": 1.011742,
+        "blended_pct_change": -3.0,
+        "direction": "drop"
+      },
+      {
+        "id": "deepseek/deepseek-v4-pro-0813",
+        "name": "DeepSeek: DeepSeek V4 Pro 0813",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.55,
+        "new_input_per_1m": 0.66,
+        "old_output_per_1m": 2.0,
+        "new_output_per_1m": 1.98,
+        "old_blended_per_1m": 0.9125,
+        "new_blended_per_1m": 0.99,
+        "blended_pct_change": 8.49,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.036,
+        "new_input_per_1m": 0.045,
+        "old_output_per_1m": 0.5,
+        "new_output_per_1m": 0.25,
+        "old_blended_per_1m": 0.152,
+        "new_blended_per_1m": 0.09625,
+        "blended_pct_change": -36.68,
+        "direction": "drop"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.018,
+        "new_input_per_1m": 0.15,
+        "old_output_per_1m": 0.3,
+        "new_output_per_1m": 0.6,
+        "old_blended_per_1m": 0.0885,
+        "new_blended_per_1m": 0.2625,
+        "blended_pct_change": 196.61,
+        "direction": "increase"
+      },
+      {
+        "id": "minimax/minimax-m3.1-flash",
+        "name": "MiniMax: MiniMax M3.1 Flash",
+        "provider": "MiniMax",
+        "old_input_per_1m": 0.15,
+        "new_input_per_1m": 0.075,
+        "old_output_per_1m": 0.6,
+        "new_output_per_1m": 0.3,
+        "old_blended_per_1m": 0.2625,
+        "new_blended_per_1m": 0.13125,
+        "blended_pct_change": -50.0,
+        "direction": "drop"
+      },
+      {
+        "id": "nvidia/nemotron-3-ultra-550b-a55b",
+        "name": "NVIDIA: Nemotron 3 Ultra",
+        "provider": "NVIDIA",
+        "old_input_per_1m": 0.3,
+        "new_input_per_1m": 0.5,
+        "old_output_per_1m": 1.2,
+        "new_output_per_1m": 2.2,
+        "old_blended_per_1m": 0.525,
+        "new_blended_per_1m": 0.925,
+        "blended_pct_change": 76.19,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen3-next-80b-a3b-instruct",
+        "name": "Qwen: Qwen3 Next 80B A3B Instruct",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.09,
+        "new_input_per_1m": 0.1,
+        "old_output_per_1m": 1.1,
+        "new_output_per_1m": 1.1,
+        "old_blended_per_1m": 0.3425,
+        "new_blended_per_1m": 0.35,
+        "blended_pct_change": 2.19,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen3-vl-235b-a22b-instruct",
+        "name": "Qwen: Qwen3 VL 235B A22B Instruct",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.2,
+        "new_input_per_1m": 0.21,
+        "old_output_per_1m": 0.88,
+        "new_output_per_1m": 1.9,
+        "old_blended_per_1m": 0.37,
+        "new_blended_per_1m": 0.6325,
+        "blended_pct_change": 70.95,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen3.5-35b-a3b",
+        "name": "Qwen: Qwen3.5-35B-A3B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.14,
+        "new_input_per_1m": 0.065,
+        "old_output_per_1m": 1.0,
+        "new_output_per_1m": 0.75,
+        "old_blended_per_1m": 0.355,
+        "new_blended_per_1m": 0.23625,
+        "blended_pct_change": -33.45,
+        "direction": "drop"
+      },
+      {
+        "id": "thinkingmachines/inkling-2-small",
+        "name": "Thinking Machines: Inkling 2 Small",
+        "provider": "Thinkingmachines",
+        "old_input_per_1m": 0.3,
+        "new_input_per_1m": 0.15,
+        "old_output_per_1m": 1.0,
+        "new_output_per_1m": 0.5,
+        "old_blended_per_1m": 0.475,
+        "new_blended_per_1m": 0.2375,
+        "blended_pct_change": -50.0,
+        "direction": "drop"
+      },
+      {
+        "id": "upstage/solar-mini-4-5",
+        "name": "Upstage: Solar Mini 4.5",
+        "provider": "Upstage",
+        "old_input_per_1m": 0.01,
+        "new_input_per_1m": 0.03,
+        "old_output_per_1m": 0.04,
+        "new_output_per_1m": 0.12,
+        "old_blended_per_1m": 0.0175,
+        "new_blended_per_1m": 0.0525,
+        "blended_pct_change": 200.0,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-4.7",
+        "name": "Z.ai: GLM 4.7",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.6,
+        "new_input_per_1m": 0.4,
+        "old_output_per_1m": 2.2,
+        "new_output_per_1m": 1.75,
+        "old_blended_per_1m": 1.0,
+        "new_blended_per_1m": 0.7375,
+        "blended_pct_change": -26.25,
+        "direction": "drop"
+      },
+      {
+        "id": "z-ai/glm-5.1",
+        "name": "Z.ai: GLM 5.1",
+        "provider": "Z.ai",
+        "old_input_per_1m": 1.4,
+        "new_input_per_1m": 0.9394,
+        "old_output_per_1m": 4.4,
+        "new_output_per_1m": 2.9524,
+        "old_blended_per_1m": 2.15,
+        "new_blended_per_1m": 1.44265,
+        "blended_pct_change": -32.9,
+        "direction": "drop"
+      },
+      {
+        "id": "z-ai/glm-5.3-flash",
+        "name": "Z.ai: GLM 5.3 Flash",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.042,
+        "new_input_per_1m": 0.074,
+        "old_output_per_1m": 0.184,
+        "new_output_per_1m": 0.24,
+        "old_blended_per_1m": 0.0775,
+        "new_blended_per_1m": 0.1155,
+        "blended_pct_change": 49.03,
+        "direction": "increase"
+      },
+      {
+        "id": "~deepseek/deepseek-flash-latest",
+        "name": "DeepSeek: DeepSeek Flash Latest",
+        "provider": "~Deepseek",
+        "old_input_per_1m": 0.018,
+        "new_input_per_1m": 0.15,
+        "old_output_per_1m": 0.3,
+        "new_output_per_1m": 0.6,
+        "old_blended_per_1m": 0.0885,
+        "new_blended_per_1m": 0.2625,
+        "blended_pct_change": 196.61,
+        "direction": "increase"
+      },
+      {
+        "id": "~deepseek/deepseek-pro-latest",
+        "name": "DeepSeek: DeepSeek Pro Latest",
+        "provider": "~Deepseek",
+        "old_input_per_1m": 0.55,
+        "new_input_per_1m": 0.66,
+        "old_output_per_1m": 2.0,
+        "new_output_per_1m": 1.98,
+        "old_blended_per_1m": 0.9125,
+        "new_blended_per_1m": 0.99,
+        "blended_pct_change": 8.49,
+        "direction": "increase"
+      },
+      {
+        "id": "~z-ai/glm-flash-latest",
+        "name": "Z.ai: GLM Flash Latest",
+        "provider": "~Z Ai",
+        "old_input_per_1m": 0.042,
+        "new_input_per_1m": 0.074,
+        "old_output_per_1m": 0.184,
+        "new_output_per_1m": 0.24,
+        "old_blended_per_1m": 0.0775,
+        "new_blended_per_1m": 0.1155,
+        "blended_pct_change": 49.03,
+        "direction": "increase"
+      }
+    ],
+    "stats": {
+      "added_count": 5,
+      "removed_count": 2,
+      "price_drops_count": 8,
+      "price_increases_count": 10
+    }
+  },
+  {
     "date": "2026-12-15",
     "updated_at": "2026-12-15T09:57:41Z",
     "is_baseline": false,
