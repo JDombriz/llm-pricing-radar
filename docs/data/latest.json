@@ -1,13 +1,13 @@
 {
   "summary": {
-    "updated_at": "2026-12-19T11:16:02Z",
-    "date": "2026-12-19",
+    "updated_at": "2026-12-20T11:26:01Z",
+    "date": "2026-12-20",
     "total_models": 379,
     "paid_models": 361,
     "free_models": 18,
     "provider_count": 64,
     "litellm_matched_count": 142,
-    "caching_models_count": 280,
+    "caching_models_count": 281,
     "batch_models_count": 113,
     "median_blended_per_1m": 0.775,
     "median_input_per_1m": 0.45,
@@ -2171,47 +2171,6 @@
       }
     },
     {
-      "id": "google/gemma-3-27b-it",
-      "name": "Google: Gemma 3 27B",
-      "provider": "Google",
-      "provider_slug": "google",
-      "context_length": 131072,
-      "max_output_tokens": 16384,
-      "input_per_1m": 0.08,
-      "output_per_1m": 0.16,
-      "blended_per_1m": 0.1,
-      "cache_read_per_1m": null,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": false,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": false,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": true,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/google/gemma-3-27b-it",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": null,
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "mistralai/ministral-3b-2512",
       "name": "Mistral: Ministral 3 3B 2512",
       "provider": "Mistral",
@@ -3111,6 +3070,47 @@
       }
     },
     {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "provider": "DeepSeek",
+      "provider_slug": "deepseek",
+      "context_length": 1048576,
+      "max_output_tokens": 393216,
+      "input_per_1m": 0.098,
+      "output_per_1m": 0.294,
+      "blended_per_1m": 0.147,
+      "cache_read_per_1m": 0.00294,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": 0.035,
+      "batch_output_per_1m": 0.149,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": "OpenRouter :batch"
+      }
+    },
+    {
       "id": "meta-llama/llama-4-scout",
       "name": "Meta: Llama 4 Scout",
       "provider": "Meta",
@@ -3436,6 +3436,47 @@
       }
     },
     {
+      "id": "google/gemma-3-27b-it",
+      "name": "Google: Gemma 3 27B",
+      "provider": "Google",
+      "provider_slug": "google",
+      "context_length": 131072,
+      "max_output_tokens": 117964,
+      "input_per_1m": 0.08,
+      "output_per_1m": 0.45,
+      "blended_per_1m": 0.1725,
+      "cache_read_per_1m": 0.04,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": false,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": true,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/google/gemma-3-27b-it",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
       "id": "bytedance-seed/seed-2.0-mini",
       "name": "ByteDance Seed: Seed-2.0-Mini",
       "provider": "Bytedance Seed",
@@ -3475,47 +3516,6 @@
         "cache_read": null,
         "cache_write": null,
         "batch": null
-      }
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1017",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-      "provider": "DeepSeek",
-      "provider_slug": "deepseek",
-      "context_length": 1048576,
-      "max_output_tokens": 943718,
-      "input_per_1m": 0.1,
-      "output_per_1m": 0.4,
-      "blended_per_1m": 0.175,
-      "cache_read_per_1m": 0.002,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.035,
-      "batch_output_per_1m": 0.149,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": "OpenRouter :batch"
       }
     },
     {
@@ -3680,6 +3680,88 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+      "provider": "DeepSeek",
+      "provider_slug": "deepseek",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 0.034,
+      "output_per_1m": 0.6,
+      "blended_per_1m": 0.1755,
+      "cache_read_per_1m": 0.0165,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": 0.05,
+      "batch_output_per_1m": 0.15,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": "OpenRouter :batch"
+      }
+    },
+    {
+      "id": "~deepseek/deepseek-flash-latest",
+      "name": "DeepSeek: DeepSeek Flash Latest",
+      "provider": "~Deepseek",
+      "provider_slug": "~deepseek",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 0.034,
+      "output_per_1m": 0.6,
+      "blended_per_1m": 0.1755,
+      "cache_read_per_1m": 0.0165,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/~deepseek/deepseek-flash-latest",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
@@ -4723,47 +4805,6 @@
       }
     },
     {
-      "id": "deepseek/deepseek-v4.1-flash-1214",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "provider": "DeepSeek",
-      "provider_slug": "deepseek",
-      "context_length": 1048576,
-      "max_output_tokens": 393216,
-      "input_per_1m": 0.15,
-      "output_per_1m": 0.6,
-      "blended_per_1m": 0.2625,
-      "cache_read_per_1m": 0.003,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.05,
-      "batch_output_per_1m": 0.15,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": "OpenRouter :batch"
-      }
-    },
-    {
       "id": "minimax/minimax-m3.1-flash",
       "name": "MiniMax: MiniMax M3.1 Flash",
       "provider": "MiniMax",
@@ -5044,47 +5085,6 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/upstage/solar-pro4",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
-      "id": "~deepseek/deepseek-flash-latest",
-      "name": "DeepSeek: DeepSeek Flash Latest",
-      "provider": "~Deepseek",
-      "provider_slug": "~deepseek",
-      "context_length": 1048576,
-      "max_output_tokens": 393216,
-      "input_per_1m": 0.15,
-      "output_per_1m": 0.6,
-      "blended_per_1m": 0.2625,
-      "cache_read_per_1m": 0.003,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/~deepseek/deepseek-flash-latest",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
@@ -6626,7 +6626,7 @@
         "text"
       ],
       "supports_vision": true,
-      "supports_tools": false,
+      "supports_tools": true,
       "supports_reasoning": true,
       "supports_structured_outputs": true,
       "supports_prompt_caching": true,
@@ -9531,46 +9531,6 @@
       }
     },
     {
-      "id": "amazon/ergo-1.0",
-      "name": "Amazon Ergo",
-      "provider": "Amazon",
-      "provider_slug": "amazon",
-      "context_length": 1048576,
-      "max_output_tokens": 131072,
-      "input_per_1m": 0.78,
-      "output_per_1m": 2.34,
-      "blended_per_1m": 1.17,
-      "cache_read_per_1m": 0.02574,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.5,
-      "batch_output_per_1m": 1.5,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text->text",
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": false,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/amazon/ergo-1.0",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": "OpenRouter :batch"
-      }
-    },
-    {
       "id": "elorian/glimpse",
       "name": "Elorian: Glimpse",
       "provider": "Elorian",
@@ -9977,6 +9937,46 @@
         "cache_read": "OpenRouter",
         "cache_write": null,
         "batch": null
+      }
+    },
+    {
+      "id": "amazon/ergo-1.0",
+      "name": "Amazon Ergo",
+      "provider": "Amazon",
+      "provider_slug": "amazon",
+      "context_length": 1048576,
+      "max_output_tokens": 131072,
+      "input_per_1m": 1.0,
+      "output_per_1m": 3.0,
+      "blended_per_1m": 1.5,
+      "cache_read_per_1m": 0.03,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": 0.5,
+      "batch_output_per_1m": 1.5,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": false,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/amazon/ergo-1.0",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": "OpenRouter :batch"
       }
     },
     {

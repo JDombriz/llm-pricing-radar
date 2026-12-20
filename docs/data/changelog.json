@@ -1,5 +1,85 @@
 [
   {
+    "date": "2026-12-20",
+    "updated_at": "2026-12-20T11:26:01Z",
+    "is_baseline": false,
+    "added": [],
+    "removed": [],
+    "price_changes": [
+      {
+        "id": "amazon/ergo-1.0",
+        "name": "Amazon Ergo",
+        "provider": "Amazon",
+        "old_input_per_1m": 0.78,
+        "new_input_per_1m": 1.0,
+        "old_output_per_1m": 2.34,
+        "new_output_per_1m": 3.0,
+        "old_blended_per_1m": 1.17,
+        "new_blended_per_1m": 1.5,
+        "blended_pct_change": 28.21,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.1,
+        "new_input_per_1m": 0.098,
+        "old_output_per_1m": 0.4,
+        "new_output_per_1m": 0.294,
+        "old_blended_per_1m": 0.175,
+        "new_blended_per_1m": 0.147,
+        "blended_pct_change": -16.0,
+        "direction": "drop"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.15,
+        "new_input_per_1m": 0.034,
+        "old_output_per_1m": 0.6,
+        "new_output_per_1m": 0.6,
+        "old_blended_per_1m": 0.2625,
+        "new_blended_per_1m": 0.1755,
+        "blended_pct_change": -33.14,
+        "direction": "drop"
+      },
+      {
+        "id": "google/gemma-3-27b-it",
+        "name": "Google: Gemma 3 27B",
+        "provider": "Google",
+        "old_input_per_1m": 0.08,
+        "new_input_per_1m": 0.08,
+        "old_output_per_1m": 0.16,
+        "new_output_per_1m": 0.45,
+        "old_blended_per_1m": 0.1,
+        "new_blended_per_1m": 0.1725,
+        "blended_pct_change": 72.5,
+        "direction": "increase"
+      },
+      {
+        "id": "~deepseek/deepseek-flash-latest",
+        "name": "DeepSeek: DeepSeek Flash Latest",
+        "provider": "~Deepseek",
+        "old_input_per_1m": 0.15,
+        "new_input_per_1m": 0.034,
+        "old_output_per_1m": 0.6,
+        "new_output_per_1m": 0.6,
+        "old_blended_per_1m": 0.2625,
+        "new_blended_per_1m": 0.1755,
+        "blended_pct_change": -33.14,
+        "direction": "drop"
+      }
+    ],
+    "stats": {
+      "added_count": 0,
+      "removed_count": 0,
+      "price_drops_count": 3,
+      "price_increases_count": 2
+    }
+  },
+  {
     "date": "2026-12-19",
     "updated_at": "2026-12-19T11:16:02Z",
     "is_baseline": false,
