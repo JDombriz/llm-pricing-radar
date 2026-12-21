@@ -1,5 +1,221 @@
 [
   {
+    "date": "2026-12-21",
+    "updated_at": "2026-12-21T13:52:50Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "id": "thinkingmachines/inkling-2-small:tee",
+        "name": "Thinking Machines: Inkling 2 Small (TEE)",
+        "provider": "Thinkingmachines",
+        "blended_per_1m": 0.475
+      },
+      {
+        "id": "z-ai/glm-5.3:tee",
+        "name": "Z.ai: GLM 5.3 (TEE)",
+        "provider": "Z.ai",
+        "blended_per_1m": 2.7875
+      },
+      {
+        "id": "~z-ai/glm-latest:tee",
+        "name": "Z.ai: GLM Latest (TEE)",
+        "provider": "~Z Ai",
+        "blended_per_1m": 2.7875
+      }
+    ],
+    "removed": [],
+    "price_changes": [
+      {
+        "id": "deepseek/deepseek-v4-pro",
+        "name": "DeepSeek: DeepSeek V4 Pro 0423",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.881228,
+        "new_input_per_1m": 0.888188,
+        "old_output_per_1m": 1.5082,
+        "new_output_per_1m": 1.5082,
+        "old_blended_per_1m": 1.037971,
+        "new_blended_per_1m": 1.043191,
+        "blended_pct_change": 0.5,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "name": "DeepSeek: DeepSeek V4.1 Flash",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.05,
+        "new_input_per_1m": 0.13,
+        "old_output_per_1m": 0.48,
+        "new_output_per_1m": 0.59,
+        "old_blended_per_1m": 0.1575,
+        "new_blended_per_1m": 0.245,
+        "blended_pct_change": 55.56,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-3-27b-it",
+        "name": "Google: Gemma 3 27B",
+        "provider": "Google",
+        "old_input_per_1m": 0.08,
+        "new_input_per_1m": 0.08,
+        "old_output_per_1m": 0.45,
+        "new_output_per_1m": 0.16,
+        "old_blended_per_1m": 0.1725,
+        "new_blended_per_1m": 0.1,
+        "blended_pct_change": -42.03,
+        "direction": "drop"
+      },
+      {
+        "id": "google/gemma-4-26b-a4b-it",
+        "name": "Google: Gemma 4 26B A4B",
+        "provider": "Google",
+        "old_input_per_1m": 0.05625,
+        "new_input_per_1m": 0.075,
+        "old_output_per_1m": 0.16875,
+        "new_output_per_1m": 0.225,
+        "old_blended_per_1m": 0.084375,
+        "new_blended_per_1m": 0.1125,
+        "blended_pct_change": 33.33,
+        "direction": "increase"
+      },
+      {
+        "id": "moonshotai/kimi-k2.5",
+        "name": "MoonshotAI: Kimi K2.5",
+        "provider": "Moonshot",
+        "old_input_per_1m": 0.5,
+        "new_input_per_1m": 0.6,
+        "old_output_per_1m": 2.5,
+        "new_output_per_1m": 3.0,
+        "old_blended_per_1m": 1.0,
+        "new_blended_per_1m": 1.2,
+        "blended_pct_change": 20.0,
+        "direction": "increase"
+      },
+      {
+        "id": "moonshotai/kimi-k3.1-pro",
+        "name": "MoonshotAI: Kimi K3.1 Pro",
+        "provider": "Moonshot",
+        "old_input_per_1m": 0.207,
+        "new_input_per_1m": 0.2298,
+        "old_output_per_1m": 8.1,
+        "new_output_per_1m": 8.991,
+        "old_blended_per_1m": 2.18025,
+        "new_blended_per_1m": 2.4201,
+        "blended_pct_change": 11.0,
+        "direction": "increase"
+      },
+      {
+        "id": "nvidia/nemotron-3.5-lightning",
+        "name": "NVIDIA: Nemotron 3.5 Lightning",
+        "provider": "NVIDIA",
+        "old_input_per_1m": 0.02,
+        "new_input_per_1m": 0.025,
+        "old_output_per_1m": 0.096,
+        "new_output_per_1m": 0.1,
+        "old_blended_per_1m": 0.039,
+        "new_blended_per_1m": 0.04375,
+        "blended_pct_change": 12.18,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen3-235b-a22b-2507",
+        "name": "Qwen: Qwen3 235B A22B Instruct 2507",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.09,
+        "new_input_per_1m": 0.14,
+        "old_output_per_1m": 0.55,
+        "new_output_per_1m": 0.8,
+        "old_blended_per_1m": 0.205,
+        "new_blended_per_1m": 0.305,
+        "blended_pct_change": 48.78,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen3.6-35b-a3b",
+        "name": "Qwen: Qwen3.6 35B A3B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.12,
+        "new_input_per_1m": 0.117,
+        "old_output_per_1m": 0.9,
+        "new_output_per_1m": 0.878,
+        "old_blended_per_1m": 0.315,
+        "new_blended_per_1m": 0.30725,
+        "blended_pct_change": -2.46,
+        "direction": "drop"
+      },
+      {
+        "id": "qwen/qwen3.8-27b:tee",
+        "name": "Qwen: Qwen3.8 27B (TEE)",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.075,
+        "new_input_per_1m": 0.04,
+        "old_output_per_1m": 1.56,
+        "new_output_per_1m": 1.25,
+        "old_blended_per_1m": 0.44625,
+        "new_blended_per_1m": 0.3425,
+        "blended_pct_change": -23.25,
+        "direction": "drop"
+      },
+      {
+        "id": "z-ai/glm-5.1",
+        "name": "Z.ai: GLM 5.1",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.94,
+        "new_input_per_1m": 0.966,
+        "old_output_per_1m": 2.95,
+        "new_output_per_1m": 3.036,
+        "old_blended_per_1m": 1.4425,
+        "new_blended_per_1m": 1.4835,
+        "blended_pct_change": 2.84,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.1:tee",
+        "name": "Z.ai: GLM 5.1 (TEE)",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.94,
+        "new_input_per_1m": 1.25,
+        "old_output_per_1m": 2.95,
+        "new_output_per_1m": 4.0,
+        "old_blended_per_1m": 1.4425,
+        "new_blended_per_1m": 1.9375,
+        "blended_pct_change": 34.32,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.3",
+        "name": "Z.ai: GLM 5.3",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.0697,
+        "new_input_per_1m": 0.0774,
+        "old_output_per_1m": 1.4,
+        "new_output_per_1m": 1.554,
+        "old_blended_per_1m": 0.402275,
+        "new_blended_per_1m": 0.44655,
+        "blended_pct_change": 11.01,
+        "direction": "increase"
+      },
+      {
+        "id": "~moonshotai/kimi-pro-latest",
+        "name": "MoonshotAI: Kimi Pro Latest",
+        "provider": "~Moonshotai",
+        "old_input_per_1m": 0.207,
+        "new_input_per_1m": 0.2298,
+        "old_output_per_1m": 8.1,
+        "new_output_per_1m": 8.991,
+        "old_blended_per_1m": 2.18025,
+        "new_blended_per_1m": 2.4201,
+        "blended_pct_change": 11.0,
+        "direction": "increase"
+      }
+    ],
+    "stats": {
+      "added_count": 3,
+      "removed_count": 0,
+      "price_drops_count": 3,
+      "price_increases_count": 11
+    }
+  },
+  {
     "date": "2026-12-20",
     "updated_at": "2026-12-20T11:26:01Z",
     "is_baseline": false,

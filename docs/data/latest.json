@@ -1,31 +1,31 @@
 {
   "summary": {
-    "updated_at": "2026-12-20T11:26:01Z",
-    "date": "2026-12-20",
-    "total_models": 379,
-    "paid_models": 361,
+    "updated_at": "2026-12-21T13:52:50Z",
+    "date": "2026-12-21",
+    "total_models": 382,
+    "paid_models": 364,
     "free_models": 18,
     "provider_count": 64,
     "litellm_matched_count": 142,
-    "caching_models_count": 281,
+    "caching_models_count": 284,
     "batch_models_count": 113,
-    "median_blended_per_1m": 0.775,
+    "median_blended_per_1m": 0.81,
     "median_input_per_1m": 0.45,
     "median_output_per_1m": 1.8,
     "tier_counts": {
       "free": 18,
-      "budget": 140,
-      "mid": 129,
+      "budget": 141,
+      "mid": 131,
       "flagship": 92
     },
     "tier_medians": {
       "free": 0.0,
-      "budget": 0.175,
-      "mid": 1.05,
+      "budget": 0.1755,
+      "mid": 1.07,
       "flagship": 6.0
     },
     "category_counts": {
-      "text": 351,
+      "text": 354,
       "code": 12,
       "image": 9,
       "audio_video": 7
@@ -950,46 +950,6 @@
       }
     },
     {
-      "id": "nvidia/nemotron-3.5-lightning",
-      "name": "NVIDIA: Nemotron 3.5 Lightning",
-      "provider": "NVIDIA",
-      "provider_slug": "nvidia",
-      "context_length": 262144,
-      "max_output_tokens": 65536,
-      "input_per_1m": 0.02,
-      "output_per_1m": 0.096,
-      "blended_per_1m": 0.039,
-      "cache_read_per_1m": 0.01,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text->text",
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": false,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "sao10k/l3-lunaris-8b",
       "name": "Sao10K: Llama 3 8B Lunaris",
       "provider": "Sao10K",
@@ -1063,6 +1023,46 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/thinkingmachines/inkling-2-mini",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-lightning",
+      "name": "NVIDIA: Nemotron 3.5 Lightning",
+      "provider": "NVIDIA",
+      "provider_slug": "nvidia",
+      "context_length": 262144,
+      "max_output_tokens": 235929,
+      "input_per_1m": 0.025,
+      "output_per_1m": 0.1,
+      "blended_per_1m": 0.04375,
+      "cache_read_per_1m": 0.005,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": false,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/nvidia/nemotron-3.5-lightning",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
@@ -1846,48 +1846,6 @@
       }
     },
     {
-      "id": "google/gemma-4-26b-a4b-it",
-      "name": "Google: Gemma 4 26B A4B",
-      "provider": "Google",
-      "provider_slug": "google",
-      "context_length": 262144,
-      "max_output_tokens": 235929,
-      "input_per_1m": 0.05625,
-      "output_per_1m": 0.16875,
-      "blended_per_1m": 0.084375,
-      "cache_read_per_1m": 0.028125,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image+video->text",
-      "input_modalities": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": true,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "gryphe/mythomax-l2-13b",
       "name": "MythoMax 13B",
       "provider": "Gryphe",
@@ -2166,6 +2124,47 @@
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "google/gemma-3-27b-it",
+      "name": "Google: Gemma 3 27B",
+      "provider": "Google",
+      "provider_slug": "google",
+      "context_length": 131072,
+      "max_output_tokens": 16384,
+      "input_per_1m": 0.08,
+      "output_per_1m": 0.16,
+      "blended_per_1m": 0.1,
+      "cache_read_per_1m": null,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": false,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": false,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": true,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/google/gemma-3-27b-it",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": null,
         "cache_write": null,
         "batch": null
       }
@@ -2493,6 +2492,48 @@
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
         "cache_write": "LiteLLM",
+        "batch": null
+      }
+    },
+    {
+      "id": "google/gemma-4-26b-a4b-it",
+      "name": "Google: Gemma 4 26B A4B",
+      "provider": "Google",
+      "provider_slug": "google",
+      "context_length": 262144,
+      "max_output_tokens": 235929,
+      "input_per_1m": 0.075,
+      "output_per_1m": 0.225,
+      "blended_per_1m": 0.1125,
+      "cache_read_per_1m": 0.0375,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image+video->text",
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": true,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/google/gemma-4-26b-a4b-it",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
         "batch": null
       }
     },
@@ -3355,47 +3396,6 @@
       }
     },
     {
-      "id": "deepseek/deepseek-v4.1-flash",
-      "name": "DeepSeek: DeepSeek V4.1 Flash",
-      "provider": "DeepSeek",
-      "provider_slug": "deepseek",
-      "context_length": 1048576,
-      "max_output_tokens": 943718,
-      "input_per_1m": 0.05,
-      "output_per_1m": 0.48,
-      "blended_per_1m": 0.1575,
-      "cache_read_per_1m": 0.018,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.05,
-      "batch_output_per_1m": 0.15,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": "OpenRouter :batch"
-      }
-    },
-    {
       "id": "upstage/solar-pro-4-contributor",
       "name": "Upstage: Solar Pro 4 Contributor",
       "provider": "Upstage",
@@ -3428,47 +3428,6 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/upstage/solar-pro-4-contributor",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
-      "id": "google/gemma-3-27b-it",
-      "name": "Google: Gemma 3 27B",
-      "provider": "Google",
-      "provider_slug": "google",
-      "context_length": 131072,
-      "max_output_tokens": 117964,
-      "input_per_1m": 0.08,
-      "output_per_1m": 0.45,
-      "blended_per_1m": 0.1725,
-      "cache_read_per_1m": 0.04,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": false,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": true,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/google/gemma-3-27b-it",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
@@ -3699,8 +3658,8 @@
       "blended_per_1m": 0.1755,
       "cache_read_per_1m": 0.0165,
       "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.05,
-      "batch_output_per_1m": 0.15,
+      "batch_input_per_1m": 0.045,
+      "batch_output_per_1m": 0.196,
       "tier": "budget",
       "task_category": "text",
       "modality": "text+image->text",
@@ -4353,46 +4312,6 @@
       }
     },
     {
-      "id": "qwen/qwen3-235b-a22b-2507",
-      "name": "Qwen: Qwen3 235B A22B Instruct 2507",
-      "provider": "Qwen",
-      "provider_slug": "qwen",
-      "context_length": 262144,
-      "max_output_tokens": 16384,
-      "input_per_1m": 0.09,
-      "output_per_1m": 0.55,
-      "blended_per_1m": 0.205,
-      "cache_read_per_1m": null,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text->text",
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": false,
-      "supports_tools": true,
-      "supports_reasoning": false,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": false,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/qwen/qwen3-235b-a22b-2507",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": null,
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "liquid/lfm-2.5-24b-a2b",
       "name": "LiquidAI: LFM2.5-24B-A2B",
       "provider": "Liquid",
@@ -4720,6 +4639,47 @@
         "cache_read": "OpenRouter",
         "cache_write": null,
         "batch": null
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "provider": "DeepSeek",
+      "provider_slug": "deepseek",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 0.13,
+      "output_per_1m": 0.59,
+      "blended_per_1m": 0.245,
+      "cache_read_per_1m": 0.002,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": 0.05,
+      "batch_output_per_1m": 0.15,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": "OpenRouter :batch"
       }
     },
     {
@@ -5253,16 +5213,56 @@
       }
     },
     {
+      "id": "qwen/qwen3-235b-a22b-2507",
+      "name": "Qwen: Qwen3 235B A22B Instruct 2507",
+      "provider": "Qwen",
+      "provider_slug": "qwen",
+      "context_length": 262144,
+      "max_output_tokens": 235929,
+      "input_per_1m": 0.14,
+      "output_per_1m": 0.8,
+      "blended_per_1m": 0.305,
+      "cache_read_per_1m": 0.05,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": false,
+      "supports_tools": true,
+      "supports_reasoning": false,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/qwen/qwen3-235b-a22b-2507",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
       "provider": "Qwen",
       "provider_slug": "qwen",
       "context_length": 262144,
       "max_output_tokens": 65536,
-      "input_per_1m": 0.12,
-      "output_per_1m": 0.9,
-      "blended_per_1m": 0.315,
-      "cache_read_per_1m": 0.108,
+      "input_per_1m": 0.117,
+      "output_per_1m": 0.878,
+      "blended_per_1m": 0.30725,
+      "cache_read_per_1m": 0.105,
       "cache_write_per_1m": null,
       "batch_input_per_1m": null,
       "batch_output_per_1m": null,
@@ -5332,6 +5332,48 @@
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
         "cache_write": "LiteLLM",
+        "batch": null
+      }
+    },
+    {
+      "id": "qwen/qwen3.8-27b:tee",
+      "name": "Qwen: Qwen3.8 27B (TEE)",
+      "provider": "Qwen",
+      "provider_slug": "qwen",
+      "context_length": 262144,
+      "max_output_tokens": 65536,
+      "input_per_1m": 0.04,
+      "output_per_1m": 1.25,
+      "blended_per_1m": 0.3425,
+      "cache_read_per_1m": 0.01632,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image+video->text",
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/qwen/qwen3.8-27b:tee",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
         "batch": null
       }
     },
@@ -5738,46 +5780,6 @@
       }
     },
     {
-      "id": "z-ai/glm-5.3",
-      "name": "Z.ai: GLM 5.3",
-      "provider": "Z.ai",
-      "provider_slug": "z-ai",
-      "context_length": 1048576,
-      "max_output_tokens": 943718,
-      "input_per_1m": 0.0697,
-      "output_per_1m": 1.4,
-      "blended_per_1m": 0.402275,
-      "cache_read_per_1m": 0.0689,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.28,
-      "batch_output_per_1m": 1.249,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text->text",
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": false,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/z-ai/glm-5.3",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": "OpenRouter :batch"
-      }
-    },
-    {
       "id": "qwen/qwen3.6-flash",
       "name": "Qwen: Qwen3.6 Flash",
       "provider": "Qwen",
@@ -5982,45 +5984,43 @@
       }
     },
     {
-      "id": "qwen/qwen3.8-27b:tee",
-      "name": "Qwen: Qwen3.8 27B (TEE)",
-      "provider": "Qwen",
-      "provider_slug": "qwen",
-      "context_length": 262144,
-      "max_output_tokens": 65536,
-      "input_per_1m": 0.075,
-      "output_per_1m": 1.56,
-      "blended_per_1m": 0.44625,
-      "cache_read_per_1m": 0.0204,
+      "id": "z-ai/glm-5.3",
+      "name": "Z.ai: GLM 5.3",
+      "provider": "Z.ai",
+      "provider_slug": "z-ai",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 0.0774,
+      "output_per_1m": 1.554,
+      "blended_per_1m": 0.44655,
+      "cache_read_per_1m": 0.0765,
       "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
+      "batch_input_per_1m": 0.28,
+      "batch_output_per_1m": 1.249,
       "tier": "budget",
       "task_category": "text",
-      "modality": "text+image+video->text",
+      "modality": "text->text",
       "input_modalities": [
-        "image",
-        "text",
-        "video"
+        "text"
       ],
       "output_modalities": [
         "text"
       ],
-      "supports_vision": true,
+      "supports_vision": false,
       "supports_tools": true,
       "supports_reasoning": true,
       "supports_structured_outputs": true,
       "supports_prompt_caching": true,
-      "supports_batch": false,
+      "supports_batch": true,
       "supports_batch_and_cache": false,
       "litellm_matched": false,
       "deprecation_date": null,
-      "source_url": "https://openrouter.ai/qwen/qwen3.8-27b:tee",
+      "source_url": "https://openrouter.ai/z-ai/glm-5.3",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
         "cache_write": null,
-        "batch": null
+        "batch": "OpenRouter :batch"
       }
     },
     {
@@ -6386,6 +6386,47 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/qwen/qwen3-coder",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "thinkingmachines/inkling-2-small:tee",
+      "name": "Thinking Machines: Inkling 2 Small (TEE)",
+      "provider": "Thinkingmachines",
+      "provider_slug": "thinkingmachines",
+      "context_length": 524288,
+      "max_output_tokens": 471859,
+      "input_per_1m": 0.3,
+      "output_per_1m": 1.0,
+      "blended_per_1m": 0.475,
+      "cache_read_per_1m": 0.03,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/thinkingmachines/inkling-2-small:tee",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
@@ -8993,47 +9034,6 @@
       }
     },
     {
-      "id": "moonshotai/kimi-k2.5",
-      "name": "MoonshotAI: Kimi K2.5",
-      "provider": "Moonshot",
-      "provider_slug": "moonshotai",
-      "context_length": 262144,
-      "max_output_tokens": 235929,
-      "input_per_1m": 0.5,
-      "output_per_1m": 2.5,
-      "blended_per_1m": 1.0,
-      "cache_read_per_1m": 0.15,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/moonshotai/kimi-k2.5",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "perplexity/sonar",
       "name": "Perplexity: Sonar",
       "provider": "Perplexity",
@@ -9081,9 +9081,9 @@
       "provider_slug": "deepseek",
       "context_length": 1048576,
       "max_output_tokens": 393216,
-      "input_per_1m": 0.881228,
+      "input_per_1m": 0.888188,
       "output_per_1m": 1.5082,
-      "blended_per_1m": 1.037971,
+      "blended_per_1m": 1.043191,
       "cache_read_per_1m": 0.2,
       "cache_write_per_1m": 0.0,
       "batch_input_per_1m": null,
@@ -9412,7 +9412,7 @@
       "provider": "Google",
       "provider_slug": "google",
       "context_length": 131072,
-      "max_output_tokens": 32768,
+      "max_output_tokens": 58982,
       "input_per_1m": 0.5,
       "output_per_1m": 3.0,
       "blended_per_1m": 1.125,
@@ -9565,6 +9565,47 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/elorian/glimpse",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "moonshotai/kimi-k2.5",
+      "name": "MoonshotAI: Kimi K2.5",
+      "provider": "Moonshot",
+      "provider_slug": "moonshotai",
+      "context_length": 262144,
+      "max_output_tokens": 235929,
+      "input_per_1m": 0.6,
+      "output_per_1m": 3.0,
+      "blended_per_1m": 1.2,
+      "cache_read_per_1m": 0.1,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/moonshotai/kimi-k2.5",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
@@ -9865,11 +9906,11 @@
       "provider": "Z.ai",
       "provider_slug": "z-ai",
       "context_length": 204800,
-      "max_output_tokens": 65535,
-      "input_per_1m": 0.94,
-      "output_per_1m": 2.95,
-      "blended_per_1m": 1.4425,
-      "cache_read_per_1m": 0.17014,
+      "max_output_tokens": 128000,
+      "input_per_1m": 0.966,
+      "output_per_1m": 3.036,
+      "blended_per_1m": 1.4835,
+      "cache_read_per_1m": 0.1794,
       "cache_write_per_1m": null,
       "batch_input_per_1m": null,
       "batch_output_per_1m": null,
@@ -9892,46 +9933,6 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/z-ai/glm-5.1",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
-      "id": "z-ai/glm-5.1:tee",
-      "name": "Z.ai: GLM 5.1 (TEE)",
-      "provider": "Z.ai",
-      "provider_slug": "z-ai",
-      "context_length": 202752,
-      "max_output_tokens": 65535,
-      "input_per_1m": 0.94,
-      "output_per_1m": 2.95,
-      "blended_per_1m": 1.4425,
-      "cache_read_per_1m": 0.17014,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text->text",
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": false,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/z-ai/glm-5.1:tee",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
@@ -10476,6 +10477,46 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/z-ai/glm-5v-turbo",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "z-ai/glm-5.1:tee",
+      "name": "Z.ai: GLM 5.1 (TEE)",
+      "provider": "Z.ai",
+      "provider_slug": "z-ai",
+      "context_length": 202752,
+      "max_output_tokens": 65535,
+      "input_per_1m": 1.25,
+      "output_per_1m": 4.0,
+      "blended_per_1m": 1.9375,
+      "cache_read_per_1m": 0.2,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": false,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/z-ai/glm-5.1:tee",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
@@ -11033,90 +11074,6 @@
       }
     },
     {
-      "id": "moonshotai/kimi-k3.1-pro",
-      "name": "MoonshotAI: Kimi K3.1 Pro",
-      "provider": "Moonshot",
-      "provider_slug": "moonshotai",
-      "context_length": 1048576,
-      "max_output_tokens": 693000,
-      "input_per_1m": 0.207,
-      "output_per_1m": 8.1,
-      "blended_per_1m": 2.18025,
-      "cache_read_per_1m": 0.155,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.372,
-      "batch_output_per_1m": 5.583,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text+image+video->text",
-      "input_modalities": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": "OpenRouter :batch"
-      }
-    },
-    {
-      "id": "~moonshotai/kimi-pro-latest",
-      "name": "MoonshotAI: Kimi Pro Latest",
-      "provider": "~Moonshotai",
-      "provider_slug": "~moonshotai",
-      "context_length": 1048576,
-      "max_output_tokens": 693000,
-      "input_per_1m": 0.207,
-      "output_per_1m": 8.1,
-      "blended_per_1m": 2.18025,
-      "cache_read_per_1m": 0.155,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text+image+video->text",
-      "input_modalities": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/~moonshotai/kimi-pro-latest",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "qwen/qwen3.7-max",
       "name": "Qwen: Qwen3.7 Max",
       "provider": "Qwen",
@@ -11157,6 +11114,90 @@
       }
     },
     {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "MoonshotAI: Kimi K3.1 Pro",
+      "provider": "Moonshot",
+      "provider_slug": "moonshotai",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 0.2298,
+      "output_per_1m": 8.991,
+      "blended_per_1m": 2.4201,
+      "cache_read_per_1m": 0.17205,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": 0.372,
+      "batch_output_per_1m": 5.583,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text+image+video->text",
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": "OpenRouter :batch"
+      }
+    },
+    {
+      "id": "~moonshotai/kimi-pro-latest",
+      "name": "MoonshotAI: Kimi Pro Latest",
+      "provider": "~Moonshotai",
+      "provider_slug": "~moonshotai",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 0.2298,
+      "output_per_1m": 8.991,
+      "blended_per_1m": 2.4201,
+      "cache_read_per_1m": 0.17205,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text+image+video->text",
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/~moonshotai/kimi-pro-latest",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
       "id": "z-ai/glm-5.3-prime",
       "name": "Z.ai: GLM 5.3 Prime",
       "provider": "Z.ai",
@@ -11189,6 +11230,86 @@
       "litellm_matched": false,
       "deprecation_date": null,
       "source_url": "https://openrouter.ai/z-ai/glm-5.3-prime",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "z-ai/glm-5.3:tee",
+      "name": "Z.ai: GLM 5.3 (TEE)",
+      "provider": "Z.ai",
+      "provider_slug": "z-ai",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 1.8,
+      "output_per_1m": 5.75,
+      "blended_per_1m": 2.7875,
+      "cache_read_per_1m": 0.45,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": false,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/z-ai/glm-5.3:tee",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "~z-ai/glm-latest:tee",
+      "name": "Z.ai: GLM Latest (TEE)",
+      "provider": "~Z Ai",
+      "provider_slug": "~z-ai",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 1.8,
+      "output_per_1m": 5.75,
+      "blended_per_1m": 2.7875,
+      "cache_read_per_1m": 0.45,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": false,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/~z-ai/glm-latest:tee",
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
