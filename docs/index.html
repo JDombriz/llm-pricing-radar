@@ -16,13 +16,17 @@
   <meta name="twitter:title" content="LLM Pricing Radar — Live Model Cost &amp; Capability Index">
   <meta name="twitter:description" content="Automated daily tracker comparing LLM API pricing, context windows, prompt caching, batch discounts, and monthly workload costs.">
   <meta name="twitter:image" content="https://jdombriz.github.io/llm-pricing-radar/assets/og-card.png">
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta name="theme-color" content="#001C2B">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
+  <div id="read-progress-bar" aria-hidden="true"><div id="read-progress-fill"></div></div>
   <nav class="suite-bar" aria-label="AI Radar Suite">
     <div class="suite-inner">
       <div class="suite-left">
@@ -44,7 +48,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <img src="assets/logo.png" alt="LLM Pricing Radar logo" class="brand-logo" width="40" height="40">
+        <img src="assets/logo.svg" alt="LLM Pricing Radar logo" class="brand-logo" width="44" height="44">
         <div>
           <div class="brand-title-row">
             <h1>LLM Pricing Radar</h1>
@@ -79,9 +83,7 @@
           <button id="lang-es" type="button" class="lang-seg-btn" data-lang="es">ES</button>
         </div>
 
-        <button id="theme-toggle" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle color theme" title="Toggle color theme">
-          ☀️
-        </button>
+        <button id="theme-toggle" type="button" class="btn btn-secondary btn-icon" aria-label="Toggle color theme" title="Toggle color theme">☀</button>
       </div>
     </div>
   </header>
@@ -233,7 +235,7 @@
           </select>
         </div>
 
-        <div class="toolbar-row toolbar-cats">
+        <div class="toolbar-row toolbar-cats toolbar-cats-row">
           <div class="cat-pills" role="group" aria-label="Filter by task category">
             <button type="button" class="pill cat-btn active" data-cat="all" data-i18n="cat_all">All Tasks</button>
             <button type="button" class="pill cat-btn" data-cat="text"><span aria-hidden="true">💬</span> <span data-i18n="cat_text">Text / Chat</span></button>
@@ -241,9 +243,16 @@
             <button type="button" class="pill cat-btn" data-cat="image"><span aria-hidden="true">🎨</span> <span data-i18n="cat_image">Image Gen</span></button>
             <button type="button" class="pill cat-btn" data-cat="audio_video"><span aria-hidden="true">🎵</span> <span data-i18n="cat_audio_video">Audio / Video</span></button>
           </div>
+          <div class="toolbar-v3-actions">
+            <button id="btn-watchlist-filter" type="button" class="btn btn-secondary btn-sm">★ Shortlist (0)</button>
+            <button id="btn-export-watchlist" type="button" class="btn btn-ghost btn-sm" data-i18n="btn_export_shortlist">Export (MD)</button>
+            <button id="btn-toggle-filters" type="button" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="filters-secondary">Filters ▾</button>
+            <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm" hidden data-i18n="clear_filters">Clear filters</button>
+            <span id="results-count" class="results-count mono">0 models</span>
+          </div>
         </div>
 
-        <div class="toolbar-row toolbar-filters">
+        <div id="filters-secondary" class="toolbar-row toolbar-filters">
           <div class="tier-pills" role="group" aria-label="Filter by tier">
             <button type="button" class="pill tier-btn active" data-tier="all" data-i18n="tier_all">All</button>
             <button type="button" class="pill tier-btn" data-tier="free" data-i18n="tier_free">Free</button>
@@ -258,11 +267,6 @@
             <button type="button" class="pill cap-btn" data-cap="supports_reasoning"><span aria-hidden="true">🧠</span> <span data-i18n="cap_reasoning">Reasoning</span></button>
             <button type="button" class="pill cap-btn" data-cap="supports_prompt_caching"><span aria-hidden="true">⚡</span> <span data-i18n="cap_caching">Caching</span></button>
             <button type="button" class="pill cap-btn" data-cap="supports_batch"><span aria-hidden="true">📦</span> <span data-i18n="cap_batch">Batch</span></button>
-          </div>
-
-          <div class="toolbar-meta">
-            <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm" hidden data-i18n="clear_filters">Clear filters</button>
-            <span id="results-count" class="results-count mono">0 models</span>
           </div>
         </div>
       </div>
@@ -439,7 +443,7 @@
     <div class="modal-dialog card brief-dialog">
       <div class="modal-header">
         <div class="brief-header-left">
-          <img src="assets/logo.png" alt="LLM Pricing Radar logo" class="brand-logo" width="38" height="38">
+          <img src="assets/logo.svg" alt="LLM Pricing Radar logo" class="brand-logo" width="38" height="38">
           <div>
             <h2 id="briefing-title" data-i18n="brief_title">Welcome to LLM Pricing Radar</h2>
             <p class="subtitle" data-i18n="brief_subtitle">Compare real-world AI model costs in 15 seconds</p>
@@ -482,7 +486,7 @@
     </div>
   </div>
 
-  <!-- Model Detail Modal -->
+  <!-- Model Detail Slide-Over Drawer -->
   <div id="model-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog card">
       <div class="modal-header">
@@ -490,24 +494,58 @@
           <span id="modal-provider" class="badge badge-accent"></span>
           <h2 id="modal-title"></h2>
         </div>
-        <button id="modal-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close modal">✕</button>
+        <div class="drawer-nav-bar">
+          <span id="drawer-pos" class="drawer-pos">—</span>
+          <button id="drawer-prev" type="button" class="btn btn-secondary btn-sm drawer-step-btn" aria-label="Previous model" title="Previous (←)">←</button>
+          <button id="drawer-next" type="button" class="btn btn-secondary btn-sm drawer-step-btn" aria-label="Next model" title="Next (→)">→</button>
+          <button id="modal-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close drawer">✕</button>
+        </div>
       </div>
       <div class="modal-id-row">
         <code id="modal-id"></code>
         <div class="modal-id-actions">
+          <button id="drawer-star-btn" type="button" class="btn btn-secondary btn-sm">☆ Shortlist</button>
           <button id="modal-set-baseline" type="button" class="btn btn-repo btn-sm" data-i18n="set_as_baseline">Set as Baseline</button>
           <button id="modal-copy-id" type="button" class="btn btn-secondary btn-sm" data-i18n="copy_id">Copy ID</button>
         </div>
       </div>
       <div id="modal-body" class="modal-body"></div>
+      <div class="drawer-note-box">
+        <label for="drawer-note">✎ <span data-i18n="drawer_note_lbl">My Note</span></label>
+        <textarea id="drawer-note" class="drawer-note-input" data-i18n-placeholder="drawer_note_ph" placeholder="Add migration, client, or benchmark notes… included in Markdown export."></textarea>
+      </div>
       <div id="modal-audit" class="modal-audit"></div>
     </div>
   </div>
 
-  <script src="data/bootstrap.js?v=31"></script>
-  <script src="i18n.js?v=31"></script>
-  <script src="charts.js?v=31"></script>
-  <script src="suite-pulse.js?v=1"></script>
-  <script src="app.js?v=32"></script>
+  <!-- Shortlist & Notes Markdown Export Modal -->
+  <div id="modal-watchlist-export" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="wl-export-title">
+    <div class="modal-dialog card brief-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-accent" data-i18n="wl_export_kicker">SHORTLIST &amp; NOTES</span>
+          <h2 id="wl-export-title" data-i18n="wl_export_title">Export model shortlist (Markdown)</h2>
+        </div>
+        <button id="wl-export-close" type="button" class="btn btn-ghost btn-sm" aria-label="Close export">✕</button>
+      </div>
+      <textarea id="wl-export-textarea" class="wl-textarea" rows="12" aria-label="Shortlist markdown"></textarea>
+      <p id="wl-export-feedback" class="wl-feedback" hidden></p>
+      <div class="wl-modal-foot">
+        <button id="wl-export-close-2" type="button" class="btn btn-ghost btn-sm" data-i18n="btn_close">Close</button>
+        <div class="wl-modal-foot-right">
+          <button id="wl-export-download" type="button" class="btn btn-secondary btn-sm" data-i18n="btn_download_md">Download .md</button>
+          <button id="wl-export-copy" type="button" class="btn btn-primary btn-sm" data-i18n="btn_copy_md">Copy Markdown</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="btn-back-to-top" type="button" class="back-to-top" hidden aria-label="Back to top" title="Back to top">↑</button>
+
+  <script src="data/bootstrap.js?v=32"></script>
+  <script src="i18n.js?v=32"></script>
+  <script src="charts.js?v=32"></script>
+  <script src="suite-pulse.js?v=2"></script>
+  <script src="app.js?v=33"></script>
 </body>
 </html>

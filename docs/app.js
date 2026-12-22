@@ -46,6 +46,29 @@
     return provider ? `${provider}: ${name}` : name;
   }
 
+  const WATCHLIST_KEY = "lpr-watchlist-v1";
+  const NOTES_KEY = "lpr-notes-v1";
+
+  function loadJsonSet(key) {
+    try {
+      const arr = JSON.parse(safeStorageGet(key) || "[]");
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+  function saveJsonSet(key, setObj) {
+    safeStorageSet(key, JSON.stringify(Array.from(setObj)));
+  }
+  function loadJsonMap(key) {
+    try {
+      const obj = JSON.parse(safeStorageGet(key) || "{}");
+      return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
   const state = {
     latest: null,
     changelog: [],
@@ -67,6 +90,11 @@
     baselineQuery: "",
     cheapestPaidModel: null,
     modalModel: null,
+    onlyWatchlist: false,
+    filtersOpen: false,
+    watchlist: loadJsonSet(WATCHLIST_KEY),
+    notes: loadJsonMap(NOTES_KEY),
+    lastSortedRows: [],
   };
 
   function t(key, vars = {}) {
@@ -250,7 +278,7 @@
     const theme = document.documentElement.getAttribute("data-theme") || "dark";
     const themeBtn = document.getElementById("theme-toggle");
     const themeLabel = theme === "dark" ? t("light_mode") : t("dark_mode");
-    themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+    themeBtn.textContent = theme === "dark" ? "☀" : "☾";
     themeBtn.setAttribute("aria-label", themeLabel);
     themeBtn.setAttribute("title", themeLabel);
 
@@ -268,7 +296,7 @@
       safeStorageSet("ai-radar-suite-theme", next);
       safeStorageSet("lpr-theme", next);
       const label = next === "dark" ? t("light_mode") : t("dark_mode");
-      btn.textContent = next === "dark" ? "☀️" : "🌙";
+      btn.textContent = next === "dark" ? "☀" : "☾";
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
     });
@@ -306,6 +334,8 @@
           renderKPIs();
           renderChangelog();
           renderTierChart();
+          updateWatchlistBtn();
+          updateFiltersToggleBtn();
           renderTable(false);
         }
       });
@@ -486,9 +516,98 @@
     populateBaselineOptions();
   }
 
+  function updateWatchlistBtn() {
+    const btn = document.getElementById("btn-watchlist-filter");
+    if (!btn) return;
+    btn.classList.toggle("btn-watch-active", state.onlyWatchlist);
+    btn.textContent = `★ ${t("btn_shortlist")} (${state.watchlist.size})`;
+  }
+  function updateFiltersToggleBtn() {
+    const btn = document.getElementById("btn-toggle-filters");
+    const panel = document.getElementById("filters-secondary");
+    if (!btn || !panel) return;
+    const activeCount = (state.tier !== "all" ? 1 : 0) + state.caps.size;
+    panel.classList.toggle("open", state.filtersOpen);
+    btn.setAttribute("aria-expanded", String(state.filtersOpen));
+    btn.textContent = `${t("btn_filters")}${activeCount > 0 ? ` (${activeCount})` : ""} ${state.filtersOpen ? "▴" : "▾"}`;
+  }
+  function toggleWatchlist(modelId) {
+    if (!modelId) return;
+    if (state.watchlist.has(modelId)) state.watchlist.delete(modelId);
+    else state.watchlist.add(modelId);
+    if (state.watchlist.size === 0) state.onlyWatchlist = false;
+    saveJsonSet(WATCHLIST_KEY, state.watchlist);
+    updateWatchlistBtn();
+    syncDrawerStarBtn();
+    renderTable(false);
+  }
+  function syncDrawerStarBtn() {
+    const btn = document.getElementById("drawer-star-btn");
+    if (!btn || !state.modalModel) return;
+    const on = state.watchlist.has(state.modalModel.id);
+    btn.classList.toggle("btn-watch-active", on);
+    btn.textContent = on ? t("shortlist_saved") : t("shortlist_add");
+  }
+  async function copyTextResilient(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await Promise.race([
+          navigator.clipboard.writeText(text),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 1200)),
+        ]);
+        return true;
+      } catch (_) {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return Boolean(ok);
+    } catch (_) {
+      return false;
+    }
+  }
+  function buildShortlistMarkdown() {
+    const models = (state.latest?.models || []).filter((m) => state.watchlist.has(m.id) || Boolean((state.notes[m.id] || "").trim()));
+    const dateStr = state.latest?.summary?.date || new Date().toISOString().slice(0, 10);
+    if (!models.length) return `# LLM Pricing Radar — Shortlist (${dateStr})\n\nNo shortlisted models or notes yet.\n`;
+    const baseModel = state.latest?.models?.find((m) => m.id === state.baselineId);
+    const baseCost = baseModel ? computeMonthlyCost(baseModel) : 0;
+    const lines = [`# LLM Pricing Radar — Shortlist & Notes (${dateStr})`, "", `- Scenario: ${state.sim.inputM}M in / ${state.sim.outputM}M out / ${state.sim.cachePct}% cache / Batch: ${state.sim.batch ? "on" : "off"}`, `- Total models: **${models.length}**`, ""];
+    for (const m of models) {
+      const isMedia = m.task_category === "image" || m.task_category === "audio_video";
+      const mc = isMedia ? "—" : fmtMonthly(computeMonthlyCost(m));
+      const delta = (!isMedia && baseCost > 0) ? `${(((computeMonthlyCost(m) - baseCost) / baseCost) * 100).toFixed(1)}% vs baseline` : "—";
+      const note = (state.notes[m.id] || "").trim();
+      lines.push(`## ${state.watchlist.has(m.id) ? "★ " : ""}${m.name} (\`${m.id}\`)`);
+      lines.push(`- **Provider:** ${m.provider} · **Tier:** ${tierLabel(m.tier)} · **Context:** ${fmtCtx(m.context_length)}`);
+      lines.push(`- **Blended / 1M:** ${fmtUsd(m.blended_per_1m, 3)} · **Est. Monthly:** ${mc} (${delta})`);
+      if (note) lines.push(`- **My Note:** ${note}`);
+      lines.push("");
+    }
+    return lines.join("\n");
+  }
+  function stepDrawer(delta) {
+    if (!state.modalModel || !state.lastSortedRows.length) return;
+    const idx = state.lastSortedRows.findIndex((m) => m.id === state.modalModel.id);
+    const nextIdx = idx + delta;
+    if (idx >= 0 && nextIdx >= 0 && nextIdx < state.lastSortedRows.length) {
+      openModal(state.lastSortedRows[nextIdx]);
+    }
+  }
+
   function getFilteredModels() {
     const q = state.search.trim().toLowerCase();
     return state.latest.models.filter((m) => {
+      if (state.onlyWatchlist && !state.watchlist.has(m.id)) return false;
       if (q && !m.name.toLowerCase().includes(q) && !m.id.toLowerCase().includes(q) && !m.provider.toLowerCase().includes(q)) {
         return false;
       }
@@ -720,7 +839,7 @@
 
     return `
       <tr${rowClass} data-model-id="${escapeHtml(m.id)}" tabindex="0">
-        <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}${pinnedTag}${deprTag}${statusDot}</td>
+        <td class="model-name-cell" title="${escapeHtml(m.id)}"><button type="button" class="row-star-btn${state.watchlist.has(m.id) ? " is-starred" : ""}" data-star-id="${escapeHtml(m.id)}" aria-label="Toggle shortlist">${state.watchlist.has(m.id) ? "★" : "☆"}</button>${escapeHtml(m.name)}${pinnedTag}${deprTag}${statusDot}${(state.notes[m.id] || "").trim() ? '<span class="row-note-dot" title="Has personal note">✎</span>' : ""}</td>
         <td>${escapeHtml(m.provider)}</td>
         <td><span class="badge ${tierBadgeClass}">${escapeHtml(tierLabel(m.tier))}</span></td>
         <td class="num"><span class="ctx-cell"><span>${fmtCtx(m.context_length)}</span><span class="ctx-bar-track" aria-hidden="true"><span class="ctx-bar-fill" style="width:${ctxPct}%"></span></span></span></td>
@@ -775,10 +894,13 @@
       return a.name.localeCompare(b.name);
     });
 
+    state.lastSortedRows = rows;
     document.getElementById("results-count").textContent = t("models_count", { n: fmtNum(rows.length, 0) });
+    updateWatchlistBtn();
+    updateFiltersToggleBtn();
 
     const hasFilters = Boolean(
-      state.search.trim() || state.provider || state.tier !== "all" || state.category !== "all" || state.caps.size > 0
+      state.onlyWatchlist || state.search.trim() || state.provider || state.tier !== "all" || state.category !== "all" || state.caps.size > 0
     );
     const clearBtn = document.getElementById("clear-filters-btn");
     if (clearBtn) clearBtn.hidden = !hasFilters;
@@ -973,6 +1095,16 @@
       `;
     }
 
+    const pos = state.lastSortedRows.findIndex((x) => x.id === model.id);
+    const posEl = document.getElementById("drawer-pos");
+    if (posEl) posEl.textContent = pos >= 0 ? `${pos + 1} / ${state.lastSortedRows.length}` : "—";
+    const prevBtn = document.getElementById("drawer-prev");
+    const nextBtn = document.getElementById("drawer-next");
+    if (prevBtn) prevBtn.disabled = pos <= 0;
+    if (nextBtn) nextBtn.disabled = pos < 0 || pos >= state.lastSortedRows.length - 1;
+    syncDrawerStarBtn();
+    const noteEl = document.getElementById("drawer-note");
+    if (noteEl) noteEl.value = state.notes[model.id] || "";
     document.getElementById("model-modal").hidden = false;
     document.getElementById("modal-close")?.focus();
   }
@@ -1166,11 +1298,14 @@
       state.tier = "all";
       state.category = "all";
       state.caps.clear();
+      state.onlyWatchlist = false;
       document.getElementById("search-input").value = "";
       document.getElementById("provider-filter").value = "";
       document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
       document.querySelectorAll(".tier-btn").forEach((b) => b.classList.toggle("active", b.dataset.tier === "all"));
       document.querySelectorAll(".cap-btn").forEach((b) => b.classList.remove("active"));
+      updateWatchlistBtn();
+      updateFiltersToggleBtn();
       populateBaselineOptions();
       renderTable(false);
     };
@@ -1199,6 +1334,12 @@
     });
 
     document.getElementById("models-tbody").addEventListener("click", (e) => {
+      const starBtn = e.target.closest(".row-star-btn");
+      if (starBtn) {
+        e.stopPropagation();
+        toggleWatchlist(starBtn.dataset.starId);
+        return;
+      }
       if (e.target.closest(".empty-clear-btn")) {
         resetFilters();
         return;
@@ -1241,14 +1382,89 @@
     });
     document.getElementById("modal-copy-id").addEventListener("click", async () => {
       const idText = document.getElementById("modal-id").textContent;
-      try {
-        await navigator.clipboard.writeText(idText);
+      const ok = await copyTextResilient(idText);
+      if (ok) {
         const btn = document.getElementById("modal-copy-id");
         btn.textContent = t("copied");
-        setTimeout(() => {
-          btn.textContent = t("copy_id");
-        }, 1400);
-      } catch (_) {}
+        setTimeout(() => { btn.textContent = t("copy_id"); }, 1400);
+      }
+    });
+
+    // v3 collapsible filters, shortlist, drawer stepping, notes, scroll & keys
+    document.getElementById("btn-toggle-filters").addEventListener("click", () => {
+      state.filtersOpen = !state.filtersOpen;
+      updateFiltersToggleBtn();
+    });
+    document.getElementById("btn-watchlist-filter").addEventListener("click", () => {
+      state.onlyWatchlist = !state.onlyWatchlist;
+      updateWatchlistBtn();
+      renderTable(false);
+    });
+    document.getElementById("drawer-star-btn").addEventListener("click", () => {
+      if (state.modalModel) toggleWatchlist(state.modalModel.id);
+    });
+    document.getElementById("drawer-prev").addEventListener("click", () => stepDrawer(-1));
+    document.getElementById("drawer-next").addEventListener("click", () => stepDrawer(1));
+    document.getElementById("drawer-note").addEventListener("input", (e) => {
+      if (!state.modalModel) return;
+      const v = String(e.target.value || "").trim();
+      if (v) state.notes[state.modalModel.id] = v;
+      else delete state.notes[state.modalModel.id];
+      safeStorageSet(NOTES_KEY, JSON.stringify(state.notes));
+      renderTable(false);
+    });
+
+    const wlModal = document.getElementById("modal-watchlist-export");
+    const wlArea = document.getElementById("wl-export-textarea");
+    const wlFb = document.getElementById("wl-export-feedback");
+    const closeWl = () => { wlModal.hidden = true; };
+    document.getElementById("btn-export-watchlist").addEventListener("click", () => {
+      wlArea.value = buildShortlistMarkdown();
+      wlFb.hidden = true;
+      wlModal.hidden = false;
+    });
+    document.getElementById("wl-export-close").addEventListener("click", closeWl);
+    document.getElementById("wl-export-close-2").addEventListener("click", closeWl);
+    wlModal.addEventListener("click", (e) => { if (e.target === wlModal) closeWl(); });
+    document.getElementById("wl-export-copy").addEventListener("click", async () => {
+      const ok = await copyTextResilient(wlArea.value);
+      wlFb.textContent = ok ? t("copied") : "Ctrl/Cmd+C";
+      wlFb.hidden = false;
+    });
+    document.getElementById("wl-export-download").addEventListener("click", () => {
+      const blob = new Blob([wlArea.value], { type: "text/markdown;charset=utf-8" });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = u;
+      a.download = `llm-pricing-shortlist-${state.latest?.summary?.date || "radar"}.md`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 1000);
+    });
+
+    window.addEventListener("scroll", () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+      document.getElementById("read-progress-fill").style.width = `${Math.min(100, Math.max(0, (window.scrollY / max) * 100)).toFixed(1)}%`;
+      document.getElementById("btn-back-to-top").hidden = window.scrollY < 480;
+    }, { passive: true });
+    document.getElementById("btn-back-to-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if (e.key === "Escape") { closeWl(); return; }
+      if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!modal.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        e.preventDefault();
+        stepDrawer(e.key === "ArrowRight" ? 1 : -1);
+      } else if (e.key === "/") {
+        e.preventDefault();
+        document.getElementById("search-input").focus();
+      } else if (e.key === "?") {
+        e.preventDefault();
+        document.getElementById("guide-open-btn")?.click();
+      }
     });
   }
 
@@ -1301,6 +1517,12 @@
       state.compatOnly = params.get("compat") === "1";
       const compatEl = document.getElementById("sim-compat-toggle");
       if (compatEl) compatEl.checked = state.compatOnly;
+    }
+    const qParam = params.get("q");
+    if (qParam) {
+      state.search = qParam;
+      const si = document.getElementById("search-input");
+      if (si) si.value = qParam;
     }
     const baseParam = params.get("base");
     if (baseParam && state.latest?.models?.some((m) => m.id === baseParam)) {
