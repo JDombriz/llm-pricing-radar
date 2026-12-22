@@ -93,6 +93,17 @@ Open `docs/index.html` directly in any browser (works offline via `docs/data/boo
 
 ---
 
+## AI Radar Ecosystem
+
+Part of the open AI Radar ecosystem by JDombriz:
+
+- **[AI Deprecation Radar](https://jdombriz.github.io/ai-deprecation-radar/)** — Daily model deprecation, retirement & migration tracker
+- **[AI Cloud Status & Uptime Radar](https://jdombriz.github.io/ai-status-radar/)** — Live status, 30d uptime & multi-provider fallback planner
+- **[AI & WIRED News Radar](https://jdombriz.github.io/ai-news-radar/)** — Daily & weekly curated digest of AI & WIRED developments
+- **[AI Atlas](https://jdombriz.github.io/ai-atlas/)** — Structured AI documentation & learning path
+
+---
+
 ## Author
 
 <table>
@@ -105,6 +116,9 @@ Open `docs/index.html` directly in any browser (works offline via `docs/data/boo
       <em>Tech Presales · Business Development · AI Transformation</em><br /><br />
       Over 15 years working at the intersection of technology and business: from full-stack development and project leadership to managing software &amp; automation teams, and today in tech presales, business development, and AI-driven digital transformation—bridging architecture, unit economics, and operational governance.<br /><br />
       <a href="https://www.linkedin.com/in/jos%C3%A9-domingo-dombriz-rodr%C3%ADguez-04b85a170/">LinkedIn</a> ·
+      <a href="https://jdombriz.github.io/ai-deprecation-radar/">AI Deprecation Radar</a> ·
+      <a href="https://jdombriz.github.io/ai-status-radar/">AI Status Radar</a> ·
+      <a href="https://jdombriz.github.io/ai-news-radar/">AI News Radar</a> ·
       <a href="https://jdombriz.github.io/ai-atlas/">AI Atlas</a> ·
       <a href="https://github.com/JDombriz">GitHub (@JDombriz)</a>
     </td>
