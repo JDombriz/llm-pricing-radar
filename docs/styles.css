@@ -70,6 +70,10 @@ html[data-theme="light"] {
   box-sizing: border-box;
 }
 
+html, body {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -774,13 +778,21 @@ input[type="search"].baseline-search-input {
   white-space: normal;
   text-align: left;
   z-index: 60;
+  display: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease;
 }
 
 .help-tip:hover::after, .help-tip:focus-visible::after {
+  display: block;
   opacity: 1;
+}
+
+.sim-controls-extra .help-tip::after {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 /* Open table-header tooltips downward so sticky thead never clips them */
@@ -1188,7 +1200,7 @@ tbody tr.empty-row:hover {
 /* Charts */
 .charts-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 18px;
 }
 
@@ -1264,7 +1276,7 @@ tbody tr.empty-row:hover {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 32px;
   align-items: start;
 }
