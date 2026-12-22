@@ -1,5 +1,167 @@
 [
   {
+    "date": "2026-12-22",
+    "updated_at": "2026-12-22T13:14:15Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "id": "anthropic/claude-opus-5.6",
+        "name": "Anthropic: Claude Opus 5.6",
+        "provider": "Anthropic",
+        "blended_per_1m": 8.0
+      },
+      {
+        "id": "anthropic/claude-sonnet-5.6",
+        "name": "Anthropic: Claude Sonnet 5.6",
+        "provider": "Anthropic",
+        "blended_per_1m": 4.0
+      },
+      {
+        "id": "moonshotai/kimi-k3.1-pro:tee",
+        "name": "MoonshotAI: Kimi K3.1 Pro (TEE)",
+        "provider": "Moonshot",
+        "blended_per_1m": 8.0
+      },
+      {
+        "id": "openai/gpt-6.2-cyber",
+        "name": "OpenAI: GPT-6.2 Cyber",
+        "provider": "OpenAI",
+        "blended_per_1m": 80.0
+      },
+      {
+        "id": "particle-ai/particle-1:free",
+        "name": "Particle AI: Particle-1 (free)",
+        "provider": "Particle Ai",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "subquadratic/subq-savant-1.5",
+        "name": "Subquadratic: SubQ Savant 1.5",
+        "provider": "Subquadratic",
+        "blended_per_1m": 0.1
+      },
+      {
+        "id": "~moonshotai/kimi-pro-latest:tee",
+        "name": "MoonshotAI: Kimi Pro Latest (TEE)",
+        "provider": "~Moonshotai",
+        "blended_per_1m": 8.0
+      }
+    ],
+    "removed": [],
+    "price_changes": [
+      {
+        "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "name": "Venice: Uncensored",
+        "provider": "Cognitivecomputations",
+        "old_input_per_1m": 0.2,
+        "new_input_per_1m": 0.1,
+        "old_output_per_1m": 0.9,
+        "new_output_per_1m": 0.45,
+        "old_blended_per_1m": 0.375,
+        "new_blended_per_1m": 0.1875,
+        "blended_pct_change": -50.0,
+        "direction": "drop"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.034,
+        "new_input_per_1m": 0.034,
+        "old_output_per_1m": 0.6,
+        "new_output_per_1m": 0.46,
+        "old_blended_per_1m": 0.1755,
+        "new_blended_per_1m": 0.1405,
+        "blended_pct_change": -19.94,
+        "direction": "drop"
+      },
+      {
+        "id": "google/gemma-3-4b-it",
+        "name": "Google: Gemma 3 4B",
+        "provider": "Google",
+        "old_input_per_1m": 0.05,
+        "new_input_per_1m": 0.04,
+        "old_output_per_1m": 0.1,
+        "new_output_per_1m": 0.05,
+        "old_blended_per_1m": 0.0625,
+        "new_blended_per_1m": 0.0425,
+        "blended_pct_change": -32.0,
+        "direction": "drop"
+      },
+      {
+        "id": "openai/gpt-oss-120b",
+        "name": "OpenAI: gpt-oss-120b",
+        "provider": "OpenAI",
+        "old_input_per_1m": 0.037,
+        "new_input_per_1m": 0.09,
+        "old_output_per_1m": 0.17,
+        "new_output_per_1m": 0.36,
+        "old_blended_per_1m": 0.07025,
+        "new_blended_per_1m": 0.1575,
+        "blended_pct_change": 124.2,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen3.6-35b-a3b",
+        "name": "Qwen: Qwen3.6 35B A3B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.117,
+        "new_input_per_1m": 0.12,
+        "old_output_per_1m": 0.878,
+        "new_output_per_1m": 0.9,
+        "old_blended_per_1m": 0.30725,
+        "new_blended_per_1m": 0.315,
+        "blended_pct_change": 2.52,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.3-flash",
+        "name": "Z.ai: GLM 5.3 Flash",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.042,
+        "new_input_per_1m": 0.11,
+        "old_output_per_1m": 0.184,
+        "new_output_per_1m": 0.6,
+        "old_blended_per_1m": 0.0775,
+        "new_blended_per_1m": 0.2325,
+        "blended_pct_change": 200.0,
+        "direction": "increase"
+      },
+      {
+        "id": "~deepseek/deepseek-flash-latest",
+        "name": "DeepSeek: DeepSeek Flash Latest",
+        "provider": "~Deepseek",
+        "old_input_per_1m": 0.034,
+        "new_input_per_1m": 0.034,
+        "old_output_per_1m": 0.6,
+        "new_output_per_1m": 0.46,
+        "old_blended_per_1m": 0.1755,
+        "new_blended_per_1m": 0.1405,
+        "blended_pct_change": -19.94,
+        "direction": "drop"
+      },
+      {
+        "id": "~z-ai/glm-flash-latest",
+        "name": "Z.ai: GLM Flash Latest",
+        "provider": "~Z Ai",
+        "old_input_per_1m": 0.042,
+        "new_input_per_1m": 0.11,
+        "old_output_per_1m": 0.184,
+        "new_output_per_1m": 0.6,
+        "old_blended_per_1m": 0.0775,
+        "new_blended_per_1m": 0.2325,
+        "blended_pct_change": 200.0,
+        "direction": "increase"
+      }
+    ],
+    "stats": {
+      "added_count": 7,
+      "removed_count": 0,
+      "price_drops_count": 4,
+      "price_increases_count": 4
+    }
+  },
+  {
     "date": "2026-12-21",
     "updated_at": "2026-12-21T13:52:50Z",
     "is_baseline": false,
