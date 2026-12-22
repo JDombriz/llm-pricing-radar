@@ -257,12 +257,13 @@
   }
 
   function initTheme() {
-    const saved = safeStorageGet("lpr-theme") || "dark";
+    const saved = safeStorageGet("ai-radar-suite-theme") || safeStorageGet("lpr-theme") || "dark";
     document.documentElement.setAttribute("data-theme", saved);
     const btn = document.getElementById("theme-toggle");
     btn.addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
+      safeStorageSet("ai-radar-suite-theme", next);
       safeStorageSet("lpr-theme", next);
       const label = next === "dark" ? t("light_mode") : t("dark_mode");
       btn.textContent = next === "dark" ? "☀️" : "🌙";
