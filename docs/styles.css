@@ -1874,6 +1874,7 @@ html[data-theme="light"] .drawer-note-box label { color: #4D6B00; }
   box-shadow: 0 8px 24px rgba(0, 8, 16, 0.28);
 }
 .back-to-top[hidden] { display: none; }
+.btn[hidden] { display: none !important; }
 @media (max-width: 640px) {
   #model-modal .modal-dialog { max-width: 100%; border-left: 0; }
   .toolbar-cats-row { flex-direction: column; align-items: stretch; }
