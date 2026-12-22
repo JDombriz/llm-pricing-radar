@@ -62,6 +62,8 @@
     compatOnly: true,
     sim: { ...PRESETS.rag },
     baselineId: "",
+    crossDepr: null,
+    crossStatus: null,
     baselineQuery: "",
     cheapestPaidModel: null,
     modalModel: null,
@@ -287,13 +289,14 @@
   }
 
   function initLang() {
-    state.lang = safeStorageGet("lpr-lang") || "en";
+    state.lang = safeStorageGet("ai-radar-suite-lang") || safeStorageGet("lpr-lang") || "en";
     applyStaticI18n();
     document.querySelectorAll(".lang-seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextLang = btn.dataset.lang;
         if (!nextLang || nextLang === state.lang) return;
         state.lang = nextLang;
+        safeStorageSet("ai-radar-suite-lang", state.lang);
         safeStorageSet("lpr-lang", state.lang);
         applyStaticI18n();
         if (state.latest) {
@@ -558,6 +561,104 @@
     }
   }
 
+
+  function normCrossKey(rawId) {
+    return String(rawId || "")
+      .trim()
+      .toLowerCase()
+      .replace(/:(free|beta|extended|thinking|batch)$/, "")
+      .replace(/^(openai|anthropic|google|gemini|meta-llama|meta|mistralai|mistral|deepseek|qwen|cohere|x-ai|amazon|bedrock\/anthropic\.|bedrock\/|azure_ai\/|azure\/|vertex_ai\/|openrouter\/)\/?/, "")
+      .replace(/@default$/, "")
+      .replace(/[^a-z0-9._-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function mapStatusSlug(providerSlug) {
+    const p = String(providerSlug || "").toLowerCase();
+    if (p.includes("openai")) return "openai";
+    if (p.includes("anthropic")) return "anthropic";
+    if (p.includes("google") || p.includes("gemini")) return "google-cloud";
+    if (p.includes("amazon") || p.includes("bedrock")) return "aws-bedrock";
+    if (p.includes("azure") || p.includes("microsoft")) return "azure";
+    if (p.includes("groq")) return "groq";
+    if (p.includes("hugging")) return "huggingface";
+    if (p.includes("perplexity")) return "perplexity";
+    return "";
+  }
+
+  function getCrossDeprAlert(model) {
+    if (!state.crossDepr) return null;
+    const exact = state.crossDepr.get(String(model.id || "").toLowerCase());
+    if (exact) return exact;
+    return state.crossDepr.get(normCrossKey(model.id)) || null;
+  }
+
+  function getCrossStatus(model) {
+    if (!state.crossStatus) return null;
+    const slug = mapStatusSlug(model.provider_slug || model.provider);
+    return slug ? (state.crossStatus.get(slug) || null) : null;
+  }
+
+  async function loadCrossRadarData() {
+    if (!/^https?:$/.test(window.location.protocol)) return;
+    const fetchSafe = async (u) => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        const r = await fetch(u, { signal: ctrl.signal });
+        return r.ok ? await r.json() : null;
+      } catch (_e) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const [deprData, statusData] = await Promise.all([
+      fetchSafe("/ai-deprecation-radar/data/latest.json"),
+      fetchSafe("/ai-status-radar/data/latest.json"),
+    ]);
+
+    let updated = false;
+    if (deprData && Array.isArray(deprData.models)) {
+      const map = new Map();
+      const rank = { critical: 0, soon: 1, retired: 2, planned: 3 };
+      for (const dm of deprData.models) {
+        if (!["critical", "soon", "retired"].includes(dm.urgency)) continue;
+        const keys = [
+          String(dm.id || "").toLowerCase(),
+          normCrossKey(dm.id),
+          normCrossKey(dm.canonical_family),
+        ].filter(Boolean);
+        for (const k of keys) {
+          const prev = map.get(k);
+          if (
+            !prev ||
+            (rank[dm.urgency] ?? 9) < (rank[prev.urgency] ?? 9) ||
+            ((rank[dm.urgency] ?? 9) === (rank[prev.urgency] ?? 9) && dm.days_remaining < prev.days_remaining)
+          ) {
+            map.set(k, dm);
+          }
+        }
+      }
+      state.crossDepr = map;
+      updated = true;
+    }
+
+    if (statusData && Array.isArray(statusData.providers)) {
+      const smap = new Map();
+      for (const prov of statusData.providers) {
+        if (prov.slug) smap.set(String(prov.slug).toLowerCase(), prov);
+      }
+      state.crossStatus = smap;
+      updated = true;
+    }
+
+    if (updated) {
+      renderTable(false);
+    }
+  }
+
   function buildRowHtml(m, options = {}) {
     const { isPinnedCheapest = false, isBaseline = false } = options;
     const isMediaModel = m.task_category === "image" || m.task_category === "audio_video";
@@ -600,9 +701,26 @@
       ? Math.max(8, Math.min(100, Math.round((Math.log10(Math.max(4096, m.context_length)) - 3.6) / 2.7 * 100)))
       : 0;
 
+    const deprAlert = getCrossDeprAlert(m);
+    let deprTag = "";
+    if (deprAlert) {
+      if (deprAlert.urgency === "retired") {
+        deprTag = `<span class="cross-pill cross-pill-err" title="${escapeHtml("Retired " + deprAlert.shutdown_date)}">${state.lang === "es" ? "Retirado" : "Retired"}</span>`;
+      } else {
+        const cls = deprAlert.urgency === "critical" ? "cross-pill-err" : "cross-pill-warn";
+        deprTag = `<span class="cross-pill ${cls}" title="${escapeHtml("Sunset " + deprAlert.shutdown_date + " · " + deprAlert.platform)}">⏳ ${escapeHtml(String(deprAlert.days_remaining))}d</span>`;
+      }
+    }
+    const provStatus = getCrossStatus(m);
+    let statusDot = "";
+    if (provStatus && provStatus.status && provStatus.status !== "operational" && provStatus.status !== "unknown") {
+      const scls = provStatus.status === "major_outage" ? "pulse-err" : "pulse-warn";
+      statusDot = `<span class="cross-status-dot ${scls}" title="${escapeHtml(provStatus.name + ": " + (provStatus.status_description || provStatus.status))}"></span>`;
+    }
+
     return `
       <tr${rowClass} data-model-id="${escapeHtml(m.id)}" tabindex="0">
-        <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}${pinnedTag}</td>
+        <td class="model-name-cell" title="${escapeHtml(m.id)}">${escapeHtml(m.name)}${pinnedTag}${deprTag}${statusDot}</td>
         <td>${escapeHtml(m.provider)}</td>
         <td><span class="badge ${tierBadgeClass}">${escapeHtml(tierLabel(m.tier))}</span></td>
         <td class="num"><span class="ctx-cell"><span>${fmtCtx(m.context_length)}</span><span class="ctx-bar-track" aria-hidden="true"><span class="ctx-bar-fill" style="width:${ctxPct}%"></span></span></span></td>
@@ -834,6 +952,24 @@
           <h3>${escapeHtml(t("audit_eligibility_title"))}</h3>
           <p class="audit-meta">${escapeHtml(eligText)}</p>
         </div>
+        ${(() => {
+          const dAlert = getCrossDeprAlert(model);
+          const pStat = getCrossStatus(model);
+          if (!dAlert && !pStat) return "";
+          const parts = [];
+          if (pStat) {
+            const dotCls = pStat.status === "major_outage" ? "pulse-err" : (pStat.status === "operational" ? "pulse-ok" : "pulse-warn");
+            const stLbl = pStat.status_description || pStat.status;
+            parts.push(`<div><span class="pulse-dot ${dotCls}" style="margin-left:0;margin-right:6px;"></span><strong>${escapeHtml(pStat.name)}:</strong> ${escapeHtml(stLbl)} · ${escapeHtml(String(pStat.uptime_30d_pct))}% 30d uptime — <a href="https://jdombriz.github.io/ai-status-radar/" target="_blank" rel="noopener noreferrer">Status Radar ↗</a></div>`);
+          }
+          if (dAlert) {
+            const msg = dAlert.urgency === "retired"
+              ? (state.lang === "es" ? `Retirado el ${dAlert.shutdown_date}` : `Retired on ${dAlert.shutdown_date}`)
+              : (state.lang === "es" ? `Retirada prevista el ${dAlert.shutdown_date} (${dAlert.days_remaining}d · ${dAlert.platform})` : `Sunset scheduled ${dAlert.shutdown_date} (${dAlert.days_remaining}d · ${dAlert.platform})`);
+            parts.push(`<div><strong>${state.lang === "es" ? "Alerta de ciclo de vida:" : "Lifecycle alert:"}</strong> ${escapeHtml(msg)} · ${state.lang === "es" ? "Reemplazo:" : "Replacement:"} <code>${escapeHtml(dAlert.replacement_model)}</code> — <a href="https://jdombriz.github.io/ai-deprecation-radar/" target="_blank" rel="noopener noreferrer">Deprecation Radar ↗</a></div>`);
+          }
+          return `<div class="audit-section"><h3>${state.lang === "es" ? "Inteligencia Cruzada (AI Radar Suite)" : "Cross-Radar Intelligence"}</h3><div class="cross-alert-box">${parts.join("")}</div></div>`;
+        })()}
       `;
     }
 
@@ -1248,6 +1384,7 @@
     renderTierChart();
     bindEvents();
     renderTable(false);
+    loadCrossRadarData();
   }
 
   boot().catch((err) => {
