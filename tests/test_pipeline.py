@@ -501,9 +501,28 @@ class TestSuiteAssetsInvariants(unittest.TestCase):
         ):
             self.assertIn(token, html, f"Missing token: {token}")
         self.assertNotIn("☀️", html)
+        self.assertNotIn("🌙", html)
+        self.assertIn('width="144" height="144"', html)
         self.assertIn('? "☀" : "☾"', app_js)
         self.assertNotIn("☀️", app_js)
         self.assertNotIn("🌙", app_js)
+
+    def test_filters_tilde_routers_meta_routers_and_per_request_paid_models(self) -> None:
+        raw_or = [
+            {"id": "~openai/gpt-sol-latest", "name": "OpenAI Latest", "pricing": {"prompt": "0.000002", "completion": "0.00001"}, "architecture": {"tokenizer": "Router"}},
+            {"id": "openrouter/free", "name": "Free Router", "pricing": {"prompt": "0", "completion": "0"}, "architecture": {"tokenizer": "Router"}},
+            {"id": "custom/any-router", "name": "Custom Router", "pricing": {"prompt": "0.000001", "completion": "0.000001"}, "architecture": {"tokenizer": "Router"}},
+            {"id": "google/lyria-4", "name": "Google: Lyria 4", "pricing": {"prompt": "0", "completion": "0", "request": "0.1"}, "architecture": {"output_modalities": ["text", "audio"]}},
+            {"id": "google/gemma-4:free", "name": "Gemma 4 Free", "pricing": {"prompt": "0", "completion": "0"}},
+            {"id": "bytedance/seed-1", "name": "ByteDance Seed 1", "pricing": {"prompt": "0.000001", "completion": "0.000002"}},
+        ]
+        res = normalize_models(raw_or, {})
+        ids = [m["id"] for m in res["models"]]
+        self.assertEqual(ids, ["google/gemma-4:free", "bytedance/seed-1"])
+        provs = {m["provider"] for m in res["models"]}
+        self.assertNotIn("~Openai", provs)
+        self.assertIn("ByteDance", provs)
+        self.assertEqual(res["summary"]["free_models"], 1)
 
 
 if __name__ == "__main__":

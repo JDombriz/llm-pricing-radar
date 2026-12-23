@@ -1,5 +1,347 @@
 [
   {
+    "date": "2026-12-23",
+    "updated_at": "2026-12-23T06:56:43Z",
+    "is_baseline": false,
+    "added": [],
+    "removed": [
+      {
+        "id": "google/lyria-3-clip-preview",
+        "name": "Google: Lyria 3 Clip Preview",
+        "provider": "Google",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "google/lyria-3-pro-preview",
+        "name": "Google: Lyria 3 Pro Preview",
+        "provider": "Google",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "google/lyria-4",
+        "name": "Google: Lyria 4",
+        "provider": "Google",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "inclusionai/ling-3.0-flash",
+        "name": "inclusionAI: Ling 3.0 Flash",
+        "provider": "Inclusionai",
+        "blended_per_1m": 0.0315
+      },
+      {
+        "id": "nousresearch/hermes-4-405b",
+        "name": "Nous: Hermes 4 405B",
+        "provider": "Nousresearch",
+        "blended_per_1m": 1.5
+      },
+      {
+        "id": "nvidia/nemotron-3-nano-30b-a3b",
+        "name": "NVIDIA: Nemotron 3 Nano 30B A3B",
+        "provider": "NVIDIA",
+        "blended_per_1m": 0.105
+      },
+      {
+        "id": "openrouter/free",
+        "name": "Free Models Router",
+        "provider": "Openrouter",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "scaledown/toolcall-fast:free",
+        "name": "ScaleDown: Toolcall Fast (free)",
+        "provider": "Scaledown",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "~anthropic/claude-fable-latest",
+        "name": "Anthropic: Claude Fable Latest",
+        "provider": "~Anthropic",
+        "blended_per_1m": 16.0
+      },
+      {
+        "id": "~anthropic/claude-haiku-latest",
+        "name": "Anthropic: Claude Haiku Latest",
+        "provider": "~Anthropic",
+        "blended_per_1m": 0.2
+      },
+      {
+        "id": "~anthropic/claude-opus-latest",
+        "name": "Anthropic: Claude Opus Latest",
+        "provider": "~Anthropic",
+        "blended_per_1m": 8.0
+      },
+      {
+        "id": "~anthropic/claude-sonnet-latest",
+        "name": "Anthropic: Claude Sonnet Latest",
+        "provider": "~Anthropic",
+        "blended_per_1m": 4.0
+      },
+      {
+        "id": "~deepseek/deepseek-flash-latest",
+        "name": "DeepSeek: DeepSeek Flash Latest",
+        "provider": "~Deepseek",
+        "blended_per_1m": 0.1405
+      },
+      {
+        "id": "~deepseek/deepseek-flash-latest:tee",
+        "name": "DeepSeek: DeepSeek Flash Latest (TEE)",
+        "provider": "~Deepseek",
+        "blended_per_1m": 0.7625
+      },
+      {
+        "id": "~deepseek/deepseek-pro-latest",
+        "name": "DeepSeek: DeepSeek Pro Latest",
+        "provider": "~Deepseek",
+        "blended_per_1m": 0.99
+      },
+      {
+        "id": "~deepseek/deepseek-v4-flash-latest",
+        "name": "DeepSeek: DeepSeek V4 Flash Latest",
+        "provider": "~Deepseek",
+        "blended_per_1m": 0.09
+      },
+      {
+        "id": "~google/gemini-carbon-latest",
+        "name": "Google: Gemini Carbon Latest",
+        "provider": "~Google",
+        "blended_per_1m": 8.0
+      },
+      {
+        "id": "~google/gemini-flash-latest",
+        "name": "Google: Gemini Flash Latest",
+        "provider": "~Google",
+        "blended_per_1m": 3.0
+      },
+      {
+        "id": "~google/gemini-helium-latest",
+        "name": "Google: Gemini Helium Latest",
+        "provider": "~Google",
+        "blended_per_1m": 3.0
+      },
+      {
+        "id": "~google/gemini-neon-latest",
+        "name": "Google: Gemini Neon Latest",
+        "provider": "~Google",
+        "blended_per_1m": 6.0
+      },
+      {
+        "id": "~google/gemini-pro-latest",
+        "name": "Google: Gemini Pro Latest",
+        "provider": "~Google",
+        "blended_per_1m": 8.0
+      },
+      {
+        "id": "~moonshotai/kimi-latest",
+        "name": "MoonshotAI: Kimi Latest",
+        "provider": "~Moonshotai",
+        "blended_per_1m": 4.119
+      },
+      {
+        "id": "~moonshotai/kimi-latest:tee",
+        "name": "MoonshotAI: Kimi Latest (TEE)",
+        "provider": "~Moonshotai",
+        "blended_per_1m": 3.7625
+      },
+      {
+        "id": "~moonshotai/kimi-pro-latest",
+        "name": "MoonshotAI: Kimi Pro Latest",
+        "provider": "~Moonshotai",
+        "blended_per_1m": 2.4201
+      },
+      {
+        "id": "~moonshotai/kimi-pro-latest:tee",
+        "name": "MoonshotAI: Kimi Pro Latest (TEE)",
+        "provider": "~Moonshotai",
+        "blended_per_1m": 8.0
+      },
+      {
+        "id": "~openai/gpt-astra-latest",
+        "name": "OpenAI: GPT Astra Latest",
+        "provider": "~Openai",
+        "blended_per_1m": 16.0
+      },
+      {
+        "id": "~openai/gpt-luna-latest",
+        "name": "OpenAI: GPT Luna Latest",
+        "provider": "~Openai",
+        "blended_per_1m": 0.2
+      },
+      {
+        "id": "~openai/gpt-mini-latest",
+        "name": "OpenAI: GPT Mini Latest",
+        "provider": "~Openai",
+        "blended_per_1m": 1.6875
+      },
+      {
+        "id": "~openai/gpt-sol-latest",
+        "name": "OpenAI: GPT Sol Latest",
+        "provider": "~Openai",
+        "blended_per_1m": 4.0
+      },
+      {
+        "id": "~openai/gpt-terra-latest",
+        "name": "OpenAI: GPT Terra Latest",
+        "provider": "~Openai",
+        "blended_per_1m": 2.0
+      },
+      {
+        "id": "~recursive/flint-latest:free",
+        "name": "Recursive: Flint Latest (free)",
+        "provider": "~Recursive",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "~x-ai/grok-latest",
+        "name": "xAI: Grok Latest",
+        "provider": "~X Ai",
+        "blended_per_1m": 3.0
+      },
+      {
+        "id": "~z-ai/glm-flash-latest",
+        "name": "Z.ai: GLM Flash Latest",
+        "provider": "~Z Ai",
+        "blended_per_1m": 0.2325
+      },
+      {
+        "id": "~z-ai/glm-flash-latest:tee",
+        "name": "Z.ai: GLM Flash Latest (TEE)",
+        "provider": "~Z Ai",
+        "blended_per_1m": 0.185
+      },
+      {
+        "id": "~z-ai/glm-latest",
+        "name": "Z.ai: GLM Latest",
+        "provider": "~Z Ai",
+        "blended_per_1m": 2.15
+      },
+      {
+        "id": "~z-ai/glm-latest:free",
+        "name": "Z.ai: GLM Latest (free)",
+        "provider": "~Z Ai",
+        "blended_per_1m": 0.0
+      },
+      {
+        "id": "~z-ai/glm-latest:tee",
+        "name": "Z.ai: GLM Latest (TEE)",
+        "provider": "~Z Ai",
+        "blended_per_1m": 2.7875
+      }
+    ],
+    "price_changes": [
+      {
+        "id": "deepseek/deepseek-v4-pro-0813",
+        "name": "DeepSeek: DeepSeek V4 Pro 0813",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.66,
+        "new_input_per_1m": 1.32,
+        "old_output_per_1m": 1.98,
+        "new_output_per_1m": 3.96,
+        "old_blended_per_1m": 0.99,
+        "new_blended_per_1m": 1.98,
+        "blended_pct_change": 100.0,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.034,
+        "new_input_per_1m": 0.3,
+        "old_output_per_1m": 0.46,
+        "new_output_per_1m": 1.2,
+        "old_blended_per_1m": 0.1405,
+        "new_blended_per_1m": 0.525,
+        "blended_pct_change": 273.67,
+        "direction": "increase"
+      },
+      {
+        "id": "moonshotai/kimi-k3.1-pro",
+        "name": "MoonshotAI: Kimi K3.1 Pro",
+        "provider": "Moonshot",
+        "old_input_per_1m": 0.2298,
+        "new_input_per_1m": 1.41,
+        "old_output_per_1m": 8.991,
+        "new_output_per_1m": 7.087,
+        "old_blended_per_1m": 2.4201,
+        "new_blended_per_1m": 2.82925,
+        "blended_pct_change": 16.91,
+        "direction": "increase"
+      },
+      {
+        "id": "openai/gpt-5.6-sol",
+        "name": "OpenAI: GPT-5.6 Sol",
+        "provider": "OpenAI",
+        "old_input_per_1m": 5.0,
+        "new_input_per_1m": 5.5,
+        "old_output_per_1m": 30.0,
+        "new_output_per_1m": 33.0,
+        "old_blended_per_1m": 11.25,
+        "new_blended_per_1m": 12.375,
+        "blended_pct_change": 10.0,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen3-next-80b-a3b-instruct",
+        "name": "Qwen: Qwen3 Next 80B A3B Instruct",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.1,
+        "new_input_per_1m": 0.09,
+        "old_output_per_1m": 1.1,
+        "new_output_per_1m": 1.1,
+        "old_blended_per_1m": 0.35,
+        "new_blended_per_1m": 0.3425,
+        "blended_pct_change": -2.14,
+        "direction": "drop"
+      },
+      {
+        "id": "qwen/qwen3.5-35b-a3b",
+        "name": "Qwen: Qwen3.5-35B-A3B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.065,
+        "new_input_per_1m": 0.15,
+        "old_output_per_1m": 0.75,
+        "new_output_per_1m": 1.0,
+        "old_blended_per_1m": 0.23625,
+        "new_blended_per_1m": 0.3625,
+        "blended_pct_change": 53.44,
+        "direction": "increase"
+      },
+      {
+        "id": "thinkingmachines/inkling-2-mini",
+        "name": "Thinking Machines: Inkling 2 Mini",
+        "provider": "Thinking Machines",
+        "old_input_per_1m": 0.02475,
+        "new_input_per_1m": 0.06,
+        "old_output_per_1m": 0.099,
+        "new_output_per_1m": 0.24,
+        "old_blended_per_1m": 0.043313,
+        "new_blended_per_1m": 0.105,
+        "blended_pct_change": 142.42,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.3-flash",
+        "name": "Z.ai: GLM 5.3 Flash",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.11,
+        "new_input_per_1m": 0.075,
+        "old_output_per_1m": 0.6,
+        "new_output_per_1m": 0.25,
+        "old_blended_per_1m": 0.2325,
+        "new_blended_per_1m": 0.11875,
+        "blended_pct_change": -48.92,
+        "direction": "drop"
+      }
+    ],
+    "stats": {
+      "added_count": 0,
+      "removed_count": 37,
+      "price_drops_count": 2,
+      "price_increases_count": 6
+    }
+  },
+  {
     "date": "2026-12-22",
     "updated_at": "2026-12-22T13:14:15Z",
     "is_baseline": false,

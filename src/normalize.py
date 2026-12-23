@@ -23,6 +23,24 @@ PROVIDER_NAMES: dict[str, str] = {
     "minimax": "MiniMax",
     "z-ai": "Z.ai",
     "moonshotai": "Moonshot",
+    "openrouter": "OpenRouter",
+    "bytedance": "ByteDance",
+    "bytedance-seed": "ByteDance Seed",
+    "ibm-granite": "IBM Granite",
+    "inclusionai": "InclusionAI",
+    "nousresearch": "Nous Research",
+    "particle-ai": "Particle AI",
+    "prism-ml": "Prism ML",
+    "rekaai": "Reka AI",
+    "ricursiveai": "Ricursive AI",
+    "stepfun": "StepFun",
+    "thedrummer": "TheDrummer",
+    "thinkingmachines": "Thinking Machines",
+    "tngtech": "TNG Tech",
+    "nex-agi": "Nex AGI",
+    "kt": "KT",
+    "scaledown": "ScaleDown",
+    "sao10k": "Sao10K",
 }
 
 LITELLM_PROVIDER_PREFIXES: dict[str, tuple[str, ...]] = {
@@ -39,6 +57,7 @@ LITELLM_PROVIDER_PREFIXES: dict[str, tuple[str, ...]] = {
 }
 
 ROUTING_MODIFIERS = (":nitro", ":floor", ":online", ":exacto")
+EXCLUDED_ROUTER_IDS = {"openrouter/auto", "openrouter/free"}
 CODE_MODEL_KEYWORDS = ("coder", "codex", "codestral", "devstral", "-code", "starcoder")
 
 
@@ -243,6 +262,10 @@ def normalize_models(
             continue
         if model_id.endswith(":batch") or any(model_id.endswith(mod) for mod in ROUTING_MODIFIERS):
             continue
+        arch_raw = raw.get("architecture") or {}
+        tokenizer_raw = str(arch_raw.get("tokenizer") or "").strip().lower()
+        if model_id.startswith("~") or model_id in EXCLUDED_ROUTER_IDS or tokenizer_raw == "router":
+            continue
 
         pricing = raw.get("pricing") or {}
         input_per_1m = _per_token_to_per_1m(pricing.get("prompt"))
@@ -251,6 +274,13 @@ def normalize_models(
             continue
         if input_per_1m < 0 or output_per_1m < 0:
             continue
+        if input_per_1m == 0 and output_per_1m == 0:
+            non_token_paid = any(
+                (_to_float(pricing.get(k)) or 0.0) > 0
+                for k in ("request", "image", "audio", "web_search")
+            )
+            if non_token_paid:
+                continue
 
         seen_ids.add(model_id)
         provider_slug = model_id.split("/", 1)[0] if "/" in model_id else "other"
