@@ -1,5 +1,98 @@
 [
   {
+    "date": "2026-12-25",
+    "updated_at": "2026-12-25T13:50:35Z",
+    "is_baseline": false,
+    "added": [],
+    "removed": [],
+    "price_changes": [
+      {
+        "id": "deepseek/deepseek-v4-pro",
+        "name": "DeepSeek: DeepSeek V4 Pro 0423",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.89,
+        "new_input_per_1m": 0.89,
+        "old_output_per_1m": 1.5016,
+        "new_output_per_1m": 1.5069,
+        "old_blended_per_1m": 1.0429,
+        "new_blended_per_1m": 1.044225,
+        "blended_pct_change": 0.13,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4-pro-0813",
+        "name": "DeepSeek: DeepSeek V4 Pro 0813",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.66,
+        "new_input_per_1m": 1.32,
+        "old_output_per_1m": 1.98,
+        "new_output_per_1m": 3.96,
+        "old_blended_per_1m": 0.99,
+        "new_blended_per_1m": 1.98,
+        "blended_pct_change": 100.0,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.02,
+        "new_input_per_1m": 0.013,
+        "old_output_per_1m": 0.1,
+        "new_output_per_1m": 0.21,
+        "old_blended_per_1m": 0.04,
+        "new_blended_per_1m": 0.06225,
+        "blended_pct_change": 55.62,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-4-31b-it",
+        "name": "Google: Gemma 4 31B",
+        "provider": "Google",
+        "old_input_per_1m": 0.2,
+        "new_input_per_1m": 0.069,
+        "old_output_per_1m": 0.4,
+        "new_output_per_1m": 0.115,
+        "old_blended_per_1m": 0.25,
+        "new_blended_per_1m": 0.0805,
+        "blended_pct_change": -67.8,
+        "direction": "drop"
+      },
+      {
+        "id": "moonshotai/kimi-k3:tee",
+        "name": "MoonshotAI: Kimi K3 (TEE)",
+        "provider": "Moonshot",
+        "old_input_per_1m": 1.85,
+        "new_input_per_1m": 2.3,
+        "old_output_per_1m": 9.5,
+        "new_output_per_1m": 12.0,
+        "old_blended_per_1m": 3.7625,
+        "new_blended_per_1m": 4.725,
+        "blended_pct_change": 25.58,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.3",
+        "name": "Z.ai: GLM 5.3",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.0774,
+        "new_input_per_1m": 0.45,
+        "old_output_per_1m": 1.554,
+        "new_output_per_1m": 2.0,
+        "old_blended_per_1m": 0.44655,
+        "new_blended_per_1m": 0.8375,
+        "blended_pct_change": 87.55,
+        "direction": "increase"
+      }
+    ],
+    "stats": {
+      "added_count": 0,
+      "removed_count": 0,
+      "price_drops_count": 1,
+      "price_increases_count": 5
+    }
+  },
+  {
     "date": "2026-12-24",
     "updated_at": "2026-12-24T13:56:18Z",
     "is_baseline": false,
