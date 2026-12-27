@@ -1,5 +1,213 @@
 [
   {
+    "date": "2026-12-27",
+    "updated_at": "2026-12-27T13:21:33Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "id": "deepseek/deepseek-v3.2:tee",
+        "name": "DeepSeek: DeepSeek V3.2 (TEE)",
+        "provider": "DeepSeek",
+        "blended_per_1m": 2.24
+      },
+      {
+        "id": "meta/muse-glimmer-1.5:tee",
+        "name": "Meta: Muse Glimmer 1.5 (TEE)",
+        "provider": "Meta",
+        "blended_per_1m": 0.525
+      },
+      {
+        "id": "mistralai/mistral-nemo:tee",
+        "name": "Mistral: Mistral Nemo (TEE)",
+        "provider": "Mistral",
+        "blended_per_1m": 0.03
+      },
+      {
+        "id": "openai/gpt-oss-120b:tee",
+        "name": "OpenAI: gpt-oss-120b (TEE)",
+        "provider": "OpenAI",
+        "blended_per_1m": 0.215
+      },
+      {
+        "id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+        "name": "Qwen: Qwen3 30B A3B Instruct 2507 (TEE)",
+        "provider": "Qwen",
+        "blended_per_1m": 0.155
+      },
+      {
+        "id": "qwen/qwen3-coder-next:tee",
+        "name": "Qwen: Qwen3 Coder Next (TEE)",
+        "provider": "Qwen",
+        "blended_per_1m": 0.2825
+      },
+      {
+        "id": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+        "name": "Qwen: Qwen3 VL 30B A3B Instruct (TEE)",
+        "provider": "Qwen",
+        "blended_per_1m": 0.29
+      }
+    ],
+    "removed": [
+      {
+        "id": "moonshotai/kimi-k3:tee",
+        "name": "MoonshotAI: Kimi K3 (TEE)",
+        "provider": "Moonshot",
+        "blended_per_1m": 4.725
+      }
+    ],
+    "price_changes": [
+      {
+        "id": "amazon/ergo-1.0:tee",
+        "name": "Amazon Ergo (TEE)",
+        "provider": "Amazon",
+        "old_input_per_1m": 0.85,
+        "new_input_per_1m": 1.6,
+        "old_output_per_1m": 2.65,
+        "new_output_per_1m": 5.05,
+        "old_blended_per_1m": 1.3,
+        "new_blended_per_1m": 2.4625,
+        "blended_pct_change": 89.42,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1017",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.045,
+        "new_input_per_1m": 0.04,
+        "old_output_per_1m": 0.25,
+        "new_output_per_1m": 0.3,
+        "old_blended_per_1m": 0.09625,
+        "new_blended_per_1m": 0.105,
+        "blended_pct_change": 9.09,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1017:tee",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.21,
+        "new_input_per_1m": 0.3,
+        "old_output_per_1m": 1.1,
+        "new_output_per_1m": 1.2,
+        "old_blended_per_1m": 0.4325,
+        "new_blended_per_1m": 0.525,
+        "blended_pct_change": 21.39,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-3-27b-it",
+        "name": "Google: Gemma 3 27B",
+        "provider": "Google",
+        "old_input_per_1m": 0.08,
+        "new_input_per_1m": 0.08,
+        "old_output_per_1m": 0.16,
+        "new_output_per_1m": 0.45,
+        "old_blended_per_1m": 0.1,
+        "new_blended_per_1m": 0.1725,
+        "blended_pct_change": 72.5,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-4-31b-it:tee",
+        "name": "Google: Gemma 4 31B (TEE)",
+        "provider": "Google",
+        "old_input_per_1m": 0.096,
+        "new_input_per_1m": 0.095,
+        "old_output_per_1m": 0.296,
+        "new_output_per_1m": 0.29,
+        "old_blended_per_1m": 0.146,
+        "new_blended_per_1m": 0.14375,
+        "blended_pct_change": -1.54,
+        "direction": "drop"
+      },
+      {
+        "id": "meta/muse-glimmer-1.5",
+        "name": "Meta: Muse Glimmer 1.5",
+        "provider": "Meta",
+        "old_input_per_1m": 0.3,
+        "new_input_per_1m": 0.29,
+        "old_output_per_1m": 1.2,
+        "new_output_per_1m": 1.2,
+        "old_blended_per_1m": 0.525,
+        "new_blended_per_1m": 0.5175,
+        "blended_pct_change": -1.43,
+        "direction": "drop"
+      },
+      {
+        "id": "moonshotai/kimi-k3.1-pro:tee",
+        "name": "MoonshotAI: Kimi K3.1 Pro (TEE)",
+        "provider": "Moonshot",
+        "old_input_per_1m": 4.0,
+        "new_input_per_1m": 2.7,
+        "old_output_per_1m": 20.0,
+        "new_output_per_1m": 13.5,
+        "old_blended_per_1m": 8.0,
+        "new_blended_per_1m": 5.4,
+        "blended_pct_change": -32.5,
+        "direction": "drop"
+      },
+      {
+        "id": "qwen/qwen3.8-27b",
+        "name": "Qwen: Qwen3.8 27B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.06,
+        "new_input_per_1m": 0.04,
+        "old_output_per_1m": 1.96,
+        "new_output_per_1m": 2.3,
+        "old_blended_per_1m": 0.535,
+        "new_blended_per_1m": 0.605,
+        "blended_pct_change": 13.08,
+        "direction": "increase"
+      },
+      {
+        "id": "tencent/hy4.1-flash:tee",
+        "name": "Tencent: Hy4.1 flash (TEE)",
+        "provider": "Tencent",
+        "old_input_per_1m": 0.15,
+        "new_input_per_1m": 0.6,
+        "old_output_per_1m": 0.6,
+        "new_output_per_1m": 2.4,
+        "old_blended_per_1m": 0.2625,
+        "new_blended_per_1m": 1.05,
+        "blended_pct_change": 300.0,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.1",
+        "name": "Z.ai: GLM 5.1",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.966,
+        "new_input_per_1m": 1.95,
+        "old_output_per_1m": 3.036,
+        "new_output_per_1m": 6.2,
+        "old_blended_per_1m": 1.4835,
+        "new_blended_per_1m": 3.0125,
+        "blended_pct_change": 103.07,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.1:tee",
+        "name": "Z.ai: GLM 5.1 (TEE)",
+        "provider": "Z.ai",
+        "old_input_per_1m": 1.25,
+        "new_input_per_1m": 1.95,
+        "old_output_per_1m": 4.0,
+        "new_output_per_1m": 6.2,
+        "old_blended_per_1m": 1.9375,
+        "new_blended_per_1m": 3.0125,
+        "blended_pct_change": 55.48,
+        "direction": "increase"
+      }
+    ],
+    "stats": {
+      "added_count": 7,
+      "removed_count": 1,
+      "price_drops_count": 3,
+      "price_increases_count": 8
+    }
+  },
+  {
     "date": "2026-12-26",
     "updated_at": "2026-12-26T13:08:07Z",
     "is_baseline": false,
