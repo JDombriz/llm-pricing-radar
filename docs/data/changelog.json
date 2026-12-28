@@ -1,5 +1,149 @@
 [
   {
+    "date": "2026-12-28",
+    "updated_at": "2026-12-28T16:43:09Z",
+    "is_baseline": false,
+    "added": [],
+    "removed": [
+      {
+        "id": "google/gemini-2.5-pro-preview",
+        "name": "Google: Gemini 2.5 Pro Preview 06-05",
+        "provider": "Google",
+        "blended_per_1m": 3.4375
+      },
+      {
+        "id": "google/gemini-3-pro-image-preview",
+        "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
+        "provider": "Google",
+        "blended_per_1m": 4.5
+      },
+      {
+        "id": "google/gemini-3.1-flash-image-preview",
+        "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
+        "provider": "Google",
+        "blended_per_1m": 1.125
+      },
+      {
+        "id": "google/gemini-3.1-flash-lite-preview",
+        "name": "Google: Gemini 3.1 Flash Lite Preview",
+        "provider": "Google",
+        "blended_per_1m": 0.5625
+      }
+    ],
+    "price_changes": [
+      {
+        "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+        "name": "Venice: Uncensored",
+        "provider": "Cognitivecomputations",
+        "old_input_per_1m": 0.1,
+        "new_input_per_1m": 0.2,
+        "old_output_per_1m": 0.45,
+        "new_output_per_1m": 0.9,
+        "old_blended_per_1m": 0.1875,
+        "new_blended_per_1m": 0.375,
+        "blended_pct_change": 100.0,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-4-26b-a4b-it",
+        "name": "Google: Gemma 4 26B A4B",
+        "provider": "Google",
+        "old_input_per_1m": 0.05625,
+        "new_input_per_1m": 0.075,
+        "old_output_per_1m": 0.16875,
+        "new_output_per_1m": 0.225,
+        "old_blended_per_1m": 0.084375,
+        "new_blended_per_1m": 0.1125,
+        "blended_pct_change": 33.33,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-4-31b-it",
+        "name": "Google: Gemma 4 31B",
+        "provider": "Google",
+        "old_input_per_1m": 0.069,
+        "new_input_per_1m": 0.08,
+        "old_output_per_1m": 0.116,
+        "new_output_per_1m": 0.133,
+        "old_blended_per_1m": 0.08075,
+        "new_blended_per_1m": 0.09325,
+        "blended_pct_change": 15.48,
+        "direction": "increase"
+      },
+      {
+        "id": "inclusionai/ling-3.1-flash",
+        "name": "inclusionAI: Ling 3.1 Flash",
+        "provider": "InclusionAI",
+        "old_input_per_1m": 0.075,
+        "new_input_per_1m": 0.4,
+        "old_output_per_1m": 0.225,
+        "new_output_per_1m": 1.2,
+        "old_blended_per_1m": 0.1125,
+        "new_blended_per_1m": 0.6,
+        "blended_pct_change": 433.33,
+        "direction": "increase"
+      },
+      {
+        "id": "meta/muse-glimmer-1.5",
+        "name": "Meta: Muse Glimmer 1.5",
+        "provider": "Meta",
+        "old_input_per_1m": 0.29,
+        "new_input_per_1m": 0.3,
+        "old_output_per_1m": 1.2,
+        "new_output_per_1m": 1.2,
+        "old_blended_per_1m": 0.5175,
+        "new_blended_per_1m": 0.525,
+        "blended_pct_change": 1.45,
+        "direction": "increase"
+      },
+      {
+        "id": "minimax/minimax-m3.1-flash",
+        "name": "MiniMax: MiniMax M3.1 Flash",
+        "provider": "MiniMax",
+        "old_input_per_1m": 0.15,
+        "new_input_per_1m": 0.075,
+        "old_output_per_1m": 0.6,
+        "new_output_per_1m": 0.3,
+        "old_blended_per_1m": 0.2625,
+        "new_blended_per_1m": 0.13125,
+        "blended_pct_change": -50.0,
+        "direction": "drop"
+      },
+      {
+        "id": "nvidia/nemotron-3.5-lightning",
+        "name": "NVIDIA: Nemotron 3.5 Lightning",
+        "provider": "NVIDIA",
+        "old_input_per_1m": 0.025,
+        "new_input_per_1m": 0.05,
+        "old_output_per_1m": 0.1,
+        "new_output_per_1m": 0.16,
+        "old_blended_per_1m": 0.04375,
+        "new_blended_per_1m": 0.0775,
+        "blended_pct_change": 77.14,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen3.8-27b",
+        "name": "Qwen: Qwen3.8 27B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.04,
+        "new_input_per_1m": 0.06,
+        "old_output_per_1m": 2.3,
+        "new_output_per_1m": 1.96,
+        "old_blended_per_1m": 0.605,
+        "new_blended_per_1m": 0.535,
+        "blended_pct_change": -11.57,
+        "direction": "drop"
+      }
+    ],
+    "stats": {
+      "added_count": 0,
+      "removed_count": 4,
+      "price_drops_count": 2,
+      "price_increases_count": 6
+    }
+  },
+  {
     "date": "2026-12-27",
     "updated_at": "2026-12-27T13:21:33Z",
     "is_baseline": false,
