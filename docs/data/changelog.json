@@ -1,5 +1,137 @@
 [
   {
+    "date": "2026-12-30",
+    "updated_at": "2026-12-30T14:22:54Z",
+    "is_baseline": false,
+    "added": [],
+    "removed": [],
+    "price_changes": [
+      {
+        "id": "deepseek/deepseek-v4-pro",
+        "name": "DeepSeek: DeepSeek V4 Pro 0423",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.89,
+        "new_input_per_1m": 0.9,
+        "old_output_per_1m": 1.5069,
+        "new_output_per_1m": 1.7,
+        "old_blended_per_1m": 1.044225,
+        "new_blended_per_1m": 1.1,
+        "blended_pct_change": 5.34,
+        "direction": "increase"
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.015,
+        "new_input_per_1m": 0.15,
+        "old_output_per_1m": 0.06,
+        "new_output_per_1m": 0.6,
+        "old_blended_per_1m": 0.02625,
+        "new_blended_per_1m": 0.2625,
+        "blended_pct_change": 900.0,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-4-26b-a4b-it",
+        "name": "Google: Gemma 4 26B A4B",
+        "provider": "Google",
+        "old_input_per_1m": 0.075,
+        "new_input_per_1m": 0.0455,
+        "old_output_per_1m": 0.225,
+        "new_output_per_1m": 0.221,
+        "old_blended_per_1m": 0.1125,
+        "new_blended_per_1m": 0.089375,
+        "blended_pct_change": -20.56,
+        "direction": "drop"
+      },
+      {
+        "id": "google/gemma-4-31b-it",
+        "name": "Google: Gemma 4 31B",
+        "provider": "Google",
+        "old_input_per_1m": 0.083,
+        "new_input_per_1m": 0.061,
+        "old_output_per_1m": 0.139,
+        "new_output_per_1m": 0.103,
+        "old_blended_per_1m": 0.097,
+        "new_blended_per_1m": 0.0715,
+        "blended_pct_change": -26.29,
+        "direction": "drop"
+      },
+      {
+        "id": "qwen/qwen3-30b-a3b-instruct-2507",
+        "name": "Qwen: Qwen3 30B A3B Instruct 2507",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.09,
+        "new_input_per_1m": 0.1,
+        "old_output_per_1m": 0.3,
+        "new_output_per_1m": 0.32,
+        "old_blended_per_1m": 0.1425,
+        "new_blended_per_1m": 0.155,
+        "blended_pct_change": 8.77,
+        "direction": "increase"
+      },
+      {
+        "id": "qwen/qwen4-35b-a3b",
+        "name": "Qwen: Qwen4 35B A3B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.02,
+        "new_input_per_1m": 0.06,
+        "old_output_per_1m": 0.15,
+        "new_output_per_1m": 0.36,
+        "old_blended_per_1m": 0.0525,
+        "new_blended_per_1m": 0.135,
+        "blended_pct_change": 157.14,
+        "direction": "increase"
+      },
+      {
+        "id": "tencent/hy4-flash",
+        "name": "Tencent: Hy4 flash",
+        "provider": "Tencent",
+        "old_input_per_1m": 0.035,
+        "new_input_per_1m": 0.05,
+        "old_output_per_1m": 0.1405,
+        "new_output_per_1m": 0.2,
+        "old_blended_per_1m": 0.061375,
+        "new_blended_per_1m": 0.0875,
+        "blended_pct_change": 42.57,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.2",
+        "name": "Z.ai: GLM 5.2",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.62,
+        "new_input_per_1m": 0.065,
+        "old_output_per_1m": 2.42,
+        "new_output_per_1m": 5.2,
+        "old_blended_per_1m": 1.07,
+        "new_blended_per_1m": 1.34875,
+        "blended_pct_change": 26.05,
+        "direction": "increase"
+      },
+      {
+        "id": "z-ai/glm-5.3",
+        "name": "Z.ai: GLM 5.3",
+        "provider": "Z.ai",
+        "old_input_per_1m": 0.45,
+        "new_input_per_1m": 0.0774,
+        "old_output_per_1m": 2.0,
+        "new_output_per_1m": 1.554,
+        "old_blended_per_1m": 0.8375,
+        "new_blended_per_1m": 0.44655,
+        "blended_pct_change": -46.68,
+        "direction": "drop"
+      }
+    ],
+    "stats": {
+      "added_count": 0,
+      "removed_count": 0,
+      "price_drops_count": 3,
+      "price_increases_count": 6
+    }
+  },
+  {
     "date": "2026-12-29",
     "updated_at": "2026-12-29T15:03:24Z",
     "is_baseline": false,
