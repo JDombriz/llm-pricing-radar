@@ -1,5 +1,98 @@
 [
   {
+    "date": "2026-12-31",
+    "updated_at": "2026-12-31T14:35:25Z",
+    "is_baseline": false,
+    "added": [],
+    "removed": [
+      {
+        "id": "microsoft/phi-4",
+        "name": "Microsoft: Phi 4",
+        "provider": "Microsoft",
+        "blended_per_1m": 0.0875
+      },
+      {
+        "id": "mistralai/codestral-2508",
+        "name": "Mistral: Codestral 2508",
+        "provider": "Mistral",
+        "blended_per_1m": 0.45
+      }
+    ],
+    "price_changes": [
+      {
+        "id": "deepseek/deepseek-v4-pro",
+        "name": "DeepSeek: DeepSeek V4 Pro 0423",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.9,
+        "new_input_per_1m": 1.3,
+        "old_output_per_1m": 1.7,
+        "new_output_per_1m": 2.6,
+        "old_blended_per_1m": 1.1,
+        "new_blended_per_1m": 1.625,
+        "blended_pct_change": 47.73,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-3-4b-it",
+        "name": "Google: Gemma 3 4B",
+        "provider": "Google",
+        "old_input_per_1m": 0.05,
+        "new_input_per_1m": 0.04,
+        "old_output_per_1m": 0.1,
+        "new_output_per_1m": 0.05,
+        "old_blended_per_1m": 0.0625,
+        "new_blended_per_1m": 0.0425,
+        "blended_pct_change": -32.0,
+        "direction": "drop"
+      },
+      {
+        "id": "google/gemma-4-31b-it",
+        "name": "Google: Gemma 4 31B",
+        "provider": "Google",
+        "old_input_per_1m": 0.061,
+        "new_input_per_1m": 0.059,
+        "old_output_per_1m": 0.103,
+        "new_output_per_1m": 0.098,
+        "old_blended_per_1m": 0.0715,
+        "new_blended_per_1m": 0.06875,
+        "blended_pct_change": -3.85,
+        "direction": "drop"
+      },
+      {
+        "id": "qwen/qwen4-35b-a3b",
+        "name": "Qwen: Qwen4 35B A3B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.06,
+        "new_input_per_1m": 0.02,
+        "old_output_per_1m": 0.36,
+        "new_output_per_1m": 0.15,
+        "old_blended_per_1m": 0.135,
+        "new_blended_per_1m": 0.0525,
+        "blended_pct_change": -61.11,
+        "direction": "drop"
+      },
+      {
+        "id": "reflection/beam-1.0-501b-a23b",
+        "name": "Reflection: Beam 1.0 501B A23B",
+        "provider": "Reflection",
+        "old_input_per_1m": 0.125,
+        "new_input_per_1m": 0.26,
+        "old_output_per_1m": 0.4,
+        "new_output_per_1m": 1.0,
+        "old_blended_per_1m": 0.19375,
+        "new_blended_per_1m": 0.445,
+        "blended_pct_change": 129.68,
+        "direction": "increase"
+      }
+    ],
+    "stats": {
+      "added_count": 0,
+      "removed_count": 2,
+      "price_drops_count": 3,
+      "price_increases_count": 2
+    }
+  },
+  {
     "date": "2026-12-30",
     "updated_at": "2026-12-30T14:22:54Z",
     "is_baseline": false,
