@@ -497,9 +497,16 @@ class TestSuiteAssetsInvariants(unittest.TestCase):
             'id="drawer-next"',
             'id="drawer-note"',
             'id="drawer-star-btn"',
+            'id="price-range-min"',
+            'id="price-range-max"',
+            'id="active-filter-chips"',
+            'id="btn-columns-toggle"',
+            'id="columns-popover"',
             ">☀</button>",
         ):
             self.assertIn(token, html, f"Missing token: {token}")
+        self.assertIn("cell-filter-btn", app_js)
+        self.assertIn("hm-lvl-", app_js)
         self.assertNotIn("☀️", html)
         self.assertNotIn("🌙", html)
         self.assertIn('width="144" height="144"', html)

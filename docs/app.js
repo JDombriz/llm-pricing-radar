@@ -48,6 +48,9 @@
 
   const WATCHLIST_KEY = "lpr-watchlist-v1";
   const NOTES_KEY = "lpr-notes-v1";
+  const COLS_KEY = "lpr-cols-v1";
+  const TOGGLEABLE_COLS = ["provider", "tier", "context", "input", "output", "blended", "monthly", "baseline", "caps"];
+  const PRICE_STOPS = [0, 0.05, 0.10, 0.25, 0.50, 1, 2, 3, 5, 10, 20, 40, 80, Infinity];
 
   function loadJsonSet(key) {
     try {
@@ -79,6 +82,9 @@
     tier: "all",
     category: "all",
     caps: new Set(),
+    priceMinIdx: 0,
+    priceMaxIdx: PRICE_STOPS.length - 1,
+    hiddenCols: new Set(Array.from(loadJsonSet(COLS_KEY)).filter((c) => TOGGLEABLE_COLS.includes(c))),
     sortKey: "name",
     sortDir: "asc",
     activePreset: "rag",
@@ -336,6 +342,8 @@
           renderTierChart();
           updateWatchlistBtn();
           updateFiltersToggleBtn();
+          syncPriceRangeUI();
+          renderColumnsPopover();
           renderTable(false);
         }
       });
@@ -522,11 +530,158 @@
     btn.classList.toggle("btn-watch-active", state.onlyWatchlist);
     btn.textContent = `★ ${t("btn_shortlist")} (${state.watchlist.size})`;
   }
+  function isPriceRangeActive() {
+    return state.priceMinIdx > 0 || state.priceMaxIdx < PRICE_STOPS.length - 1;
+  }
+  function fmtStopLabel(val) {
+    if (!Number.isFinite(val)) return isEur() ? "∞" : "$80+";
+    if (val === 0) return isEur() ? "0 €" : "$0";
+    return fmtUsd(val, val < 1 ? 2 : 0);
+  }
+  function syncPriceRangeUI() {
+    const minEl = document.getElementById("price-range-min");
+    const maxEl = document.getElementById("price-range-max");
+    const fill = document.getElementById("price-range-fill");
+    const valEl = document.getElementById("price-range-val");
+    if (!minEl || !maxEl || !fill || !valEl) return;
+    const last = PRICE_STOPS.length - 1;
+    minEl.value = String(state.priceMinIdx);
+    maxEl.value = String(state.priceMaxIdx);
+    minEl.style.zIndex = state.priceMinIdx >= last - 1 ? "4" : "3";
+    maxEl.style.zIndex = state.priceMaxIdx <= 1 ? "4" : "3";
+    const leftPct = (state.priceMinIdx / last) * 100;
+    const rightPct = 100 - (state.priceMaxIdx / last) * 100;
+    fill.style.left = `${leftPct.toFixed(1)}%`;
+    fill.style.right = `${rightPct.toFixed(1)}%`;
+    if (!isPriceRangeActive()) {
+      valEl.textContent = t("price_range_all");
+    } else {
+      const lo = PRICE_STOPS[state.priceMinIdx];
+      const hi = PRICE_STOPS[state.priceMaxIdx];
+      const loTxt = fmtStopLabel(lo);
+      const hiTxt = Number.isFinite(hi) ? fmtStopLabel(hi) : `${fmtUsd(80, 0)}+`;
+      valEl.textContent = `${loTxt} – ${hiTxt}`;
+    }
+  }
+  function providerIconHtml(provider) {
+    const p = String(provider || "").toLowerCase();
+    const map = [
+      ["openai", "#10A37F", '<circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/>'],
+      ["anthropic", "#D97757", '<path d="M5 12L8 4l3 8M6.1 9.5h3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'],
+      ["google", "#3B82F6", '<path d="M8 2.5l1.6 3.9 3.9 1.6-3.9 1.6L8 13.5 6.4 9.6 2.5 8l3.9-1.6z" fill="currentColor"/>'],
+      ["meta", "#0866FF", '<path d="M2.5 9.5c0-2.5 1.3-4.2 2.7-4.2 1.5 0 2.3 1.7 2.8 2.7.5-1 1.3-2.7 2.8-2.7 1.4 0 2.7 1.7 2.7 4.2 0 1.6-.9 2.3-1.9 2.3-1.2 0-2-1.1-3.6-3.6-1.6 2.5-2.4 3.6-3.6 3.6-1 0-1.9-.7-1.9-2.3z" fill="none" stroke="currentColor" stroke-width="1.5"/>'],
+      ["mistral", "#F97316", '<path d="M3 4h2v2h6V4h2v8h-2V9H9v3H7V9H5v3H3z" fill="currentColor"/>'],
+      ["deepseek", "#4F46E5", '<path d="M3 10.5c1.5-4 5-6 9.5-5.5-1 2-2.2 3.2-3.8 4 1.6.4 2.5 1.3 3 2.5-2.5.4-5.5-.1-8.7-1z" fill="currentColor"/>'],
+      ["xai", "#1E293B", '<path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
+      ["qwen", "#7C3AED", '<polygon points="8,2.5 13,5.5 13,10.5 8,13.5 3,10.5 3,5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>'],
+      ["amazon", "#EA580C", '<path d="M3 10.5c3 2 7 2 10 0M11.5 9l1.8 1.5-1.5 1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'],
+      ["microsoft", "#0EA5E9", '<rect x="3" y="3" width="4.2" height="4.2" fill="currentColor"/><rect x="8.8" y="3" width="4.2" height="4.2" fill="currentColor"/><rect x="3" y="8.8" width="4.2" height="4.2" fill="currentColor"/><rect x="8.8" y="8.8" width="4.2" height="4.2" fill="currentColor"/>'],
+      ["cohere", "#14B8A6", '<circle cx="6.5" cy="8" r="3" fill="currentColor"/><circle cx="11" cy="8" r="2" fill="currentColor" opacity="0.65"/>'],
+      ["perplexity", "#0D9488", '<path d="M8 2.5v11M3.5 5.5l9 5M12.5 5.5l-9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'],
+      ["nvidia", "#65A30D", '<path d="M2.5 8c1.6-2.8 3.6-4.2 5.5-4.2s3.9 1.4 5.5 4.2c-1.6 2.8-3.6 4.2-5.5 4.2S4.1 10.8 2.5 8z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/>'],
+      ["hugging", "#CA8A04", '<circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.3" cy="6.8" r="0.9" fill="currentColor"/><circle cx="9.7" cy="6.8" r="0.9" fill="currentColor"/><path d="M5.8 9.6c1.2 1.2 3.2 1.2 4.4 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>'],
+      ["bytedance", "#0284C7", '<path d="M4 5v6M6.7 3.5v9M9.3 6v4M12 4.5v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'],
+      ["minimax", "#E11D48", '<path d="M3 11V5l2.5 4L8 5l2.5 4L13 5v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>'],
+      ["z.ai", "#475569", '<path d="M4 4.5h8L4 11.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'],
+    ];
+    for (const [needle, bg, pathSvg] of map) {
+      if (p.includes(needle)) {
+        return `<span class="prov-icon" style="background:${bg}" aria-hidden="true"><svg viewBox="0 0 16 16">${pathSvg}</svg></span>`;
+      }
+    }
+    const initials = String(provider || "?").replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "?";
+    const palette = ["#11425D", "#0F766E", "#4338CA", "#9A3412", "#475569", "#0E7490"];
+    let h = 0;
+    for (let i = 0; i < p.length; i++) h = (h * 31 + p.charCodeAt(i)) >>> 0;
+    return `<span class="prov-icon" style="background:${palette[h % palette.length]}" aria-hidden="true">${escapeHtml(initials)}</span>`;
+  }
+  function computeColumnStats(rows) {
+    const keys = ["context_length", "input_per_1m", "output_per_1m", "blended_per_1m", "monthly_cost"];
+    const stats = {};
+    for (const k of keys) {
+      let min = Infinity;
+      let max = -Infinity;
+      let count = 0;
+      for (const r of rows) {
+        if (k === "monthly_cost" && (r.task_category === "image" || r.task_category === "audio_video")) continue;
+        const v = Number(r[k]);
+        if (!Number.isFinite(v) || v <= 0) continue;
+        if (v < min) min = v;
+        if (v > max) max = v;
+        count++;
+      }
+      stats[k] = { min: count ? min : 0, max: count ? max : 0, hasVariance: count > 1 && (max - min) > 1e-9 };
+    }
+    return stats;
+  }
+  function heatLevel(val, stat) {
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return "empty";
+    const v = Number(val);
+    if (!stat || !stat.hasVariance || v <= 0) return 0;
+    const lo = Math.log10(1 + stat.min);
+    const hi = Math.log10(1 + stat.max);
+    const ratio = (Math.log10(1 + v) - lo) / Math.max(1e-9, hi - lo);
+    return Math.max(1, Math.min(5, 1 + Math.floor(Math.max(0, Math.min(0.9999, ratio)) * 5)));
+  }
+  function applyColumnVisibility() {
+    const tbl = document.getElementById("models-table");
+    if (!tbl) return;
+    for (const col of TOGGLEABLE_COLS) {
+      tbl.classList.toggle(`hide-col-${col}`, state.hiddenCols.has(col));
+    }
+  }
+  function renderColumnsPopover() {
+    const pop = document.getElementById("columns-popover");
+    if (!pop) return;
+    const labels = {
+      provider: t("col_provider"),
+      tier: t("col_tier"),
+      context: t("col_context"),
+      input: t("col_input"),
+      output: t("col_output"),
+      blended: t("col_blended"),
+      monthly: t("col_monthly"),
+      baseline: t("col_baseline"),
+      caps: t("col_caps"),
+    };
+    const rows = TOGGLEABLE_COLS.map((c) => {
+      const checked = !state.hiddenCols.has(c) ? " checked" : "";
+      return `<label class="col-toggle-row"><input type="checkbox" data-col-toggle="${c}"${checked}><span>${escapeHtml(labels[c] || c)}</span></label>`;
+    }).join("");
+    pop.innerHTML = `<div class="columns-popover-title">${escapeHtml(t("cols_title"))}</div>${rows}<button type="button" class="columns-reset-btn" data-col-reset="1">${escapeHtml(t("cols_reset"))}</button>`;
+  }
+  function renderActiveFilterChips() {
+    const wrap = document.getElementById("active-filter-chips");
+    if (!wrap) return;
+    const chips = [];
+    if (state.onlyWatchlist) chips.push({ k: "watchlist", val: "", lbl: `★ ${t("chip_watchlist")}` });
+    if (state.category !== "all") chips.push({ k: "category", val: "", lbl: `${t("chip_category")}: ${categoryLabel(state.category)}` });
+    if (state.provider) chips.push({ k: "provider", val: "", lbl: `${t("chip_provider")}: ${state.provider}` });
+    if (state.tier !== "all") chips.push({ k: "tier", val: "", lbl: `${t("chip_tier")}: ${tierLabel(state.tier)}` });
+    if (isPriceRangeActive()) {
+      const hi = PRICE_STOPS[state.priceMaxIdx];
+      const hiTxt = Number.isFinite(hi) ? fmtStopLabel(hi) : `${fmtUsd(80, 0)}+`;
+      chips.push({ k: "price", val: "", lbl: `${t("chip_price")}: ${fmtStopLabel(PRICE_STOPS[state.priceMinIdx])}–${hiTxt}` });
+    }
+    const capMap = {
+      supports_vision: t("cap_vision"),
+      supports_tools: t("cap_tools"),
+      supports_reasoning: t("cap_reasoning"),
+      supports_prompt_caching: t("cap_caching"),
+      supports_batch: t("cap_batch"),
+    };
+    for (const c of state.caps) chips.push({ k: "cap", val: c, lbl: capMap[c] || c });
+    if (state.search.trim()) chips.push({ k: "search", val: "", lbl: `${t("chip_search")}: “${state.search.trim()}”` });
+    wrap.innerHTML = chips.map((ch) =>
+      `<button type="button" class="filter-chip" data-chip-clear="${ch.k}" data-chip-val="${escapeHtml(ch.val)}">${escapeHtml(ch.lbl)} <span aria-hidden="true">×</span></button>`
+    ).join("");
+  }
+
   function updateFiltersToggleBtn() {
     const btn = document.getElementById("btn-toggle-filters");
     const panel = document.getElementById("filters-secondary");
     if (!btn || !panel) return;
-    const activeCount = (state.tier !== "all" ? 1 : 0) + state.caps.size;
+    const activeCount = (state.tier !== "all" ? 1 : 0) + state.caps.size + (isPriceRangeActive() ? 1 : 0);
     panel.classList.toggle("open", state.filtersOpen);
     btn.setAttribute("aria-expanded", String(state.filtersOpen));
     btn.textContent = `${t("btn_filters")}${activeCount > 0 ? ` (${activeCount})` : ""} ${state.filtersOpen ? "▴" : "▾"}`;
@@ -606,6 +761,9 @@
 
   function getFilteredModels() {
     const q = state.search.trim().toLowerCase();
+    const minP = PRICE_STOPS[state.priceMinIdx];
+    const maxP = PRICE_STOPS[state.priceMaxIdx];
+    const checkPrice = isPriceRangeActive();
     return state.latest.models.filter((m) => {
       if (state.onlyWatchlist && !state.watchlist.has(m.id)) return false;
       if (q && !m.name.toLowerCase().includes(q) && !m.id.toLowerCase().includes(q) && !m.provider.toLowerCase().includes(q)) {
@@ -615,6 +773,10 @@
       if (state.tier !== "all" && m.tier !== state.tier) return false;
       if (state.category !== "all" && (m.task_category || "text") !== state.category) return false;
       if (state.compatOnly && !isCompatibleWithPreset(m, state.activePreset)) return false;
+      if (checkPrice) {
+        const bp = Number(m.blended_per_1m || 0);
+        if (bp < minP || bp > maxP) return false;
+      }
       for (const cap of state.caps) {
         if (!m[cap]) return false;
       }
@@ -779,7 +941,7 @@
   }
 
   function buildRowHtml(m, options = {}) {
-    const { isPinnedCheapest = false, isBaseline = false } = options;
+    const { isPinnedCheapest = false, isBaseline = false, stats = null } = options;
     const isMediaModel = m.task_category === "image" || m.task_category === "audio_video";
     const tierBadgeClass =
       m.tier === "free" ? "badge-green" :
@@ -799,12 +961,20 @@
       }
     }
 
-    const caps = [];
-    if (m.supports_vision) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_vision"))}' aria-label='${escapeHtml(t("cap_vision"))}'>👁</span>`);
-    if (m.supports_tools) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_tools"))}' aria-label='${escapeHtml(t("cap_tools"))}'>🔧</span>`);
-    if (m.supports_reasoning) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_reasoning"))}' aria-label='${escapeHtml(t("cap_reasoning"))}'>🧠</span>`);
-    if (m.supports_prompt_caching) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_caching"))}' aria-label='${escapeHtml(t("cap_caching"))}'>⚡</span>`);
-    if (m.supports_batch) caps.push(`<span class='cap-tag' data-tip='${escapeHtml(t("cap_batch"))}' aria-label='${escapeHtml(t("cap_batch"))}'>📦</span>`);
+    const capDefs = [
+      ["supports_vision", "cap_vision", "👁"],
+      ["supports_tools", "cap_tools", "🔧"],
+      ["supports_reasoning", "cap_reasoning", "🧠"],
+      ["supports_prompt_caching", "cap_caching", "⚡"],
+      ["supports_batch", "cap_batch", "📦"],
+    ];
+    const caps = capDefs
+      .filter(([key]) => Boolean(m[key]))
+      .map(([key, labelKey, icon]) => {
+        const activeCls = state.caps.has(key) ? " cell-filter-active" : "";
+        const lbl = escapeHtml(t(labelKey));
+        return `<button type="button" class="cap-tag cell-filter-btn${activeCls}" data-filter-type="cap" data-filter-val="${key}" data-tip="${lbl} · ${escapeHtml(t("click_to_filter"))}" aria-label="${lbl}">${icon}</button>`;
+      });
 
     const rowClass = isPinnedCheapest
       ? ' class="cheapest-row"'
@@ -819,6 +989,13 @@
     const ctxPct = m.context_length
       ? Math.max(8, Math.min(100, Math.round((Math.log10(Math.max(4096, m.context_length)) - 3.6) / 2.7 * 100)))
       : 0;
+
+    const ctxLvl = heatLevel(m.context_length, stats?.context_length);
+    const inLvl = heatLevel(m.input_per_1m, stats?.input_per_1m);
+    const outLvl = heatLevel(m.output_per_1m, stats?.output_per_1m);
+    const blendLvl = heatLevel(m.blended_per_1m, stats?.blended_per_1m);
+    const moLvl = isMediaModel ? "empty" : heatLevel(m.monthly_cost, stats?.monthly_cost);
+    const hmCls = (lvl) => (lvl === "empty" ? "hm-pill hm-empty" : `hm-pill hm-lvl-${lvl}`);
 
     const deprAlert = getCrossDeprAlert(m);
     let deprTag = "";
@@ -837,18 +1014,22 @@
       statusDot = `<span class="cross-status-dot ${scls}" title="${escapeHtml(provStatus.name + ": " + (provStatus.status_description || provStatus.status))}"></span>`;
     }
 
+    const provActiveCls = state.provider === m.provider ? " cell-filter-active" : "";
+    const tierActiveCls = state.tier === m.tier ? " cell-filter-active" : "";
+    const filterTip = escapeHtml(t("click_to_filter"));
+
     return `
       <tr${rowClass} data-model-id="${escapeHtml(m.id)}" tabindex="0">
-        <td class="model-name-cell" title="${escapeHtml(m.id)}"><button type="button" class="row-star-btn${state.watchlist.has(m.id) ? " is-starred" : ""}" data-star-id="${escapeHtml(m.id)}" aria-label="Toggle shortlist">${state.watchlist.has(m.id) ? "★" : "☆"}</button>${escapeHtml(m.name)}${pinnedTag}${deprTag}${statusDot}${(state.notes[m.id] || "").trim() ? '<span class="row-note-dot" title="Has personal note">✎</span>' : ""}</td>
-        <td>${escapeHtml(m.provider)}</td>
-        <td><span class="badge ${tierBadgeClass}">${escapeHtml(tierLabel(m.tier))}</span></td>
-        <td class="num"><span class="ctx-cell"><span>${fmtCtx(m.context_length)}</span><span class="ctx-bar-track" aria-hidden="true"><span class="ctx-bar-fill" style="width:${ctxPct}%"></span></span></span></td>
-        <td class="num">${fmtUsd(m.input_per_1m, 3)}</td>
-        <td class="num">${fmtUsd(m.output_per_1m, 3)}</td>
-        <td class="num"><strong>${fmtUsd(m.blended_per_1m, 3)}</strong></td>
-        <td class="num col-sim-highlight"><strong>${isMediaModel ? "—" : fmtMonthly(m.monthly_cost)}</strong></td>
-        <td class="num col-sim-highlight">${deltaHtml}</td>
-        <td class="caps-cell"><div class="cap-tags">${caps.join("")}</div></td>
+        <td data-col="model" class="model-name-cell" title="${escapeHtml(m.id)}"><button type="button" class="row-star-btn${state.watchlist.has(m.id) ? " is-starred" : ""}" data-star-id="${escapeHtml(m.id)}" aria-label="Toggle shortlist">${state.watchlist.has(m.id) ? "★" : "☆"}</button>${escapeHtml(m.name)}${pinnedTag}${deprTag}${statusDot}${(state.notes[m.id] || "").trim() ? '<span class="row-note-dot" title="Has personal note">✎</span>' : ""}</td>
+        <td data-col="provider"><button type="button" class="cell-filter-btn${provActiveCls}" data-filter-type="provider" data-filter-val="${escapeHtml(m.provider)}" title="${filterTip}">${providerIconHtml(m.provider)}<span>${escapeHtml(m.provider)}</span></button></td>
+        <td data-col="tier"><button type="button" class="cell-filter-btn${tierActiveCls}" data-filter-type="tier" data-filter-val="${escapeHtml(m.tier)}" title="${filterTip}"><span class="badge ${tierBadgeClass}">${escapeHtml(tierLabel(m.tier))}</span></button></td>
+        <td data-col="context" class="num"><span class="${hmCls(ctxLvl)} hm-ctx"><span>${fmtCtx(m.context_length)}</span><span class="ctx-bar-track" aria-hidden="true"><span class="ctx-bar-fill" style="width:${ctxPct}%"></span></span></span></td>
+        <td data-col="input" class="num"><span class="${hmCls(inLvl)}">${fmtUsd(m.input_per_1m, 3)}</span></td>
+        <td data-col="output" class="num"><span class="${hmCls(outLvl)}">${fmtUsd(m.output_per_1m, 3)}</span></td>
+        <td data-col="blended" class="num"><span class="${hmCls(blendLvl)}"><strong>${fmtUsd(m.blended_per_1m, 3)}</strong></span></td>
+        <td data-col="monthly" class="num col-sim-highlight"><span class="${hmCls(moLvl)}"><strong>${isMediaModel ? "—" : fmtMonthly(m.monthly_cost)}</strong></span></td>
+        <td data-col="baseline" class="num col-sim-highlight">${deltaHtml}</td>
+        <td data-col="caps" class="caps-cell"><div class="caps-cell-inner"><div class="cap-tags">${caps.join("")}</div><span class="row-arrow" aria-hidden="true">→</span></div></td>
       </tr>
     `;
   }
@@ -898,9 +1079,11 @@
     document.getElementById("results-count").textContent = t("models_count", { n: fmtNum(rows.length, 0) });
     updateWatchlistBtn();
     updateFiltersToggleBtn();
+    renderActiveFilterChips();
+    applyColumnVisibility();
 
     const hasFilters = Boolean(
-      state.onlyWatchlist || state.search.trim() || state.provider || state.tier !== "all" || state.category !== "all" || state.caps.size > 0
+      state.onlyWatchlist || state.search.trim() || state.provider || state.tier !== "all" || state.category !== "all" || state.caps.size > 0 || isPriceRangeActive()
     );
     const clearBtn = document.getElementById("clear-filters-btn");
     if (clearBtn) clearBtn.hidden = !hasFilters;
@@ -919,16 +1102,17 @@
         </tr>
       `;
     } else {
+      const colStats = computeColumnStats(rows);
       let pinnedHtml = "";
       const pinnedIds = new Set();
       if (!mediaMode) {
         if (baselineModel) {
           const pinnedBaseline = { ...baselineModel, monthly_cost: baselineCost, vs_baseline: 0 };
-          pinnedHtml += buildRowHtml(pinnedBaseline, { isBaseline: true });
+          pinnedHtml += buildRowHtml(pinnedBaseline, { isBaseline: true, stats: colStats });
           pinnedIds.add(baselineModel.id);
         }
         if (state.cheapestPaidModel && !pinnedIds.has(state.cheapestPaidModel.id)) {
-          pinnedHtml += buildRowHtml(state.cheapestPaidModel, { isPinnedCheapest: true });
+          pinnedHtml += buildRowHtml(state.cheapestPaidModel, { isPinnedCheapest: true, stats: colStats });
           pinnedIds.add(state.cheapestPaidModel.id);
         }
       }
@@ -937,7 +1121,7 @@
       tbody.innerHTML =
         pinnedHtml +
         bodyRows
-          .map((m) => buildRowHtml(m, {}))
+          .map((m) => buildRowHtml(m, { stats: colStats }))
           .join("");
     }
 
@@ -1298,12 +1482,15 @@
       state.tier = "all";
       state.category = "all";
       state.caps.clear();
+      state.priceMinIdx = 0;
+      state.priceMaxIdx = PRICE_STOPS.length - 1;
       state.onlyWatchlist = false;
       document.getElementById("search-input").value = "";
       document.getElementById("provider-filter").value = "";
       document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
       document.querySelectorAll(".tier-btn").forEach((b) => b.classList.toggle("active", b.dataset.tier === "all"));
       document.querySelectorAll(".cap-btn").forEach((b) => b.classList.remove("active"));
+      syncPriceRangeUI();
       updateWatchlistBtn();
       updateFiltersToggleBtn();
       populateBaselineOptions();
@@ -1312,10 +1499,92 @@
 
     document.getElementById("clear-filters-btn").addEventListener("click", resetFilters);
 
+    const priceMinEl = document.getElementById("price-range-min");
+    const priceMaxEl = document.getElementById("price-range-max");
+    if (priceMinEl && priceMaxEl) {
+      priceMinEl.addEventListener("input", () => {
+        const v = Number(priceMinEl.value);
+        state.priceMinIdx = Math.min(v, state.priceMaxIdx);
+        syncPriceRangeUI();
+        renderTable(false);
+      });
+      priceMaxEl.addEventListener("input", () => {
+        const v = Number(priceMaxEl.value);
+        state.priceMaxIdx = Math.max(v, state.priceMinIdx);
+        syncPriceRangeUI();
+        renderTable(false);
+      });
+    }
+
+    const activeChipsEl = document.getElementById("active-filter-chips");
+    if (activeChipsEl) {
+      activeChipsEl.addEventListener("click", (e) => {
+        const chip = e.target.closest(".filter-chip[data-chip-clear]");
+        if (!chip) return;
+        const kind = chip.dataset.chipClear;
+        const val = chip.dataset.chipVal || "";
+        if (kind === "watchlist") state.onlyWatchlist = false;
+        else if (kind === "category") {
+          state.category = "all";
+          document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
+          populateBaselineOptions();
+        } else if (kind === "provider") {
+          state.provider = "";
+          document.getElementById("provider-filter").value = "";
+        } else if (kind === "tier") {
+          state.tier = "all";
+          document.querySelectorAll(".tier-btn").forEach((b) => b.classList.toggle("active", b.dataset.tier === "all"));
+        } else if (kind === "price") {
+          state.priceMinIdx = 0;
+          state.priceMaxIdx = PRICE_STOPS.length - 1;
+          syncPriceRangeUI();
+        } else if (kind === "cap" && val) {
+          state.caps.delete(val);
+          document.querySelectorAll(`.cap-btn[data-cap="${val}"]`).forEach((b) => b.classList.remove("active"));
+        } else if (kind === "search") {
+          state.search = "";
+          document.getElementById("search-input").value = "";
+        }
+        renderTable(false);
+      });
+    }
+
+    const colsBtn = document.getElementById("btn-columns-toggle");
+    const colsPop = document.getElementById("columns-popover");
+    if (colsBtn && colsPop) {
+      colsBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !colsPop.hidden;
+        colsPop.hidden = open;
+        colsBtn.setAttribute("aria-expanded", String(!open));
+      });
+      colsPop.addEventListener("change", (e) => {
+        const cb = e.target.closest("input[data-col-toggle]");
+        if (!cb) return;
+        const col = cb.dataset.colToggle;
+        if (cb.checked) state.hiddenCols.delete(col);
+        else state.hiddenCols.add(col);
+        saveJsonSet(COLS_KEY, state.hiddenCols);
+        applyColumnVisibility();
+      });
+      colsPop.addEventListener("click", (e) => {
+        if (e.target.closest("[data-col-reset]")) {
+          state.hiddenCols.clear();
+          saveJsonSet(COLS_KEY, state.hiddenCols);
+          renderColumnsPopover();
+          applyColumnVisibility();
+        }
+      });
+    }
+
     document.addEventListener("click", (e) => {
       const dd = document.getElementById("data-dropdown");
       if (dd && dd.open && !dd.contains(e.target)) {
         dd.open = false;
+      }
+      if (colsPop && !colsPop.hidden && colsBtn && !colsPop.contains(e.target) && !colsBtn.contains(e.target)) {
+        colsPop.hidden = true;
+        colsBtn.setAttribute("aria-expanded", "false");
       }
     });
 
@@ -1338,6 +1607,25 @@
       if (starBtn) {
         e.stopPropagation();
         toggleWatchlist(starBtn.dataset.starId);
+        return;
+      }
+      const filterBtn = e.target.closest(".cell-filter-btn[data-filter-type]");
+      if (filterBtn) {
+        e.stopPropagation();
+        const fType = filterBtn.dataset.filterType;
+        const fVal = filterBtn.dataset.filterVal || "";
+        if (fType === "provider") {
+          state.provider = state.provider === fVal ? "" : fVal;
+          document.getElementById("provider-filter").value = state.provider;
+        } else if (fType === "tier") {
+          state.tier = state.tier === fVal ? "all" : fVal;
+          document.querySelectorAll(".tier-btn").forEach((b) => b.classList.toggle("active", b.dataset.tier === state.tier));
+        } else if (fType === "cap" && fVal) {
+          if (state.caps.has(fVal)) state.caps.delete(fVal);
+          else state.caps.add(fVal);
+          document.querySelectorAll(`.cap-btn[data-cap="${fVal}"]`).forEach((b) => b.classList.toggle("active", state.caps.has(fVal)));
+        }
+        renderTable(false);
         return;
       }
       if (e.target.closest(".empty-clear-btn")) {
@@ -1453,7 +1741,16 @@
     document.addEventListener("keydown", (e) => {
       const tag = document.activeElement ? document.activeElement.tagName : "";
       const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-      if (e.key === "Escape") { closeWl(); return; }
+      if (e.key === "Escape") {
+        closeWl();
+        const colsPop = document.getElementById("columns-popover");
+        if (colsPop && !colsPop.hidden) {
+          colsPop.hidden = true;
+          const colsBtn = document.getElementById("btn-columns-toggle");
+          if (colsBtn) colsBtn.setAttribute("aria-expanded", "false");
+        }
+        return;
+      }
       if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
       if (!modal.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
         e.preventDefault();
@@ -1605,6 +1902,9 @@
     renderChangelog();
     renderTierChart();
     bindEvents();
+    syncPriceRangeUI();
+    renderColumnsPopover();
+    applyColumnVisibility();
     renderTable(false);
     loadCrossRadarData();
   }

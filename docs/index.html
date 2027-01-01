@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=37">
+  <link rel="stylesheet" href="styles.css?v=38">
 </head>
 <body>
   <div id="read-progress-bar" aria-hidden="true"><div id="read-progress-fill"></div></div>
@@ -52,7 +52,7 @@
         <div>
           <div class="brand-title-row">
             <h1>LLM Pricing Radar</h1>
-            <span id="app-version" class="version-pill mono" title="App version">v1.2.1</span>
+            <span id="app-version" class="version-pill mono" title="App version">v1.3.0</span>
             <span id="last-updated-badge" class="status-pill">
               <span class="live-dot" aria-hidden="true"></span>
               <span class="status-text">Loading...</span>
@@ -233,6 +233,18 @@
           <select id="provider-filter" aria-label="Filter by provider">
             <option value="" data-i18n="all_providers">All Providers</option>
           </select>
+          <div id="price-range-control" class="dual-range-control" role="group" aria-label="Blended price range">
+            <div class="dual-range-head">
+              <strong data-i18n="price_range_lbl">Blended / 1M</strong>
+              <span id="price-range-val" class="mono">All</span>
+            </div>
+            <div class="dual-range-track">
+              <div class="dual-range-rail" aria-hidden="true"></div>
+              <div id="price-range-fill" class="dual-range-fill" aria-hidden="true"></div>
+              <input id="price-range-min" type="range" min="0" max="13" step="1" value="0" aria-label="Minimum blended price per 1M">
+              <input id="price-range-max" type="range" min="0" max="13" step="1" value="13" aria-label="Maximum blended price per 1M">
+            </div>
+          </div>
         </div>
 
         <div class="toolbar-row toolbar-cats toolbar-cats-row">
@@ -247,8 +259,6 @@
             <button id="btn-watchlist-filter" type="button" class="btn btn-secondary btn-sm">★ Shortlist (0)</button>
             <button id="btn-export-watchlist" type="button" class="btn btn-ghost btn-sm" data-i18n="btn_export_shortlist">Export (MD)</button>
             <button id="btn-toggle-filters" type="button" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="filters-secondary">Filters ▾</button>
-            <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm" hidden data-i18n="clear_filters">Clear filters</button>
-            <span id="results-count" class="results-count mono">0 models</span>
           </div>
         </div>
 
@@ -269,49 +279,63 @@
             <button type="button" class="pill cap-btn" data-cap="supports_batch"><span aria-hidden="true">📦</span> <span data-i18n="cap_batch">Batch</span></button>
           </div>
         </div>
+
+        <div id="table-subbar" class="table-subbar">
+          <div class="table-subbar-left">
+            <span id="results-count" class="results-count mono">0 models</span>
+            <div id="active-filter-chips" class="active-filter-chips" aria-live="polite"></div>
+            <button id="clear-filters-btn" type="button" class="btn btn-ghost btn-sm" hidden data-i18n="clear_filters">Clear filters</button>
+          </div>
+          <div class="table-subbar-right">
+            <div class="columns-menu-wrap">
+              <button id="btn-columns-toggle" type="button" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="columns-popover" data-i18n="btn_columns">Columns ▾</button>
+              <div id="columns-popover" class="columns-popover" hidden role="region" aria-label="Visible columns"></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="table-scroll">
         <table id="models-table">
           <colgroup>
-            <col style="width: 21%">
-            <col style="width: 9%">
-            <col style="width: 8%">
-            <col style="width: 7%">
-            <col style="width: 8%">
-            <col style="width: 8%">
-            <col style="width: 9%">
-            <col style="width: 9%">
-            <col style="width: 9%">
-            <col style="width: 12%">
+            <col data-col="model" style="width: 21%">
+            <col data-col="provider" style="width: 10%">
+            <col data-col="tier" style="width: 8%">
+            <col data-col="context" style="width: 7%">
+            <col data-col="input" style="width: 8%">
+            <col data-col="output" style="width: 8%">
+            <col data-col="blended" style="width: 9%">
+            <col data-col="monthly" style="width: 9%">
+            <col data-col="baseline" style="width: 8%">
+            <col data-col="caps" style="width: 12%">
           </colgroup>
           <thead>
             <tr>
-              <th data-sort="name" class="sortable sort-asc" data-i18n="col_model">Model</th>
-              <th data-sort="provider" class="sortable" data-i18n="col_provider">Provider</th>
-              <th data-sort="tier" class="sortable" data-i18n="col_tier">Tier</th>
-              <th data-sort="context_length" class="sortable num" data-i18n="col_context">Context</th>
-              <th data-sort="input_per_1m" class="sortable num">
+              <th data-col="model" data-sort="name" class="sortable sort-asc" data-i18n="col_model">Model</th>
+              <th data-col="provider" data-sort="provider" class="sortable" data-i18n="col_provider">Provider</th>
+              <th data-col="tier" data-sort="tier" class="sortable" data-i18n="col_tier">Tier</th>
+              <th data-col="context" data-sort="context_length" class="sortable num" data-i18n="col_context">Context</th>
+              <th data-col="input" data-sort="input_per_1m" class="sortable num">
                 <span class="th-with-tip">
                   <span data-i18n="col_input">Input / 1M</span>
                   <button type="button" class="help-tip" data-i18n-tip="tip_input" data-tip="Price per 1 million input tokens sent to the model (prompts, context, documents)." aria-label="Input price help">?</button>
                 </span>
               </th>
-              <th data-sort="output_per_1m" class="sortable num">
+              <th data-col="output" data-sort="output_per_1m" class="sortable num">
                 <span class="th-with-tip">
                   <span data-i18n="col_output">Output / 1M</span>
                   <button type="button" class="help-tip" data-i18n-tip="tip_output" data-tip="Price per 1 million output tokens generated by the model in its replies." aria-label="Output price help">?</button>
                 </span>
               </th>
-              <th data-sort="blended_per_1m" class="sortable num">
+              <th data-col="blended" data-sort="blended_per_1m" class="sortable num">
                 <span class="th-with-tip">
                   <span data-i18n="col_blended">Blended / 1M</span>
                   <button type="button" class="help-tip" data-i18n-tip="tip_blended" data-tip="Weighted average price assuming 75% input tokens and 25% output tokens." aria-label="Blended price help">?</button>
                 </span>
               </th>
-              <th data-sort="monthly_cost" class="sortable num col-sim-highlight" data-i18n="col_monthly">Est. / Month</th>
-              <th data-sort="vs_baseline" class="sortable num col-sim-highlight" data-i18n="col_baseline">vs. Baseline</th>
-              <th data-i18n="col_caps">Capabilities</th>
+              <th data-col="monthly" data-sort="monthly_cost" class="sortable num col-sim-highlight" data-i18n="col_monthly">Est. / Month</th>
+              <th data-col="baseline" data-sort="vs_baseline" class="sortable num col-sim-highlight" data-i18n="col_baseline">vs. Baseline</th>
+              <th data-col="caps" data-i18n="col_caps">Capabilities</th>
             </tr>
           </thead>
           <tbody id="models-tbody"></tbody>
@@ -543,9 +567,9 @@
   <button id="btn-back-to-top" type="button" class="back-to-top" hidden aria-label="Back to top" title="Back to top">↑</button>
 
   <script src="data/bootstrap.js?v=33"></script>
-  <script src="i18n.js?v=32"></script>
+  <script src="i18n.js?v=33"></script>
   <script src="charts.js?v=32"></script>
   <script src="suite-pulse.js?v=2"></script>
-  <script src="app.js?v=33"></script>
+  <script src="app.js?v=34"></script>
 </body>
 </html>
