@@ -1,5 +1,131 @@
 [
   {
+    "date": "2027-01-01",
+    "updated_at": "2027-01-01T14:59:12Z",
+    "is_baseline": false,
+    "added": [
+      {
+        "id": "z-ai/glm-5.4:tee",
+        "name": "Z.ai: GLM 5.4 (TEE)",
+        "provider": "Z.ai",
+        "blended_per_1m": 2.15
+      }
+    ],
+    "removed": [],
+    "price_changes": [
+      {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "name": "DeepSeek: DeepSeek V4.1 Flash",
+        "provider": "DeepSeek",
+        "old_input_per_1m": 0.05,
+        "new_input_per_1m": 0.13,
+        "old_output_per_1m": 0.24,
+        "new_output_per_1m": 0.59,
+        "old_blended_per_1m": 0.0975,
+        "new_blended_per_1m": 0.245,
+        "blended_pct_change": 151.28,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemini-3.6-flash",
+        "name": "Google: Gemini 3.6 Flash",
+        "provider": "Google",
+        "old_input_per_1m": 0.75,
+        "new_input_per_1m": 1.5,
+        "old_output_per_1m": 3.75,
+        "new_output_per_1m": 7.5,
+        "old_blended_per_1m": 1.5,
+        "new_blended_per_1m": 3.0,
+        "blended_pct_change": 100.0,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemini-3.7-flash",
+        "name": "Google: Gemini 3.7 Flash",
+        "provider": "Google",
+        "old_input_per_1m": 0.75,
+        "new_input_per_1m": 1.5,
+        "old_output_per_1m": 3.75,
+        "new_output_per_1m": 7.5,
+        "old_blended_per_1m": 1.5,
+        "new_blended_per_1m": 3.0,
+        "blended_pct_change": 100.0,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemini-3.8-flash",
+        "name": "Google: Gemini 3.8 Flash",
+        "provider": "Google",
+        "old_input_per_1m": 0.825,
+        "new_input_per_1m": 1.65,
+        "old_output_per_1m": 4.125,
+        "new_output_per_1m": 8.25,
+        "old_blended_per_1m": 1.65,
+        "new_blended_per_1m": 3.3,
+        "blended_pct_change": 100.0,
+        "direction": "increase"
+      },
+      {
+        "id": "google/gemma-4-31b-it",
+        "name": "Google: Gemma 4 31B",
+        "provider": "Google",
+        "old_input_per_1m": 0.059,
+        "new_input_per_1m": 0.079,
+        "old_output_per_1m": 0.098,
+        "new_output_per_1m": 0.132,
+        "old_blended_per_1m": 0.06875,
+        "new_blended_per_1m": 0.09225,
+        "blended_pct_change": 34.18,
+        "direction": "increase"
+      },
+      {
+        "id": "openai/gpt-oss-safeguard-20b",
+        "name": "OpenAI: gpt-oss-safeguard-20b",
+        "provider": "OpenAI",
+        "old_input_per_1m": 0.17,
+        "new_input_per_1m": 0.07,
+        "old_output_per_1m": 0.36,
+        "new_output_per_1m": 0.2,
+        "old_blended_per_1m": 0.2175,
+        "new_blended_per_1m": 0.1025,
+        "blended_pct_change": -52.87,
+        "direction": "drop"
+      },
+      {
+        "id": "qwen/qwen3.5-27b",
+        "name": "Qwen: Qwen3.5-27B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.26,
+        "new_input_per_1m": 0.195,
+        "old_output_per_1m": 2.6,
+        "new_output_per_1m": 1.56,
+        "old_blended_per_1m": 0.845,
+        "new_blended_per_1m": 0.53625,
+        "blended_pct_change": -36.54,
+        "direction": "drop"
+      },
+      {
+        "id": "qwen/qwen3.6-27b",
+        "name": "Qwen: Qwen3.6 27B",
+        "provider": "Qwen",
+        "old_input_per_1m": 0.45,
+        "new_input_per_1m": 0.32,
+        "old_output_per_1m": 3.2,
+        "new_output_per_1m": 3.2,
+        "old_blended_per_1m": 1.1375,
+        "new_blended_per_1m": 1.04,
+        "blended_pct_change": -8.57,
+        "direction": "drop"
+      }
+    ],
+    "stats": {
+      "added_count": 1,
+      "removed_count": 0,
+      "price_drops_count": 3,
+      "price_increases_count": 5
+    }
+  },
+  {
     "date": "2026-12-31",
     "updated_at": "2026-12-31T14:35:25Z",
     "is_baseline": false,

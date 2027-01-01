@@ -1,31 +1,31 @@
 {
   "summary": {
-    "updated_at": "2026-12-31T14:35:25Z",
-    "date": "2026-12-31",
-    "total_models": 355,
-    "paid_models": 343,
+    "updated_at": "2027-01-01T14:59:12Z",
+    "date": "2027-01-01",
+    "total_models": 356,
+    "paid_models": 344,
     "free_models": 12,
     "provider_count": 54,
     "litellm_matched_count": 126,
-    "caching_models_count": 264,
+    "caching_models_count": 263,
     "batch_models_count": 122,
-    "median_blended_per_1m": 0.7,
-    "median_input_per_1m": 0.37,
-    "median_output_per_1m": 1.554,
+    "median_blended_per_1m": 0.69375,
+    "median_input_per_1m": 0.365,
+    "median_output_per_1m": 1.557,
     "tier_counts": {
       "free": 12,
       "budget": 138,
       "mid": 120,
-      "flagship": 85
+      "flagship": 86
     },
     "tier_medians": {
       "free": 0.0,
       "budget": 0.175,
-      "mid": 1.05,
-      "flagship": 6.0
+      "mid": 1.045,
+      "flagship": 5.8125
     },
     "category_counts": {
-      "text": 332,
+      "text": 333,
       "code": 12,
       "image": 7,
       "audio_video": 4
@@ -43,8 +43,8 @@
       "context_length": 4194304
     },
     "fx": {
-      "usd_to_eur": 0.94366,
-      "date": "2026-12-30",
+      "usd_to_eur": 0.94473,
+      "date": "2026-12-31",
       "source": "ECB (Frankfurter)"
     }
   },
@@ -1396,48 +1396,6 @@
       }
     },
     {
-      "id": "google/gemma-4-31b-it",
-      "name": "Google: Gemma 4 31B",
-      "provider": "Google",
-      "provider_slug": "google",
-      "context_length": 262144,
-      "max_output_tokens": 16384,
-      "input_per_1m": 0.059,
-      "output_per_1m": 0.098,
-      "blended_per_1m": 0.06875,
-      "cache_read_per_1m": 0.029,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image+video->text",
-      "input_modalities": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": true,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "google/gemma-3-12b-it",
       "name": "Google: Gemma 3 12B",
       "provider": "Google",
@@ -1762,6 +1720,48 @@
       }
     },
     {
+      "id": "google/gemma-4-31b-it",
+      "name": "Google: Gemma 4 31B",
+      "provider": "Google",
+      "provider_slug": "google",
+      "context_length": 262144,
+      "max_output_tokens": 16384,
+      "input_per_1m": 0.079,
+      "output_per_1m": 0.132,
+      "blended_per_1m": 0.09225,
+      "cache_read_per_1m": 0.039,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image+video->text",
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": true,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
       "id": "prism-ml/ternary-bonsai-2-9b",
       "name": "PrismML: Ternary Bonsai 2 9B",
       "provider": "Prism ML",
@@ -1885,47 +1885,6 @@
       }
     },
     {
-      "id": "deepseek/deepseek-v4.1-flash",
-      "name": "DeepSeek: DeepSeek V4.1 Flash",
-      "provider": "DeepSeek",
-      "provider_slug": "deepseek",
-      "context_length": 1048576,
-      "max_output_tokens": 943718,
-      "input_per_1m": 0.05,
-      "output_per_1m": 0.24,
-      "blended_per_1m": 0.0975,
-      "cache_read_per_1m": 0.024,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.05,
-      "batch_output_per_1m": 0.15,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": "OpenRouter :batch"
-      }
-    },
-    {
       "id": "mistralai/ministral-3b-2512",
       "name": "Mistral: Ministral 3 3B 2512",
       "provider": "Mistral",
@@ -2046,6 +2005,46 @@
       "pricing_sources": {
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
+      "id": "openai/gpt-oss-safeguard-20b",
+      "name": "OpenAI: gpt-oss-safeguard-20b",
+      "provider": "OpenAI",
+      "provider_slug": "openai",
+      "context_length": 131072,
+      "max_output_tokens": 117964,
+      "input_per_1m": 0.07,
+      "output_per_1m": 0.2,
+      "blended_per_1m": 0.1025,
+      "cache_read_per_1m": null,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text->text",
+      "input_modalities": [
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": false,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": false,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/openai/gpt-oss-safeguard-20b",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": null,
         "cache_write": null,
         "batch": null
       }
@@ -4102,46 +4101,6 @@
       }
     },
     {
-      "id": "openai/gpt-oss-safeguard-20b",
-      "name": "OpenAI: gpt-oss-safeguard-20b",
-      "provider": "OpenAI",
-      "provider_slug": "openai",
-      "context_length": 131072,
-      "max_output_tokens": 65536,
-      "input_per_1m": 0.17,
-      "output_per_1m": 0.36,
-      "blended_per_1m": 0.2175,
-      "cache_read_per_1m": 0.09,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text->text",
-      "input_modalities": [
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": false,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/openai/gpt-oss-safeguard-20b",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "nvidia/nemotron-3.5-super-vl",
       "name": "NVIDIA: Nemotron 3.5 Super VL",
       "provider": "NVIDIA",
@@ -4266,6 +4225,47 @@
         "cache_read": "OpenRouter",
         "cache_write": null,
         "batch": null
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "provider": "DeepSeek",
+      "provider_slug": "deepseek",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 0.13,
+      "output_per_1m": 0.59,
+      "blended_per_1m": 0.245,
+      "cache_read_per_1m": 0.002,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": 0.05,
+      "batch_output_per_1m": 0.15,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": "OpenRouter :batch"
       }
     },
     {
@@ -6682,6 +6682,48 @@
       }
     },
     {
+      "id": "qwen/qwen3.5-27b",
+      "name": "Qwen: Qwen3.5-27B",
+      "provider": "Qwen",
+      "provider_slug": "qwen",
+      "context_length": 262144,
+      "max_output_tokens": 65536,
+      "input_per_1m": 0.195,
+      "output_per_1m": 1.56,
+      "blended_per_1m": 0.53625,
+      "cache_read_per_1m": null,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text+image+video->text",
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": false,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/qwen/qwen3.5-27b",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": null,
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
       "id": "xiaomi/mimo-v2.6-pro",
       "name": "Xiaomi: MiMo-V2.6-Pro",
       "provider": "Xiaomi",
@@ -7883,48 +7925,6 @@
       }
     },
     {
-      "id": "qwen/qwen3.5-27b",
-      "name": "Qwen: Qwen3.5-27B",
-      "provider": "Qwen",
-      "provider_slug": "qwen",
-      "context_length": 262144,
-      "max_output_tokens": 81920,
-      "input_per_1m": 0.26,
-      "output_per_1m": 2.6,
-      "blended_per_1m": 0.845,
-      "cache_read_per_1m": null,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text+image+video->text",
-      "input_modalities": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": false,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/qwen/qwen3.5-27b",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": null,
-        "cache_write": null,
-        "batch": null
-      }
-    },
-    {
       "id": "google/gemini-3.5-flash-lite",
       "name": "Google: Gemini 3.5 Flash Lite",
       "provider": "Google",
@@ -8620,6 +8620,48 @@
       }
     },
     {
+      "id": "qwen/qwen3.6-27b",
+      "name": "Qwen: Qwen3.6 27B",
+      "provider": "Qwen",
+      "provider_slug": "qwen",
+      "context_length": 262144,
+      "max_output_tokens": 81920,
+      "input_per_1m": 0.32,
+      "output_per_1m": 3.2,
+      "blended_per_1m": 1.04,
+      "cache_read_per_1m": null,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text+image+video->text",
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": false,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/qwen/qwen3.6-27b",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": null,
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
       "id": "mistralai/mistral-large-4-0",
       "name": "Mistral: Mistral Large 4",
       "provider": "Mistral",
@@ -8868,48 +8910,6 @@
         "cache_read": "LiteLLM",
         "cache_write": null,
         "batch": "LiteLLM"
-      }
-    },
-    {
-      "id": "qwen/qwen3.6-27b",
-      "name": "Qwen: Qwen3.6 27B",
-      "provider": "Qwen",
-      "provider_slug": "qwen",
-      "context_length": 262144,
-      "max_output_tokens": 32768,
-      "input_per_1m": 0.45,
-      "output_per_1m": 3.2,
-      "blended_per_1m": 1.1375,
-      "cache_read_per_1m": 0.1,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": null,
-      "batch_output_per_1m": null,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text+image+video->text",
-      "input_modalities": [
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": false,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/qwen/qwen3.6-27b",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": null
       }
     },
     {
@@ -9376,8 +9376,8 @@
       "blended_per_1m": 1.5,
       "cache_read_per_1m": 0.03,
       "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.468,
-      "batch_output_per_1m": 1.403,
+      "batch_input_per_1m": 0.409,
+      "batch_output_per_1m": 1.226,
       "tier": "mid",
       "task_category": "text",
       "modality": "text->text",
@@ -9401,94 +9401,6 @@
         "base": "OpenRouter",
         "cache_read": "OpenRouter",
         "cache_write": null,
-        "batch": "OpenRouter :batch"
-      }
-    },
-    {
-      "id": "google/gemini-3.6-flash",
-      "name": "Google: Gemini 3.6 Flash",
-      "provider": "Google",
-      "provider_slug": "google",
-      "context_length": 1048576,
-      "max_output_tokens": 65536,
-      "input_per_1m": 0.75,
-      "output_per_1m": 3.75,
-      "blended_per_1m": 1.5,
-      "cache_read_per_1m": 0.075,
-      "cache_write_per_1m": 0.041667,
-      "batch_input_per_1m": 0.375,
-      "batch_output_per_1m": 1.875,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text+image+file+audio+video->text",
-      "input_modalities": [
-        "audio",
-        "file",
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": true,
-      "deprecation_date": "2027-01-28",
-      "source_url": "https://openrouter.ai/google/gemini-3.6-flash",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": "OpenRouter",
-        "batch": "OpenRouter :batch"
-      }
-    },
-    {
-      "id": "google/gemini-3.7-flash",
-      "name": "Google: Gemini 3.7 Flash",
-      "provider": "Google",
-      "provider_slug": "google",
-      "context_length": 1048576,
-      "max_output_tokens": 65536,
-      "input_per_1m": 0.75,
-      "output_per_1m": 3.75,
-      "blended_per_1m": 1.5,
-      "cache_read_per_1m": 0.075,
-      "cache_write_per_1m": 0.041667,
-      "batch_input_per_1m": 0.375,
-      "batch_output_per_1m": 1.875,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text+image+file+audio+video->text",
-      "input_modalities": [
-        "audio",
-        "file",
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": true,
-      "deprecation_date": "2027-01-28",
-      "source_url": "https://openrouter.ai/google/gemini-3.7-flash",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": "OpenRouter",
         "batch": "OpenRouter :batch"
       }
     },
@@ -9696,50 +9608,6 @@
         "cache_read": "OpenRouter",
         "cache_write": "LiteLLM",
         "batch": null
-      }
-    },
-    {
-      "id": "google/gemini-3.8-flash",
-      "name": "Google: Gemini 3.8 Flash",
-      "provider": "Google",
-      "provider_slug": "google",
-      "context_length": 1048576,
-      "max_output_tokens": 65536,
-      "input_per_1m": 0.825,
-      "output_per_1m": 4.125,
-      "blended_per_1m": 1.65,
-      "cache_read_per_1m": 0.0825,
-      "cache_write_per_1m": 0.041667,
-      "batch_input_per_1m": 0.375,
-      "batch_output_per_1m": 1.875,
-      "tier": "mid",
-      "task_category": "text",
-      "modality": "text+image+file+audio+video->text",
-      "input_modalities": [
-        "audio",
-        "file",
-        "image",
-        "text",
-        "video"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": true,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/google/gemini-3.8-flash",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": "OpenRouter",
-        "batch": "OpenRouter :batch"
       }
     },
     {
@@ -10372,6 +10240,48 @@
       }
     },
     {
+      "id": "z-ai/glm-5.4:tee",
+      "name": "Z.ai: GLM 5.4 (TEE)",
+      "provider": "Z.ai",
+      "provider_slug": "z-ai",
+      "context_length": 262144,
+      "max_output_tokens": 131072,
+      "input_per_1m": 1.4,
+      "output_per_1m": 4.4,
+      "blended_per_1m": 2.15,
+      "cache_read_per_1m": 0.25998,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": null,
+      "batch_output_per_1m": null,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text+image+video->text",
+      "input_modalities": [
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": false,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/z-ai/glm-5.4:tee",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": null
+      }
+    },
+    {
       "id": "qwen/qwen3.7-max",
       "name": "Qwen: Qwen3.7 Max",
       "provider": "Qwen",
@@ -10653,6 +10563,94 @@
         "cache_read": "OpenRouter",
         "cache_write": null,
         "batch": null
+      }
+    },
+    {
+      "id": "google/gemini-3.6-flash",
+      "name": "Google: Gemini 3.6 Flash",
+      "provider": "Google",
+      "provider_slug": "google",
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "input_per_1m": 1.5,
+      "output_per_1m": 7.5,
+      "blended_per_1m": 3.0,
+      "cache_read_per_1m": 0.15,
+      "cache_write_per_1m": 0.083333,
+      "batch_input_per_1m": 0.75,
+      "batch_output_per_1m": 3.75,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text+image+file+audio+video->text",
+      "input_modalities": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": true,
+      "deprecation_date": "2027-01-28",
+      "source_url": "https://openrouter.ai/google/gemini-3.6-flash",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": "OpenRouter",
+        "batch": "OpenRouter :batch"
+      }
+    },
+    {
+      "id": "google/gemini-3.7-flash",
+      "name": "Google: Gemini 3.7 Flash",
+      "provider": "Google",
+      "provider_slug": "google",
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "input_per_1m": 1.5,
+      "output_per_1m": 7.5,
+      "blended_per_1m": 3.0,
+      "cache_read_per_1m": 0.15,
+      "cache_write_per_1m": 0.083333,
+      "batch_input_per_1m": 0.75,
+      "batch_output_per_1m": 3.75,
+      "tier": "mid",
+      "task_category": "text",
+      "modality": "text+image+file+audio+video->text",
+      "input_modalities": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": true,
+      "deprecation_date": "2027-01-28",
+      "source_url": "https://openrouter.ai/google/gemini-3.7-flash",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": "OpenRouter",
+        "batch": "OpenRouter :batch"
       }
     },
     {
@@ -11238,6 +11236,50 @@
         "cache_read": "OpenRouter",
         "cache_write": null,
         "batch": null
+      }
+    },
+    {
+      "id": "google/gemini-3.8-flash",
+      "name": "Google: Gemini 3.8 Flash",
+      "provider": "Google",
+      "provider_slug": "google",
+      "context_length": 1048576,
+      "max_output_tokens": 65536,
+      "input_per_1m": 1.65,
+      "output_per_1m": 8.25,
+      "blended_per_1m": 3.3,
+      "cache_read_per_1m": 0.165,
+      "cache_write_per_1m": 0.083333,
+      "batch_input_per_1m": 0.75,
+      "batch_output_per_1m": 3.75,
+      "tier": "flagship",
+      "task_category": "text",
+      "modality": "text+image+file+audio+video->text",
+      "input_modalities": [
+        "audio",
+        "file",
+        "image",
+        "text",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": true,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/google/gemini-3.8-flash",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": "OpenRouter",
+        "batch": "OpenRouter :batch"
       }
     },
     {
