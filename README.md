@@ -25,22 +25,27 @@ flowchart LR
     Diff --> Build[src/build_site.py]
     Build --> Data[(data/ & docs/data/)]
     Data --> UI[docs/index.html + app.js]
-    GHA[GitHub Actions · 06:00 UTC] --> Fetch
+    GHA[GitHub Actions · 06:17 UTC] --> Fetch
     GHA --> Pages[GitHub Pages]
 ```
 
-## Key Features
+## Key Features (`v1.3.0` · v3/v4 Suite Standard)
 
-- **Zero-Dependency Python ETL (`src/`):** Pure Python standard library pipeline (`urllib`, `json`, `csv`, `statistics`). Folds `:batch` variants into base models, classifies Hugging-Face-style tasks (`text`, `code`, `image`, `audio_video`) and `modality`, records per-tariff `pricing_sources` (`OpenRouter`, `OpenRouter :batch`, `LiteLLM`) + `source_url`, flags combined Batch + Caching support (`supports_batch_and_cache` on Anthropic), tracks daily diffs, and fetches daily ECB `USD → EUR` exchange rates.
-- **Simulator-First, Meeting-Ready UX (`docs/`):**
-  - **Monthly Cost Simulator & Table first:** 4 workload presets (*RAG Chatbot*, *Coding Agent*, *Long-Context Docs*, *Nightly Batch*), human-readable equivalences (pages & daily requests), **Min. Request Context** selector (`32K+`, `128K+`, `256K+`, `1M+`), compatible-models filter, instant **Baseline** search, and **`🔗 Share scenario`** reproducible URLs.
-  - **Auditable Cost Math & Honest Framing:** Accounts for 10% cache-write refresh on cached volume, combines Batch + Prompt Caching on Anthropic, displays **1-decimal savings** (never rounded to `100%` for paid models) alongside active assumptions, states clearly that estimates cover **token cost only** (not output quality, accuracy, or latency), and provides a line-by-line **Monthly Cost Audit** + tariff provenance + OpenRouter route link inside every model detail modal.
-- **Bilingual `EN | ES` + Live EUR Conversion:** Instant switch between English (`USD`, `en-US`) and Spanish (`EUR`, `es-ES` with `.` thousands grouping and `,` decimals), displaying a prominent ECB FX rate banner in `ES`.
-- **Zero-Horizontal-Scroll Table & Visuals:** Fixed desktop layout with sticky header and `scrollbar-gutter: stable`, pinned Row 1 (**Baseline**, blue) and Row 2 (**Lowest-cost filtered model**, green), alphabetical Model `A → Z` sorting, capability legend pills + instant hover tooltips (`👁`, `🔧`, `🧠`, `⚡`, `📦`), empty-state reset, onboarding **Guide** modal, pure SVG charts in the **MP206** Dark & Light palette, and offline `bootstrap.js` support.
+- **Zero-Dependency Python ETL (`src/`):** Pure Python standard library pipeline (`urllib`, `json`, `csv`, `statistics`). Folds `:batch` variants into base models, classifies tasks (`text`, `code`, `image`, `audio_video`) and `modality`, records per-tariff `pricing_sources` (`OpenRouter`, `OpenRouter :batch`, `LiteLLM`) + `source_url`, flags combined Batch + Caching support (`supports_batch_and_cache` on Anthropic), tracks daily diffs, and fetches daily ECB `USD → EUR` exchange rates.
+- **v4 Tabular Direct-Manipulation UX (`docs/`):**
+  - **Variance-Aware Monochromatic Heatmaps:** Log-scaled lime/teal pills (`.hm-pill`) on Context, Input, Output, Blended, and Est. / Month—automatically degrading constant / zero-variance filtered columns to neutral `hm-lvl-0`.
+  - **Click-to-Filter Cells & Active Chips:** Click any Provider, Tier, or Capability cell inside the table to toggle filters without opening the drawer, with active outline rings and dismissible `×` chips in `#table-subbar`.
+  - **Inline Dual-Range Blended Price Slider:** Stepped `$0 – $80+` range control (`#price-range-min` / `#price-range-max`) synced with chips and `Clear filters`.
+  - **Persisted Column Visibility Picker:** `Columns ▾` popover (`lpr-cols-v1` in `localStorage`) with Reset and `Escape` / outside-click close.
+  - **Micro-Icons & Affordances:** Inline SVG provider micro-icons (`.prov-icon`) and subtle trailing `→` hover arrow per row.
+- **Simulator-First & v3 Editorial UX:**
+  - **Monthly Cost Simulator:** 4 workload presets (*RAG Chatbot*, *Coding Agent*, *Long-Context Docs*, *Nightly Batch*), **Min. Request Context** selector (`32K+`, `128K+`, `256K+`, `1M+`), compatible-models filter, pinned **Baseline** and **Lowest-cost** rows, **`🔗 Share scenario`** URLs, and line-by-line **Monthly Cost Audit**.
+  - **Slide-Over Detail Drawer & Shortlist:** Right-hand drawer with `←`/`→` stepping across filtered rows, `★` Shortlist + personal notes (`lpr-watchlist-v1` / `lpr-notes-v1`), and Markdown export modal.
+  - **Cross-Radar & PWA Integration:** Sticky suite nav bar with live pulses (`suite-pulse.js`), bilingual `EN | ES` + live ECB `EUR` banner, MP206 Dark/Light theme, `logo.svg`, `icon-192.png`, `icon-512.png`, `og-card.png`, and `manifest.webmanifest`.
 
 ## Open Data Endpoints
 
-Updated daily at `06:00 UTC` via GitHub Actions:
+Synced daily via GitHub Actions (`cron: "17 6 * * *"`, `06:17 UTC`):
 
 | Dataset | Format | Live URL |
 |:--|:--|:--|
@@ -49,21 +54,33 @@ Updated daily at `06:00 UTC` via GitHub Actions:
 | Daily price & catalog diffs | JSON | [`changelog.json`](https://jdombriz.github.io/llm-pricing-radar/data/changelog.json) |
 | Historical market snapshots | JSON | [`history.json`](https://jdombriz.github.io/llm-pricing-radar/data/history.json) |
 
+### Scheduling & Manual Sync Note
+
+GitHub Actions' public `schedule` queue does not guarantee exact firing times—especially during the busy `06:00–06:30 UTC` window—so daily syncs can routinely run **~8–9 hours late** (around `14:30–15:15 UTC` / `15:30–16:15 CET`) even when the workflow is completely healthy.
+
+To refresh immediately without waiting for the `schedule` queue, run from **Actions → Run workflow** or:
+
+```bash
+gh workflow run update-pricing.yml --repo JDombriz/llm-pricing-radar --ref main
+```
+
+Later scheduled runs remain safe and idempotent.
+
 ## Project Structure
 
 ```text
 .
-├── .github/workflows/update-pricing.yml   # Daily 06:00 UTC sync + GitHub Pages deploy
+├── .github/workflows/update-pricing.yml   # Daily 06:17 UTC sync + GitHub Pages deploy
 ├── data/                                  # Committed JSON/CSV snapshots
 ├── docs/                                  # GitHub Pages static app (zero build step)
-│   ├── assets/
-│   │   ├── logo.png
-│   │   └── pepe.jpg
+│   ├── manifest.webmanifest               # Installable PWA manifest
+│   ├── assets/                            # logo.svg, logo.png, icon-192/512.png, og-card.png, pepe.jpg
 │   ├── data/                              # Mirrored datasets + offline bootstrap.js
 │   ├── index.html
 │   ├── styles.css
 │   ├── i18n.js
 │   ├── charts.js
+│   ├── suite-pulse.js
 │   └── app.js
 ├── src/                                   # Zero-dependency Python ETL
 │   ├── fetch.py
@@ -86,7 +103,7 @@ python3 -m unittest discover -s tests -v
 python3 -m src.pipeline
 
 # Validate JavaScript syntax
-node --check docs/i18n.js && node --check docs/charts.js && node --check docs/app.js && node --check docs/data/bootstrap.js
+node --check docs/i18n.js docs/charts.js docs/suite-pulse.js docs/app.js docs/data/bootstrap.js
 ```
 
 Open `docs/index.html` directly in any browser (works offline via `docs/data/bootstrap.js`) or serve locally with `python3 -m http.server -d docs 8080`.
@@ -97,9 +114,10 @@ Open `docs/index.html` directly in any browser (works offline via `docs/data/boo
 
 Part of the open AI Radar ecosystem by JDombriz:
 
+- **[AI Radar Suite (Hub)](https://jdombriz.github.io/)** — Unified executive cockpit with live suite signals
+- **[AI & WIRED News Radar](https://jdombriz.github.io/ai-news-radar/)** — Daily & weekly curated digest of AI & WIRED developments
 - **[AI Deprecation Radar](https://jdombriz.github.io/ai-deprecation-radar/)** — Daily model deprecation, retirement & migration tracker
 - **[AI Cloud Status & Uptime Radar](https://jdombriz.github.io/ai-status-radar/)** — Live status, 30d uptime & multi-provider fallback planner
-- **[AI & WIRED News Radar](https://jdombriz.github.io/ai-news-radar/)** — Daily & weekly curated digest of AI & WIRED developments
 - **[AI Atlas](https://jdombriz.github.io/ai-atlas/)** — Structured AI documentation & learning path
 
 ---
@@ -116,6 +134,7 @@ Part of the open AI Radar ecosystem by JDombriz:
       <em>Tech Presales · Business Development · AI Transformation</em><br /><br />
       Over 15 years working at the intersection of technology and business: from full-stack development and project leadership to managing software &amp; automation teams, and today in tech presales, business development, and AI-driven digital transformation—bridging architecture, unit economics, and operational governance.<br /><br />
       <a href="https://www.linkedin.com/in/jos%C3%A9-domingo-dombriz-rodr%C3%ADguez-04b85a170/">LinkedIn</a> ·
+      <a href="https://jdombriz.github.io/">AI Radar Hub</a> ·
       <a href="https://jdombriz.github.io/ai-deprecation-radar/">AI Deprecation Radar</a> ·
       <a href="https://jdombriz.github.io/ai-status-radar/">AI Status Radar</a> ·
       <a href="https://jdombriz.github.io/ai-news-radar/">AI News Radar</a> ·
