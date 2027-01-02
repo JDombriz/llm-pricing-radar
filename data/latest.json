@@ -1,6 +1,6 @@
 {
   "summary": {
-    "updated_at": "2027-01-02T10:18:53Z",
+    "updated_at": "2027-01-02T13:46:24Z",
     "date": "2027-01-02",
     "total_models": 358,
     "paid_models": 346,
@@ -1881,6 +1881,47 @@
         "cache_read": "OpenRouter",
         "cache_write": null,
         "batch": null
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash",
+      "name": "DeepSeek: DeepSeek V4.1 Flash",
+      "provider": "DeepSeek",
+      "provider_slug": "deepseek",
+      "context_length": 1048576,
+      "max_output_tokens": 943718,
+      "input_per_1m": 0.05,
+      "output_per_1m": 0.24,
+      "blended_per_1m": 0.0975,
+      "cache_read_per_1m": 0.024,
+      "cache_write_per_1m": null,
+      "batch_input_per_1m": 0.05,
+      "batch_output_per_1m": 0.15,
+      "tier": "budget",
+      "task_category": "text",
+      "modality": "text+image->text",
+      "input_modalities": [
+        "image",
+        "text"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "supports_vision": true,
+      "supports_tools": true,
+      "supports_reasoning": true,
+      "supports_structured_outputs": true,
+      "supports_prompt_caching": true,
+      "supports_batch": true,
+      "supports_batch_and_cache": false,
+      "litellm_matched": false,
+      "deprecation_date": null,
+      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "pricing_sources": {
+        "base": "OpenRouter",
+        "cache_read": "OpenRouter",
+        "cache_write": null,
+        "batch": "OpenRouter :batch"
       }
     },
     {
@@ -4184,47 +4225,6 @@
         "cache_read": "OpenRouter",
         "cache_write": null,
         "batch": null
-      }
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash",
-      "name": "DeepSeek: DeepSeek V4.1 Flash",
-      "provider": "DeepSeek",
-      "provider_slug": "deepseek",
-      "context_length": 1048576,
-      "max_output_tokens": 943718,
-      "input_per_1m": 0.13,
-      "output_per_1m": 0.59,
-      "blended_per_1m": 0.245,
-      "cache_read_per_1m": 0.002,
-      "cache_write_per_1m": null,
-      "batch_input_per_1m": 0.05,
-      "batch_output_per_1m": 0.15,
-      "tier": "budget",
-      "task_category": "text",
-      "modality": "text+image->text",
-      "input_modalities": [
-        "image",
-        "text"
-      ],
-      "output_modalities": [
-        "text"
-      ],
-      "supports_vision": true,
-      "supports_tools": true,
-      "supports_reasoning": true,
-      "supports_structured_outputs": true,
-      "supports_prompt_caching": true,
-      "supports_batch": true,
-      "supports_batch_and_cache": false,
-      "litellm_matched": false,
-      "deprecation_date": null,
-      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-      "pricing_sources": {
-        "base": "OpenRouter",
-        "cache_read": "OpenRouter",
-        "cache_write": null,
-        "batch": "OpenRouter :batch"
       }
     },
     {
