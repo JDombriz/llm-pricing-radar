@@ -1640,6 +1640,7 @@
 
     document.getElementById("models-tbody").addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
+      if (e.target.closest("button, a")) return;
       const tr = e.target.closest("tr[data-model-id]");
       if (!tr) return;
       if (e.key === " ") e.preventDefault();
