@@ -286,5 +286,21 @@
       "mid": 1.045,
       "flagship": 5.8125
     }
+  },
+  {
+    "date": "2027-01-02",
+    "total_models": 358,
+    "paid_models": 346,
+    "free_models": 12,
+    "provider_count": 55,
+    "median_blended_per_1m": 0.69375,
+    "median_input_per_1m": 0.365,
+    "median_output_per_1m": 1.557,
+    "tier_medians": {
+      "free": 0.0,
+      "budget": 0.175,
+      "mid": 1.045,
+      "flagship": 6.0
+    }
   }
 ]
